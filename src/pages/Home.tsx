@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   Server,
@@ -7,48 +7,54 @@ import {
   Zap,
   Cloud,
   Layout,
-  Bot,
-  Workflow,
-  Layers,
-  Globe,
-  Check,
 } from 'lucide-react'
-import TechIcon from '../components/TechIcon'
+import InlineIcon, { TechMark } from '../components/InlineIcon'
 import { useSeo } from '../hooks/useSeo'
-import { services, type Service } from '../data/services'
-import { projects } from '../data/projects'
+import { services } from '../data/services'
+import { artifactProjects } from '../data/projects'
 import { faqs } from '../data/faq'
 import SectionHeading from '../components/SectionHeading'
 import ClosingCta from '../components/ClosingCta'
 import Reveal from '../components/Reveal'
+import ProjectArtifact from '../components/ProjectArtifact'
 
-const iconComponents: Record<
-  Service['icon'],
-  React.ComponentType<{ size?: number; className?: string }>
-> = {
-  Bot,
-  Workflow,
-  Server,
-  Layers,
-  Globe,
-  Zap,
+function serviceIcon(slug: string): string | undefined {
+  const icons: Record<string, string> = {
+    'web-scraping-crawling': 'bot',
+    'python-pipelines': 'workflow',
+    'custom-backend-apis': 'server',
+    'system-rescue-optimization': 'gauge',
+  }
+  return icons[slug]
+}
+
+function CapabilityIcon({ slug }: { slug: string }) {
+  const icon = serviceIcon(slug)
+  return icon ? <InlineIcon category="ui" name={icon} size={20} /> : null
 }
 
 export default function Home() {
   useSeo({
     title: 'ArixPro | Backend-first software studio in Lahore',
     description:
-      "ArixPro is a custom software studio that builds Python backends, APIs and SaaS platforms for startups and growing businesses. Designed properly, shipped on a fixed quote, and handed over with all the code. It's yours.",
+      'ArixPro is a custom software studio that builds Python backends, APIs and SaaS platforms for startups and growing businesses. We quote a fixed price before any code exists. At handover, the code, the cloud accounts and the IP are yours.',
     canonical: 'https://arixpro.com/',
   })
 
-  const navigate = useNavigate()
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const toggleFaq = (idx: number) => {
     setOpenFaq((prev) => (prev === idx ? null : idx))
   }
 
-  const homeFaqs = faqs.slice(0, 4)
+  const homeFaqs = [
+    ...faqs.slice(0, 3),
+    {
+      question: 'Do I have to get on a call?',
+      answer:
+        "No. The brief, the feasibility notes, the scope and the fixed quote can all run over email. If you'd like a call at any point, we'll arrange one — it's your choice, never a requirement.",
+    },
+    ...faqs.slice(3, 4),
+  ]
 
   return (
     <>
@@ -104,9 +110,9 @@ export default function Home() {
 
           <p className="hero__sub">
             ArixPro is a software studio that builds Python backends, APIs and
-            SaaS platforms for startups and growing businesses. Designed properly,
-            shipped on a fixed quote, and handed over with complete code ownership. It's
-            yours.
+            SaaS platforms for startups and growing businesses. We quote a fixed price
+            before any code exists. At handover, the code, the cloud accounts and the IP
+            are yours.
           </p>
           <div className="hero__actions">
             <Link to="/contact" className="btn btn-primary">
@@ -144,7 +150,7 @@ export default function Home() {
             <div className="proof-item">
               <div className="proof-item__stat">Fixed quotes</div>
               <div className="proof-item__label">
-                No hourly billing; the price we agree is the price you pay
+                You talk to the engineers doing the work, the quote is fixed before we start, and the code is yours at handover.
               </div>
             </div>
           </div>
@@ -158,61 +164,23 @@ export default function Home() {
             <SectionHeading
               label="Capabilities"
               title="What we build"
-              note="From automated web scrapers and high-throughput Python pipelines to custom APIs and full-stack web applications."
+              note="Automated scrapers, data pipelines, APIs and backends. Server-side work is the whole practice."
             />
-            <div className="services-grid">
-              {services.map((service) => {
-                const IconComp = iconComponents[service.icon]
-                return (
-                  <article key={service.slug} className="service-card">
-                    <div>
-                      <div className="service-card__top">
-                        <div className="service-card__icon" aria-hidden="true">
-                          <IconComp size={22} />
-                        </div>
-                        <span className="mono service-card__badge">Capability</span>
-                      </div>
-
-                      <h3 className="service-card__title">{service.name}</h3>
-                      <p className="service-card__desc">{service.outcome}</p>
-
-                      <div className="service-card__deliverables-wrap">
-                        <p className="mono service-card__section-label">What we deliver</p>
-                        <ul className="service-card__deliverables">
-                          {service.deliverables.map((item, idx) => (
-                            <li key={idx}>
-                              <Check size={15} className="service-card__check" aria-hidden="true" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="service-card__footer">
-                      <div>
-                        <p className="mono service-card__section-label" style={{ marginBottom: '8px' }}>
-                          Core Stack
-                        </p>
-                        <div className="service-card__stack">
-                          {service.stack.map((tech) => (
-                            <span key={tech} className="pill pill--sm">
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <Link
-                        to={`/contact?service=${service.slug}`}
-                        className="btn btn-primary service-card__cta"
-                      >
-                        Scope this project <ArrowRight size={15} className="btn-arrow" />
-                      </Link>
-                    </div>
-                  </article>
-                )
-              })}
+            <div className="capability-sheet">
+              {services.map((service) => (
+                <article className="capability-row" key={service.slug}>
+                  <h3 className="capability-row__name">
+                    <CapabilityIcon slug={service.slug} />
+                    {service.name}
+                  </h3>
+                  <div className="capability-row__detail">
+                    <p>{service.outcome}</p>
+                    <Link to={`/contact?service=${service.slug}`} className="capability-row__link">
+                      Scope this project
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
             <div style={{ marginTop: '40px', textAlign: 'center' }}>
               <Link to="/services" className="btn btn-outline">
@@ -232,57 +200,25 @@ export default function Home() {
               title="Products we built"
               note="Our own products, designed and built end-to-end by this studio: public, live, and inspectable. No confidential-client theatre."
             />
-            <div className="home-projects-grid">
-              {projects.map((project) => (
-                <article
+            <div className="project-artifact-list">
+              {artifactProjects.map((project, index) => (
+                <ProjectArtifact
                   key={project.slug}
-                  className="home-project-card"
-                  onClick={(e) => {
-                    if ((e.target as HTMLElement).closest('a')) return
-                    navigate(`/work/${project.slug}`)
-                  }}
-                >
-                  <div>
-                    <div className="home-project-card__identity">
-                      {project.logo && (
-                        <img
-                          src={project.logo}
-                          alt=""
-                          width={32}
-                          height={32}
-                          className="home-project-card__logo"
-                          loading="lazy"
-                        />
-                      )}
-                      <h3 className="home-project-card__title">
-                        <Link to={`/work/${project.slug}`}>{project.name}</Link>
-                      </h3>
-                    </div>
-
-                    <p className="home-project-card__desc">{project.brief}</p>
-                  </div>
-
-                  <div className="home-project-card__bottom">
-                    <div className="home-project-card__stack">
-                      {project.stack.map((item) => (
-                        <span key={item} className="home-project-card__pill">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-
-                    <Link
-                      to={`/work/${project.slug}`}
-                      className="home-project-card__link mono"
-                    >
-                      Case study →
-                    </Link>
-                  </div>
-                </article>
+                  project={project}
+                  reverse={index === 1}
+                  linkText="Case study →"
+                  linkClassName="project-artifact__link mono"
+                  titleTag="h3"
+                  showListingCount={project.slug === 'jobharvester'}
+                />
               ))}
             </div>
           </Reveal>
         </div>
+      </section>
+
+      <section className="home-sign-divider" aria-hidden="true">
+        <img src="/brand/arixpro-sign.png" alt="" />
       </section>
 
       {/* How We Work */}
@@ -292,22 +228,23 @@ export default function Home() {
             <SectionHeading
               label="How We Work"
               title="Fixed quote. Weekly proof."
-              note="You talk directly to the engineer building your system. No account managers, and no telephone game."
+              note="You review working software through a private staging link in the first week."
             />
             <div className="process-grid">
               <div className="process-step">
                 <div className="process-step__badge mono" aria-hidden="true">01</div>
                 <div className="process-step__label">Step 01 · Days 1 to 3</div>
-                <h3>Scope &amp; fixed quote</h3>
+                <h3><InlineIcon category="ui" name="file-text" size={20} /> Scope &amp; fixed quote</h3>
                 <p>
                   We map your user flows and data model, then quote a fixed price
-                  and date. You approve before any code exists.
+                  and date. You approve before any code exists. All of it runs over
+                  email, unless you'd rather talk.
                 </p>
               </div>
               <div className="process-step">
                 <div className="process-step__badge mono" aria-hidden="true">02</div>
                 <div className="process-step__label">Step 02 · Week 1</div>
-                <h3>Staging link, live</h3>
+                <h3><InlineIcon category="ui" name="eye" size={20} /> Staging link, live</h3>
                 <p>
                   A private staging URL with the real database and auth: click
                   through actual software in week 1, not mockups.
@@ -316,7 +253,7 @@ export default function Home() {
               <div className="process-step">
                 <div className="process-step__badge mono" aria-hidden="true">03</div>
                 <div className="process-step__label">Step 03 · Weekly</div>
-                <h3>Builds you can test</h3>
+                <h3><InlineIcon category="ui" name="hammer" size={20} /> Builds you can test</h3>
                 <p>
                   Staging updates on every milestone, with a short written note on
                   what changed and what comes next.
@@ -325,7 +262,7 @@ export default function Home() {
               <div className="process-step">
                 <div className="process-step__badge mono" aria-hidden="true">04</div>
                 <div className="process-step__label">Step 04 · Launch</div>
-                <h3>Handover, all yours</h3>
+                <h3><InlineIcon category="ui" name="key-round" size={20} /> Handover, all yours</h3>
                 <p>
                   Production deploy, then full transfer: repository, cloud
                   accounts, and docs. 30 days of post-launch fixes included.
@@ -344,10 +281,10 @@ export default function Home() {
                     <span>Backend</span>
                   </div>
                   <div className="stack-row__items">
-                    <span className="stack-pill"><TechIcon name="python" /> Python</span>
-                    <span className="stack-pill"><TechIcon name="django" /> Django</span>
-                    <span className="stack-pill"><TechIcon name="fastapi" /> FastAPI</span>
-                    <span className="stack-pill"><TechIcon name="flask" /> Flask</span>
+                    <TechMark label="Python" />
+                    <TechMark label="Django" />
+                    <TechMark label="FastAPI" />
+                    <TechMark label="Flask" />
                   </div>
                 </div>
 
@@ -357,9 +294,9 @@ export default function Home() {
                     <span>Data</span>
                   </div>
                   <div className="stack-row__items">
-                    <span className="stack-pill"><TechIcon name="postgresql" /> PostgreSQL</span>
-                    <span className="stack-pill"><TechIcon name="redis" /> Redis</span>
-                    <span className="stack-pill"><TechIcon name="mongodb" /> MongoDB</span>
+                    <TechMark label="PostgreSQL" />
+                    <TechMark label="Redis" />
+                    <TechMark label="MongoDB" />
                   </div>
                 </div>
 
@@ -369,8 +306,8 @@ export default function Home() {
                     <span>Async</span>
                   </div>
                   <div className="stack-row__items">
-                    <span className="stack-pill"><TechIcon name="celery" /> Celery</span>
-                    <span className="stack-pill"><TechIcon name="rabbitmq" /> RabbitMQ</span>
+                    <TechMark label="Celery" />
+                    <TechMark label="RabbitMQ" />
                   </div>
                 </div>
 
@@ -380,9 +317,9 @@ export default function Home() {
                     <span>Infra</span>
                   </div>
                   <div className="stack-row__items">
-                    <span className="stack-pill"><TechIcon name="docker" /> Docker</span>
-                    <span className="stack-pill"><TechIcon name="aws" /> AWS</span>
-                    <span className="stack-pill"><TechIcon name="github" /> GitHub Actions</span>
+                    <TechMark label="Docker" />
+                    <TechMark label="AWS" />
+                    <TechMark label="GitHub Actions" />
                   </div>
                 </div>
 
@@ -392,8 +329,8 @@ export default function Home() {
                     <span>Frontend</span>
                   </div>
                   <div className="stack-row__items">
-                    <span className="stack-pill"><TechIcon name="react" /> React</span>
-                    <span className="stack-pill"><TechIcon name="typescript" /> TypeScript</span>
+                    <TechMark label="React" />
+                    <TechMark label="TypeScript" />
                   </div>
                 </div>
               </div>

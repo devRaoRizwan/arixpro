@@ -12,9 +12,9 @@ export const services: Service[] = [
   {
     slug: 'web-scraping-crawling',
     name: 'Automation & Web Scraping (Crawling)',
-    shortDesc: 'Automated headless crawlers, resilient data scrapers, and scheduled data extraction.',
+    shortDesc: 'Scheduled crawlers collect and normalize data from web pages.',
     outcome:
-      'Scheduled crawlers and scrapers that collect data from any web source reliably, handling pagination, JavaScript rendering, and structure changes without failing.',
+      'Scheduled crawlers collect data from web pages and normalize it for your systems. Playwright can handle JavaScript-rendered pages, with results written to PostgreSQL.',
     deliverables: [
       'Modular per-target crawlers using Playwright, Selenium, and BeautifulSoup',
       'Anti-blocking measures: proxy rotation, rate-throttling, and request fingerprinting',
@@ -27,9 +27,9 @@ export const services: Service[] = [
   {
     slug: 'python-pipelines',
     name: 'Python Data & Event Pipelines',
-    shortDesc: 'Async worker architectures, background jobs, and automated event-driven processing.',
+    shortDesc: 'Background jobs run in Python workers and process events asynchronously.',
     outcome:
-      'High-throughput background pipelines that handle slow or complex jobs asynchronously so your application stays fast and responsive at all times.',
+      'Python pipelines run slow or complex jobs in the background. Celery and Redis handle queues, retries and scheduled jobs.',
     deliverables: [
       'Celery & Redis task queues with retry policies and dead-letter handling',
       'Batch processing, ETL data transformations, and scheduled cron jobs',
@@ -42,9 +42,9 @@ export const services: Service[] = [
   {
     slug: 'custom-backend-apis',
     name: 'Custom Backend Architecture & REST APIs',
-    shortDesc: 'High-performance Python backends, normalized database schemas, and clean REST APIs.',
+    shortDesc: 'Python backends, database schemas and REST APIs.',
     outcome:
-      'Robust, secure backend architectures built with FastAPI or Django REST Framework, designed for high concurrency, clear permissions, and long-term maintainability.',
+      'Backends and REST APIs in Django REST Framework or FastAPI. Permissions, pagination and OpenAPI docs are in from the first endpoint.',
     deliverables: [
       'FastAPI and Django REST Framework API design with OpenAPI documentation',
       'PostgreSQL schema architecture, indexing, and migration pipelines',
@@ -57,9 +57,9 @@ export const services: Service[] = [
   {
     slug: 'full-stack-apps',
     name: 'Full-Stack Web Applications',
-    shortDesc: 'End-to-end web applications combining robust backends with reactive, modern frontends.',
+    shortDesc: 'Web applications with browser interfaces and backend services.',
     outcome:
-      'Custom web applications, dashboards, internal tools, and SaaS platforms engineered from database models up to pixel-perfect client interfaces.',
+      'Web applications combine a backend with a browser interface. React and TypeScript can power dashboards, internal tools and SaaS platforms.',
     deliverables: [
       'Interactive single-page apps (SPA) built with React, TypeScript, and Tailwind CSS',
       'Secure session management, user workflows, and role-gated admin panels',
@@ -72,9 +72,9 @@ export const services: Service[] = [
   {
     slug: 'websites-online',
     name: 'Complete Websites & Online Presence',
-    shortDesc: 'Modern, ultra-fast websites designed to launch businesses online with high conversion.',
+    shortDesc: 'Business websites with enquiry forms and search metadata.',
     outcome:
-      'Bespoke, high-performance websites built for companies wanting to establish a credible online presence with fast load speeds, clean typography, and zero maintenance headaches.',
+      'Websites give a business a place to explain its services and receive enquiries. Work can include technical SEO, social metadata and a custom domain.',
     deliverables: [
       'Responsive, mobile-optimized engineering with 100% Core Web Vitals score',
       'Technical SEO, Open Graph social share metadata, and canonical sitemaps',
@@ -87,9 +87,9 @@ export const services: Service[] = [
   {
     slug: 'system-rescue-optimization',
     name: 'System Optimization & Code Rescue',
-    shortDesc: 'Database query tuning, legacy refactoring, and fixing slow or fragile systems.',
+    shortDesc: 'Query tuning, legacy refactoring and codebase reviews for existing systems.',
     outcome:
-      'Deep technical diagnosis and remediation for existing Python and web systems that suffer from slow response times, database bottlenecks, or technical debt.',
+      'Code reviews and query analysis identify slow or fragile parts of an existing system. A review can deliver an audit, an automated test suite and an architecture roadmap.',
     deliverables: [
       'Comprehensive codebase, security, and query performance audit',
       'Resolution of N+1 database queries, slow joins, and connection pooling issues',

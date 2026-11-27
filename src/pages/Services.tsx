@@ -1,35 +1,30 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  Bot,
-  Workflow,
-  Server,
-  Layers,
-  Globe,
-  Zap,
-  Check,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useSeo } from '../hooks/useSeo'
-import { services, type Service } from '../data/services'
+import { services } from '../data/services'
 import ClosingCta from '../components/ClosingCta'
+import InlineIcon, { TechMark } from '../components/InlineIcon'
 
-const iconComponents: Record<
-  Service['icon'],
-  React.ComponentType<{ size?: number; className?: string }>
-> = {
-  Bot,
-  Workflow,
-  Server,
-  Layers,
-  Globe,
-  Zap,
+function serviceIcon(slug: string): string | undefined {
+  const icons: Record<string, string> = {
+    'web-scraping-crawling': 'bot',
+    'python-pipelines': 'workflow',
+    'custom-backend-apis': 'server',
+    'system-rescue-optimization': 'gauge',
+  }
+  return icons[slug]
+}
+
+function CapabilityIcon({ slug }: { slug: string }) {
+  const icon = serviceIcon(slug)
+  return icon ? <InlineIcon category="ui" name={icon} size={20} /> : null
 }
 
 export default function Services() {
   useSeo({
     title: 'Services & Capabilities | ArixPro',
     description:
-      'Custom automation and web crawling, high-throughput Python pipelines, bespoke backend APIs, and modern full-stack web applications with direct engineer review and full code ownership.',
+      'ArixPro builds crawlers, Python data pipelines, REST APIs and web applications. Service details include core stacks and deliverables.',
     canonical: 'https://arixpro.com/services',
   })
 
@@ -50,65 +45,40 @@ export default function Services() {
                 maxWidth: '68ch',
               }}
             >
-              Specialized software engineering for businesses that need rock-solid data crawlers,
-              automated Python pipelines, resilient backends, or modern full-stack web applications.
-              Every system is delivered with clean architecture, direct engineering review, and full code ownership.
+              We build crawlers, data pipelines, APIs and web applications for teams with software to automate or extend.
+              Each service lists its core stack and deliverables.
             </p>
           </div>
 
-          <div className="services-grid">
-            {services.map((service) => {
-              const IconComp = iconComponents[service.icon]
-              return (
-                <article key={service.slug} className="service-card">
-                  <div>
-                    <div className="service-card__top">
-                      <div className="service-card__icon" aria-hidden="true">
-                        <IconComp size={22} />
-                      </div>
-                      <span className="mono service-card__badge">Capability</span>
-                    </div>
-
-                    <h2 className="service-card__title">{service.name}</h2>
-                    <p className="service-card__desc">{service.outcome}</p>
-
-                    <div className="service-card__deliverables-wrap">
-                      <p className="mono service-card__section-label">What we deliver</p>
-                      <ul className="service-card__deliverables">
-                        {service.deliverables.map((item, idx) => (
-                          <li key={idx}>
-                            <Check size={15} className="service-card__check" aria-hidden="true" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+          <div className="capability-sheet">
+            {services.map((service) => (
+              <article className="capability-row capability-row--detailed" key={service.slug}>
+                <h2 className="capability-row__name">
+                  <CapabilityIcon slug={service.slug} />
+                  {service.name}
+                </h2>
+                <div className="capability-row__detail">
+                  <p>{service.outcome}</p>
+                  <p className="capability-row__label">What we deliver</p>
+                  <ul className="capability-row__deliverables">
+                    {service.deliverables.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <div className="capability-row__stack" aria-label="Technology stack">
+                    {service.stack.map((item) => (
+                      <TechMark key={item} label={item} size={20} />
+                    ))}
                   </div>
-
-                  <div className="service-card__footer">
-                    <div>
-                      <p className="mono service-card__section-label" style={{ marginBottom: '8px' }}>
-                        Core Stack
-                      </p>
-                      <div className="service-card__stack">
-                        {service.stack.map((tech) => (
-                          <span key={tech} className="pill pill--sm">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <Link
-                      to={`/contact?service=${service.slug}`}
-                      className="btn btn-primary service-card__cta"
-                    >
-                      Scope this project <ArrowRight size={15} className="btn-arrow" />
-                    </Link>
-                  </div>
-                </article>
-              )
-            })}
+                  <Link
+                    to={`/contact?service=${service.slug}`}
+                    className="capability-row__link"
+                  >
+                    Scope this project
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -134,9 +104,8 @@ export default function Services() {
                   lineHeight: 1.6,
                 }}
               >
-                Whether you need a bespoke scraping cluster, an event-driven worker pipeline, or a full
-                web platform from scratch, talk directly with an engineer to review feasibility, architecture,
-                and scope.
+                Bring a scraping cluster, an event-driven worker pipeline or a web platform idea.
+                An engineer can review its feasibility, architecture and scope with you.
               </p>
             </div>
             <div>

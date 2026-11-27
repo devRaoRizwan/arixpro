@@ -1,3 +1,9 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/jobharvester/jobs",
+      "destination": "https://jobharvester-backend-3bto.onrender.com/api/v1/jobs/"
+    }
+  ]
 }

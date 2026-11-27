@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSeo } from '../hooks/useSeo';
 import { faqs } from '../data/faq';
 import ClosingCta from '../components/ClosingCta';
+import InlineIcon from '../components/InlineIcon';
 
 interface PhaseItem {
   step: string;
@@ -99,6 +100,11 @@ export default function Process() {
                   </span>
                 </div>
                 <h2 className="phase__title" style={{ fontSize: '1.35rem', marginTop: '12px' }}>
+                  <InlineIcon
+                    category="ui"
+                    name={phase.step === 'Phase 01' ? 'file-text' : phase.step === 'Phase 02' ? 'eye' : phase.step === 'Phase 03' ? 'hammer' : 'key-round'}
+                    size={20}
+                  />
                   {phase.title}
                 </h2>
                 <p className="phase__desc" style={{ color: 'var(--body-text)', lineHeight: 1.6, marginTop: '12px' }}>

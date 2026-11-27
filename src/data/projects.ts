@@ -3,10 +3,9 @@ export interface ProjectLink {
   url: string;
 }
 
-export interface ProjectSpec {
-  label: string;
-  value: string;
-}
+export type ProjectSpec =
+  | { label: string; value: string; liveListingCount?: false }
+  | { label: string; liveListingCount: true; value?: never };
 
 export interface ProjectHighlight {
   title: string;
@@ -210,7 +209,7 @@ export const projects: Project[] = [
       { label: 'Scraping Architecture', value: 'Isolated per-company crawlers' },
       { label: 'Ingest Security', value: 'DRF serializers & ingest key auth' },
       { label: 'Deduplication', value: 'Deterministic source URL indexing' },
-      { label: 'Data Volume', value: '1,600+ verified listings indexed' },
+      { label: 'Data Volume', liveListingCount: true },
     ],
     problemPoints: [
       'Tech opportunities are scattered across dozens of individual company career pages with no single source.',
@@ -278,3 +277,7 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const artifactProjects = ['jobharvester', 'bomwatcher', 'sitescopia']
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is Project => project !== undefined);

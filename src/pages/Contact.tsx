@@ -4,46 +4,46 @@ import { ArrowRight, Loader2, CheckCircle2 } from 'lucide-react';
 import { services } from '../data/services';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
+import InlineIcon from '../components/InlineIcon';
 
 interface FormErrors {
+  intent?: string;
+  requirements?: string;
   name?: string;
   email?: string;
-  message?: string;
-  budget?: string;
 }
 
 export default function Contact() {
   useSeo({
     title: 'Start a project | ArixPro',
     description:
-      'Direct engineer review. Scope, architecture, and a guaranteed fixed quote within one business day.',
+      'Direct engineer review, entirely by email. Feasibility, questions, and the road to a fixed quote — no sales call unless you ask for one.',
     canonical: 'https://arixpro.com/contact',
   });
 
   const [searchParams] = useSearchParams();
 
+  const [intent, setIntent] = useState('');
+  const [requirements, setRequirements] = useState(() => {
+    const serviceSlug = searchParams.get('service');
+    const matched = services.find((service) => service.slug === serviceSlug);
+    return matched ? `I want to scope a project: ${matched.name}.` : '';
+  });
+  const [connects, setConnects] = useState('');
+  const [timeline, setTimeline] = useState('No fixed deadline');
+  const [budget, setBudget] = useState('Not sure yet');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [message, setMessage] = useState(() => {
-    const serviceSlug = searchParams.get('service');
-    if (serviceSlug) {
-      const matched = services.find((s) => s.slug === serviceSlug);
-      if (matched) {
-        return `I want to scope a project: ${matched.name}.`;
-      }
-    }
-    return '';
-  });
-  const [budget, setBudget] = useState('');
+  const [company, setCompany] = useState('');
+  const [links, setLinks] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [submittedEmail, setSubmittedEmail] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
+  const intentInputRef = useRef<HTMLSelectElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
   const messageInputRef = useRef<HTMLTextAreaElement>(null);
-  const budgetInputRef = useRef<HTMLInputElement>(null);
   const okButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -64,8 +64,9 @@ export default function Contact() {
   };
 
   const formspreeId = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined;
-  const hasWhatsApp = typeof whatsappNumber === 'string' && whatsappNumber.trim().length > 0;
+
+  const validateIntent = (val: string): string | undefined =>
+    val ? undefined : 'Please choose what you need.';
 
   const validateName = (val: string): string | undefined => {
     const trimmed = val.trim();
@@ -95,26 +96,20 @@ export default function Contact() {
     return undefined;
   };
 
-  const validateMessage = (val: string): string | undefined => {
+  const validateRequirements = (val: string): string | undefined => {
     const trimmed = val.trim();
     if (!trimmed) {
-      return 'Please describe what you want to build.';
-    }
-    if (trimmed.length < 10) {
-      return 'Please provide a bit more detail (at least 10 characters).';
+      return 'Please describe your idea or requirements.';
     }
     return undefined;
   };
 
-  const validateBudget = (val: string): string | undefined => {
-    const trimmed = val.trim();
-    if (!trimmed) {
-      return undefined;
+  const handleIntentChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const val = e.target.value;
+    setIntent(val);
+    if (touched.intent) {
+      setErrors((prev) => ({ ...prev, intent: validateIntent(val) }));
     }
-    if (!/^\d+$/.test(trimmed)) {
-      return 'Budget must contain digits only (e.g. 5000).';
-    }
-    return undefined;
   };
 
   const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -124,8 +119,6 @@ export default function Contact() {
       setErrors((prev) => ({ ...prev, name: 'Name cannot contain numbers.' }));
     } else if (touched.name) {
       setErrors((prev) => ({ ...prev, name: validateName(val) }));
-    } else if (errors.name) {
-      setErrors((prev) => ({ ...prev, name: undefined }));
     }
   };
 
@@ -147,49 +140,43 @@ export default function Contact() {
     setErrors((prev) => ({ ...prev, email: validateEmail(email) }));
   };
 
-  const handleMessageChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+  const handleRequirementsChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
-    setMessage(val);
-    if (touched.message) {
-      setErrors((prev) => ({ ...prev, message: validateMessage(val) }));
+    setRequirements(val);
+    if (touched.requirements) {
+      setErrors((prev) => ({ ...prev, requirements: validateRequirements(val) }));
     }
   };
 
-  const handleMessageBlur = () => {
-    setTouched((prev) => ({ ...prev, message: true }));
-    setErrors((prev) => ({ ...prev, message: validateMessage(message) }));
-  };
-
-  const handleBudgetChange = (e: ChangeEvent<HTMLInputElement>) => {
-    // Only accept numeric digits
-    const digitsOnly = e.target.value.replace(/[^0-9]/g, '');
-    setBudget(digitsOnly);
-    if (touched.budget) {
-      setErrors((prev) => ({ ...prev, budget: validateBudget(digitsOnly) }));
-    }
-  };
-
-  const handleBudgetBlur = () => {
-    setTouched((prev) => ({ ...prev, budget: true }));
-    setErrors((prev) => ({ ...prev, budget: validateBudget(budget) }));
+  const handleRequirementsBlur = () => {
+    setTouched((prev) => ({ ...prev, requirements: true }));
+    setErrors((prev) => ({ ...prev, requirements: validateRequirements(requirements) }));
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
+    const intentErr = validateIntent(intent);
+    const requirementsErr = validateRequirements(requirements);
     const nameErr = validateName(name);
     const emailErr = validateEmail(email);
-    const messageErr = validateMessage(message);
-    const budgetErr = validateBudget(budget);
 
-    setTouched({ name: true, email: true, message: true, budget: true });
+    setTouched({ intent: true, requirements: true, name: true, email: true });
     setErrors({
+      intent: intentErr,
+      requirements: requirementsErr,
       name: nameErr,
       email: emailErr,
-      message: messageErr,
-      budget: budgetErr,
     });
 
+    if (intentErr) {
+      intentInputRef.current?.focus();
+      return;
+    }
+    if (requirementsErr) {
+      messageInputRef.current?.focus();
+      return;
+    }
     if (nameErr) {
       nameInputRef.current?.focus();
       return;
@@ -198,16 +185,19 @@ export default function Contact() {
       emailInputRef.current?.focus();
       return;
     }
-    if (messageErr) {
-      messageInputRef.current?.focus();
-      return;
-    }
-    if (budgetErr) {
-      budgetInputRef.current?.focus();
-      return;
-    }
-
-    const budgetFormatted = budget ? `$${Number(budget).toLocaleString()} USD` : 'Not specified';
+    const brief = [
+      ['What do you need?', intent],
+      ['Your idea or requirements', requirements.trim()],
+      ['Anything it must work with?', connects.trim() || 'Not provided'],
+      ['Timeline', timeline],
+      ['Estimated budget', budget],
+      ['Name', name.trim()],
+      ['Email', email.trim()],
+      ['Company', company.trim() || 'Not provided'],
+      ['Links', links.trim() || 'Not provided'],
+    ]
+      .map(([label, value]) => `${label}:\n${value}`)
+      .join('\n\n');
 
     if (formspreeId && formspreeId.trim()) {
       setStatus('sending');
@@ -219,20 +209,31 @@ export default function Contact() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
+            _subject: 'New project brief — arixpro.com',
+            intent,
+            requirements: requirements.trim(),
+            connects: connects.trim() || 'Not provided',
+            timeline,
+            budget,
             name: name.trim(),
             email: email.trim(),
-            message: message.trim(),
-            budget: budgetFormatted,
+            company: company.trim() || 'Not provided',
+            links: links.trim() || 'Not provided',
+            message: brief,
           }),
         });
 
         if (response.ok) {
-          setSubmittedEmail(email.trim());
           setStatus('success');
+          setIntent('');
+          setRequirements('');
+          setConnects('');
+          setTimeline('No fixed deadline');
+          setBudget('Not sure yet');
           setName('');
           setEmail('');
-          setMessage('');
-          setBudget('');
+          setCompany('');
+          setLinks('');
           setErrors({});
           setTouched({});
         } else {
@@ -244,11 +245,10 @@ export default function Contact() {
     } else {
       // If VITE_FORMSPREE_ID is not configured, do not fake a submission.
       // Direct the user to their mail client instead.
-      const bodyText = `Name: ${name.trim()}\nEmail: ${email.trim()}\nBudget: ${budgetFormatted}\n\nProject details:\n${message.trim()}`;
       if (typeof window !== 'undefined') {
         window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-          `Project Inquiry from ${name.trim()}`
-        )}&body=${encodeURIComponent(bodyText)}`;
+          'Project brief'
+        )}&body=${encodeURIComponent(brief)}`;
       }
     }
   };
@@ -260,13 +260,127 @@ export default function Contact() {
           <p className="section-label">Start a Project</p>
           <h1 id="contact-heading">Tell us what you want to build</h1>
           <p className="section-note">
-            Direct engineer review. Scope, architecture, and a fixed quote within one business day.
+            Direct engineer review, entirely by email. Feasibility, questions, and the road to a fixed quote —{' '}
+            <InlineIcon
+              category="ui"
+              name="phone-off"
+              size={18}
+              className="inline-icon--contact-no-call"
+            />{' '}
+            no sales call unless you ask for one.
           </p>
         </div>
 
         <div className="contact-layout">
           <div>
             <form onSubmit={handleSubmit} noValidate>
+                <div className="form-group">
+                  <label htmlFor="contact-intent">What do you need? *</label>
+                  <select
+                    ref={intentInputRef}
+                    id="contact-intent"
+                    name="intent"
+                    required
+                    value={intent}
+                    onChange={handleIntentChange}
+                    onBlur={() => {
+                      setTouched((prev) => ({ ...prev, intent: true }));
+                      setErrors((prev) => ({ ...prev, intent: validateIntent(intent) }));
+                    }}
+                    aria-invalid={!!errors.intent}
+                    aria-describedby={errors.intent ? 'contact-intent-error' : undefined}
+                  >
+                    <option value="" disabled>Select one</option>
+                    <option>Discuss an idea — check if it's feasible</option>
+                    <option>Build something new</option>
+                    <option>Fix or scale an existing system</option>
+                    <option>Backend audit — $750 fixed</option>
+                    <option>Something else</option>
+                  </select>
+                  {errors.intent && (
+                    <p id="contact-intent-error" className="field-error" role="alert">
+                      {errors.intent}
+                    </p>
+                  )}
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="contact-requirements">Your idea or requirements *</label>
+                  <p id="contact-requirements-help" className="field-help">
+                    Write it the way you'd brief an engineer: what it must do, what it must connect to, deadlines, tools you already use. Custom instructions are welcome — the more specific you are, the more specific the reply.
+                  </p>
+                  <textarea
+                    ref={messageInputRef}
+                    id="contact-requirements"
+                    name="requirements"
+                    required
+                    rows={6}
+                    value={requirements}
+                    placeholder={
+                      intent === "Discuss an idea — check if it's feasible"
+                        ? 'What does it do? Who is it for? How do you see it working?'
+                        : 'Describe what you want built or fixed…'
+                    }
+                    onChange={handleRequirementsChange}
+                    onBlur={handleRequirementsBlur}
+                    aria-invalid={!!errors.requirements}
+                    aria-describedby={
+                      errors.requirements
+                        ? 'contact-requirements-help contact-requirements-error'
+                        : 'contact-requirements-help'
+                    }
+                  />
+                  {errors.requirements && (
+                    <p id="contact-requirements-error" className="field-error" role="alert">
+                      {errors.requirements}
+                    </p>
+                  )}
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="contact-connects">Anything it must work with? (optional)</label>
+                  <input
+                    id="contact-connects"
+                    name="connects"
+                    type="text"
+                    value={connects}
+                    onChange={(e) => setConnects(e.target.value)}
+                    placeholder="Existing app, database, Stripe, another API, a spreadsheet…"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="contact-timeline">Timeline *</label>
+                  <select
+                    id="contact-timeline"
+                    name="timeline"
+                    required
+                    value={timeline}
+                    onChange={(e) => setTimeline(e.target.value)}
+                  >
+                    <option>As soon as possible</option>
+                    <option>Within a month</option>
+                    <option>1–3 months</option>
+                    <option>No fixed deadline</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="contact-budget">Estimated budget (optional)</label>
+                  <select
+                    id="contact-budget"
+                    name="budget"
+                    value={budget}
+                    onChange={(e) => setBudget(e.target.value)}
+                  >
+                    <option>Not sure yet</option>
+                    <option>Under $2,500</option>
+                    <option>$2,500 – $4,500</option>
+                    <option>$4,500 – $10,000</option>
+                    <option>Over $10,000</option>
+                  </select>
+                </div>
+
                 <div className="form-group">
                   <label htmlFor="contact-name">Name *</label>
                   <input
@@ -312,47 +426,27 @@ export default function Contact() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="contact-message">What do you want to build? *</label>
-                  <textarea
-                    ref={messageInputRef}
-                    id="contact-message"
-                    name="message"
-                    required
-                    rows={5}
-                    value={message}
-                    onChange={handleMessageChange}
-                    onBlur={handleMessageBlur}
-                    aria-invalid={!!errors.message}
-                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  <label htmlFor="contact-company">Company (optional)</label>
+                  <input
+                    id="contact-company"
+                    name="company"
+                    type="text"
+                    autoComplete="organization"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
                   />
-                  {errors.message && (
-                    <p id="contact-message-error" className="field-error" role="alert">
-                      {errors.message}
-                    </p>
-                  )}
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="contact-budget">Estimated budget (USD, optional)</label>
+                  <label htmlFor="contact-links">Links (optional)</label>
                   <input
-                    ref={budgetInputRef}
-                    id="contact-budget"
-                    name="budget"
+                    id="contact-links"
+                    name="links"
                     type="text"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    placeholder="e.g. 5000"
-                    value={budget}
-                    onChange={handleBudgetChange}
-                    onBlur={handleBudgetBlur}
-                    aria-invalid={!!errors.budget}
-                    aria-describedby={errors.budget ? 'contact-budget-error' : undefined}
+                    value={links}
+                    onChange={(e) => setLinks(e.target.value)}
+                    placeholder="Current site, GitHub, docs — anything that helps"
                   />
-                  {errors.budget && (
-                    <p id="contact-budget-error" className="field-error" role="alert">
-                      {errors.budget}
-                    </p>
-                  )}
                 </div>
 
                 <p className="form-privacy">
@@ -380,7 +474,7 @@ export default function Contact() {
                       </>
                     ) : (
                       <>
-                        Send enquiry <ArrowRight size={16} className="btn-arrow" />
+                        Send the brief <ArrowRight size={16} className="btn-arrow" />
                       </>
                     )}
                   </button>
@@ -388,11 +482,24 @@ export default function Contact() {
                   {status === 'sending' && (
                     <p className="form-sending" role="status" aria-live="polite">
                       <Loader2 size={15} className="spin-loader" />
-                      <span>Submitting your enquiry, please wait…</span>
+                      <span>Submitting your brief, please wait…</span>
                     </p>
                   )}
                 </div>
+
               </form>
+
+              <section className="plain-email" aria-labelledby="plain-email-heading">
+                <h2 id="plain-email-heading">Rather write a normal email?</h2>
+                <p>
+                  Same inbox, same reply time. Write to contact@arixpro.com — if it helps, start with what you're building, what it must do, and when you need it.
+                </p>
+                <a className="btn btn-outline" href={`mailto:${site.email}?subject=Project%20brief&body=${encodeURIComponent(
+                  "What I'm building:\n\nWhat it must do:\n\nIt needs to work with:\n\nTimeline:\n\nBudget:"
+                )}`}>
+                  <InlineIcon category="ui" name="mail" size={20} /> Email us a brief
+                </a>
+              </section>
           </div>
 
           <aside className="sidebar-box" aria-labelledby="commitment-heading">
@@ -401,19 +508,19 @@ export default function Contact() {
             </h2>
             <ul className="sidebar-bullets">
               <li>
-                <strong>Talk directly with an engineer</strong>
-                <span>You'll speak with someone who actually builds software — no sales reps or pushy pitches.</span>
+                <strong><InlineIcon category="ui" name="code" size={20} /> Talk directly with an engineer</strong>
+                <span>You'll write with an engineer — the people who would build it. No sales reps, no pushy pitches, and no call unless you ask for one.</span>
               </li>
               <li>
-                <strong>A clear reply within 24 hours</strong>
+                <strong><InlineIcon category="ui" name="clock" size={20} /> A clear reply within 24 hours</strong>
                 <span>We'll review your notes and share honest thoughts on feasibility, timeline, and architecture.</span>
               </li>
               <li>
-                <strong>Fixed, upfront pricing</strong>
-                <span>Once we agree on what to build, the price is locked before work starts. No surprise invoices.</span>
+                <strong><InlineIcon category="ui" name="badge-check" size={20} /> No blind numbers</strong>
+                <span>We won't price an idea we haven't scoped. First you get feasibility notes and a proper scope — then one fixed quote, and that number doesn't move. No surprise invoices.</span>
               </li>
               <li>
-                <strong>Your project stays private</strong>
+                <strong><InlineIcon category="ui" name="lock" size={20} /> Your project stays private</strong>
                 <span>Everything you share is strictly confidential. We're happy to sign an NDA before diving into details.</span>
               </li>
             </ul>
@@ -425,19 +532,6 @@ export default function Contact() {
                 {site.email}
               </a>
             </div>
-            {hasWhatsApp && (
-              <p style={{ marginTop: '12px' }}>
-                <a
-                  href={`https://wa.me/${whatsappNumber.trim()}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline"
-                  style={{ width: '100%', marginTop: '8px' }}
-                >
-                  WhatsApp us ↗
-                </a>
-              </p>
-            )}
           </aside>
         </div>
       </div>
@@ -452,18 +546,14 @@ export default function Contact() {
             className="modal-dialog"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="dialog-title"
-            aria-describedby="dialog-desc"
+            aria-label="Project brief received"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-icon-badge" aria-hidden="true">
               <CheckCircle2 size={30} strokeWidth={2.2} />
             </div>
-            <h2 id="dialog-title" className="modal-title">
-              Received · Thank you
-            </h2>
             <p id="dialog-desc" className="modal-body">
-              We will review your project and reply to <strong>{submittedEmail}</strong> within one business day.
+              Received — thank you. An engineer will reply to your email within one business day with feasibility notes and the next steps. No call is required; if you'd like one at any point, just say so in the thread.
             </p>
             <div className="modal-actions">
               <button

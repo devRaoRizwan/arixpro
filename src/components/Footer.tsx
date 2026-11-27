@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { site } from '../data/site'
+import InlineIcon from './InlineIcon'
 
 export default function Footer() {
   return (
@@ -10,10 +11,14 @@ export default function Footer() {
           <div className="footer__brand">
             <Logo isFooter />
             <p className="footer__copy">
-              Backend-first software studio, Lahore, Pakistan.
+              Backend-first software studio,{' '}
+              <InlineIcon category="ui" name="map-pin" size={18} className="inline-icon--location" />{' '}
+              Lahore, Pakistan.
             </p>
             <p className="footer__copy">
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`mailto:${site.email}`}>
+                <InlineIcon category="ui" name="mail" size={18} /> {site.email}
+              </a>
             </p>
           </div>
 

@@ -1,12 +1,10 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { projects } from '../data/projects';
+import ProjectArtifact from '../components/ProjectArtifact';
+import { artifactProjects } from '../data/projects';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
 import ClosingCta from '../components/ClosingCta';
 
 export default function Work() {
-  const navigate = useNavigate();
   useSeo({
     title: 'Work | ArixPro',
     description:
@@ -27,54 +25,17 @@ export default function Work() {
             </p>
           </div>
 
-          <div className="work-grid">
-            {projects.map((project) => (
-              <article
+          <div className="project-artifact-list">
+            {artifactProjects.map((project, index) => (
+              <ProjectArtifact
                 key={project.slug}
-                className="work-card-minimal"
-                aria-labelledby={`proj-${project.slug}`}
-                onClick={(e) => {
-                  if ((e.target as HTMLElement).closest('a, button')) return;
-                  navigate(`/work/${project.slug}`);
-                }}
-              >
-                <div>
-                  <div className="work-card-minimal__identity">
-                    {project.logo && (
-                      <img
-                        src={project.logo}
-                        alt=""
-                        className="work-card-minimal__logo"
-                        width={38}
-                        height={38}
-                        loading="lazy"
-                      />
-                    )}
-                    <h2 id={`proj-${project.slug}`} className="work-card-minimal__title">
-                      <Link to={`/work/${project.slug}`}>{project.name}</Link>
-                    </h2>
-                  </div>
-
-                  <p className="work-card-minimal__desc">{project.brief}</p>
-                </div>
-
-                <div className="work-card-minimal__bottom">
-                  <div className="work-card-minimal__stack">
-                    {project.stack.map((item) => (
-                      <span key={item} className="work-card-minimal__pill">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-
-                  <Link
-                    to={`/work/${project.slug}`}
-                    className="work-card-minimal__link"
-                  >
-                    Deep dive architecture <ArrowRight size={15} className="btn-arrow" />
-                  </Link>
-                </div>
-              </article>
+                project={project}
+                reverse={index === 1}
+                linkText="Deep dive architecture"
+                linkClassName="project-artifact__link"
+                showArrow
+                showListingCount={project.slug === 'jobharvester'}
+              />
             ))}
           </div>
         </div>
