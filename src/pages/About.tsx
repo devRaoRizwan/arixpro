@@ -1,5 +1,4 @@
 import { useSeo } from '../hooks/useSeo';
-import ClosingCta from '../components/ClosingCta';
 
 const ABOUT_POINTS = [
   {
@@ -74,7 +73,6 @@ export default function About() {
         </div>
       </section>
 
-      <ClosingCta />
     </>
   );
 }

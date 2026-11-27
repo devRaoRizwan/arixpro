@@ -2,7 +2,6 @@ import ProjectArtifact from '../components/ProjectArtifact';
 import { artifactProjects } from '../data/projects';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
-import ClosingCta from '../components/ClosingCta';
 
 export default function Work() {
   useSeo({
@@ -39,8 +38,6 @@ export default function Work() {
           </div>
         </div>
       </section>
-
-      <ClosingCta />
     </div>
   );
 }

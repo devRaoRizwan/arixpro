@@ -4,7 +4,6 @@ import { projects, Project } from '../data/projects';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
 import NotFound from './NotFound';
-import ClosingCta from '../components/ClosingCta';
 import LiveListingCount from '../components/LiveListingCount';
 import { ProductScreenshot, ProductTile, ProjectArtifactImage } from '../components/ProjectArtifact';
 import InlineIcon, { TechMark } from '../components/InlineIcon';
@@ -216,7 +215,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
         </div>
       </article>
 
-      <ClosingCta />
+
     </div>
   );
 }

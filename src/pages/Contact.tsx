@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect, type FormEvent, type ChangeEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowRight, Loader2, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { services } from '../data/services';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
-import InlineIcon from '../components/InlineIcon';
+import CustomSelect from '../components/CustomSelect';
 
 interface FormErrors {
   intent?: string;
@@ -13,11 +13,15 @@ interface FormErrors {
   email?: string;
 }
 
+const intentOptions = ['Discuss an idea', 'Build something new', 'Fix or scale an existing system', 'Backend audit', 'Something else'];
+const timelineOptions = ['As soon as possible', 'Within a month', '1–3 months', 'No fixed deadline'];
+const budgetOptions = ['Not sure yet', 'Under $2,500', '$2,500 – $4,500', '$4,500 – $10,000', 'Over $10,000'];
+
 export default function Contact() {
   useSeo({
     title: 'Start a project | ArixPro',
     description:
-      'Direct engineer review, entirely by email. Feasibility, questions, and the road to a fixed quote — no sales call unless you ask for one.',
+      'Share what you are building. An ArixPro engineer will review your brief and reply by email with clear next steps.',
     canonical: 'https://arixpro.com/contact',
   });
 
@@ -40,7 +44,7 @@ export default function Contact() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
-  const intentInputRef = useRef<HTMLSelectElement>(null);
+  const intentInputRef = useRef<HTMLButtonElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
   const messageInputRef = useRef<HTMLTextAreaElement>(null);
@@ -104,8 +108,7 @@ export default function Contact() {
     return undefined;
   };
 
-  const handleIntentChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    const val = e.target.value;
+  const handleIntentChange = (val: string) => {
     setIntent(val);
     if (touched.intent) {
       setErrors((prev) => ({ ...prev, intent: validateIntent(val) }));
@@ -260,14 +263,7 @@ export default function Contact() {
           <p className="section-label">Start a Project</p>
           <h1 id="contact-heading">Tell us what you want to build</h1>
           <p className="section-note">
-            Direct engineer review, entirely by email. Feasibility, questions, and the road to a fixed quote —{' '}
-            <InlineIcon
-              category="ui"
-              name="phone-off"
-              size={18}
-              className="inline-icon--contact-no-call"
-            />{' '}
-            no sales call unless you ask for one.
+            Share what you are building. An engineer will review your brief and reply by email with clear next steps.
           </p>
         </div>
 
@@ -276,27 +272,21 @@ export default function Contact() {
             <form onSubmit={handleSubmit} noValidate>
                 <div className="form-group">
                   <label htmlFor="contact-intent">What do you need? *</label>
-                  <select
-                    ref={intentInputRef}
+                  <CustomSelect
                     id="contact-intent"
                     name="intent"
-                    required
                     value={intent}
+                    options={intentOptions}
                     onChange={handleIntentChange}
+                    buttonRef={intentInputRef}
+                    required
+                    invalid={!!errors.intent}
+                    describedBy={errors.intent ? 'contact-intent-error' : undefined}
                     onBlur={() => {
                       setTouched((prev) => ({ ...prev, intent: true }));
                       setErrors((prev) => ({ ...prev, intent: validateIntent(intent) }));
                     }}
-                    aria-invalid={!!errors.intent}
-                    aria-describedby={errors.intent ? 'contact-intent-error' : undefined}
-                  >
-                    <option value="" disabled>Select one</option>
-                    <option>Discuss an idea — check if it's feasible</option>
-                    <option>Build something new</option>
-                    <option>Fix or scale an existing system</option>
-                    <option>Backend audit — $750 fixed</option>
-                    <option>Something else</option>
-                  </select>
+                  />
                   {errors.intent && (
                     <p id="contact-intent-error" className="field-error" role="alert">
                       {errors.intent}
@@ -307,7 +297,7 @@ export default function Contact() {
                 <div className="form-group">
                   <label htmlFor="contact-requirements">Your idea or requirements *</label>
                   <p id="contact-requirements-help" className="field-help">
-                    Write it the way you'd brief an engineer: what it must do, what it must connect to, deadlines, tools you already use. Custom instructions are welcome — the more specific you are, the more specific the reply.
+                    Tell us what it should do, what it connects to, and any deadlines or tools we should know about.
                   </p>
                   <textarea
                     ref={messageInputRef}
@@ -317,7 +307,7 @@ export default function Contact() {
                     rows={6}
                     value={requirements}
                     placeholder={
-                      intent === "Discuss an idea — check if it's feasible"
+                      intent === 'Discuss an idea'
                         ? 'What does it do? Who is it for? How do you see it working?'
                         : 'Describe what you want built or fixed…'
                     }
@@ -351,34 +341,25 @@ export default function Contact() {
 
                 <div className="form-group">
                   <label htmlFor="contact-timeline">Timeline *</label>
-                  <select
+                  <CustomSelect
                     id="contact-timeline"
                     name="timeline"
-                    required
                     value={timeline}
-                    onChange={(e) => setTimeline(e.target.value)}
-                  >
-                    <option>As soon as possible</option>
-                    <option>Within a month</option>
-                    <option>1–3 months</option>
-                    <option>No fixed deadline</option>
-                  </select>
+                    options={timelineOptions}
+                    onChange={setTimeline}
+                    required
+                  />
                 </div>
 
                 <div className="form-group">
                   <label htmlFor="contact-budget">Estimated budget (optional)</label>
-                  <select
+                  <CustomSelect
                     id="contact-budget"
                     name="budget"
                     value={budget}
-                    onChange={(e) => setBudget(e.target.value)}
-                  >
-                    <option>Not sure yet</option>
-                    <option>Under $2,500</option>
-                    <option>$2,500 – $4,500</option>
-                    <option>$4,500 – $10,000</option>
-                    <option>Over $10,000</option>
-                  </select>
+                    options={budgetOptions}
+                    onChange={setBudget}
+                  />
                 </div>
 
                 <div className="form-group">
@@ -489,17 +470,6 @@ export default function Contact() {
 
               </form>
 
-              <section className="plain-email" aria-labelledby="plain-email-heading">
-                <h2 id="plain-email-heading">Rather write a normal email?</h2>
-                <p>
-                  Same inbox, same reply time. Write to contact@arixpro.com — if it helps, start with what you're building, what it must do, and when you need it.
-                </p>
-                <a className="btn btn-outline" href={`mailto:${site.email}?subject=Project%20brief&body=${encodeURIComponent(
-                  "What I'm building:\n\nWhat it must do:\n\nIt needs to work with:\n\nTimeline:\n\nBudget:"
-                )}`}>
-                  <InlineIcon category="ui" name="mail" size={20} /> Email us a brief
-                </a>
-              </section>
           </div>
 
           <aside className="sidebar-box" aria-labelledby="commitment-heading">
@@ -508,19 +478,19 @@ export default function Contact() {
             </h2>
             <ul className="sidebar-bullets">
               <li>
-                <strong><InlineIcon category="ui" name="code" size={20} /> Talk directly with an engineer</strong>
+                <strong>Talk directly with an engineer</strong>
                 <span>You write directly with the engineer who would build it. Calls happen only if you ask for one.</span>
               </li>
               <li>
-                <strong><InlineIcon category="ui" name="clock" size={20} /> A clear reply within 24 hours</strong>
+                <strong>A clear reply within 24 hours</strong>
                 <span>We'll review your notes and share honest thoughts on feasibility, timeline, and architecture.</span>
               </li>
               <li>
-                <strong><InlineIcon category="ui" name="badge-check" size={20} /> No blind numbers</strong>
+                <strong>No blind numbers</strong>
                 <span>We won't price an idea we haven't scoped. First you get feasibility notes and a proper scope — then one fixed quote, and that number doesn't move. No surprise invoices.</span>
               </li>
               <li>
-                <strong><InlineIcon category="ui" name="lock" size={20} /> Your project stays private</strong>
+                <strong>Your project stays private</strong>
                 <span>Everything you share is strictly confidential. We're happy to sign an NDA before diving into details.</span>
               </li>
             </ul>

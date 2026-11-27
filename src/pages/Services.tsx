@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useSeo } from '../hooks/useSeo'
 import { services } from '../data/services'
-import ClosingCta from '../components/ClosingCta'
 import InlineIcon, { TechMark } from '../components/InlineIcon'
 
 function serviceIcon(slug: string): string | undefined {
@@ -33,7 +32,7 @@ export default function Services() {
   return (
     <>
       {/* Services offerings */}
-      <section className="section section--dots" aria-labelledby="services-page-title">
+      <section className="section section--capabilities" aria-labelledby="services-page-title">
         <div className="container">
           <div className="section-heading">
             <p className="section-label">Engineering Capabilities</p>
@@ -52,13 +51,21 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="capability-sheet">
+          <div className="capability-sheet capability-sheet--detailed">
             {services.map((service) => (
               <article className="capability-row capability-row--detailed" key={service.slug}>
-                <h2 className="capability-row-name">
-                  <CapabilityIcon slug={service.slug} />
-                  {service.name}
-                </h2>
+                <div className="capability-row-overview">
+                  <h2 className="capability-row-name">
+                    <CapabilityIcon slug={service.slug} />
+                    {service.name}
+                  </h2>
+                  <p className="capability-row-summary">{service.shortDesc}</p>
+                  <div className="capability-row-stack" aria-label="Technology stack">
+                    {service.stack.map((item) => (
+                      <TechMark key={item} label={item} size={20} />
+                    ))}
+                  </div>
+                </div>
                 <div className="capability-row-detail">
                   <p>{service.outcome}</p>
                   <p className="capability-row-label">What we deliver</p>
@@ -75,16 +82,12 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <div className="capability-row-stack" aria-label="Technology stack">
-                    {service.stack.map((item) => (
-                      <TechMark key={item} label={item} size={20} />
-                    ))}
-                  </div>
                   <Link
                     to={`/contact?service=${service.slug}`}
-                    className="capability-row-link"
+                    className="btn btn-outline capability-row-link"
                   >
                     Scope this project
+                    <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -93,45 +96,42 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Engineering Consultation Band */}
+      {/* Service scoping guide */}
       <section className="section section--consultation" aria-labelledby="consult-heading">
         <div className="container">
-          <div className="services-cta-banner">
-            <div style={{ maxWidth: '64ch' }}>
-              <p className="section-label" style={{ marginBottom: '12px' }}>
-                Direct Engineering Review
-              </p>
-              <h2
-                id="consult-heading"
-                style={{ color: 'var(--ink)', marginBottom: '16px' }}
-              >
-                Have a custom technical challenge?
-              </h2>
-              <p
-                style={{
-                  color: 'var(--muted)',
-                  fontSize: '1.0625rem',
-                  lineHeight: 1.6,
-                }}
-              >
-                Bring a scraping cluster, an event-driven worker pipeline or a web platform idea.
-                An engineer can review its feasibility, architecture and scope with you.
+          <div className="service-scoping">
+            <div className="service-scoping-intro">
+              <p className="section-label">How we scope the work</p>
+              <h2 id="consult-heading">From capability to a fixed scope</h2>
+              <p>
+                Before development starts, we turn your requirements into a
+                defined plan and a price you can approve.
               </p>
             </div>
-            <div>
-              <Link
-                to="/contact"
-                className="btn btn-primary"
-              >
-                Start a project discussion <ArrowRight size={16} className="btn-arrow" />
-              </Link>
-            </div>
+            <ol className="service-scoping-steps">
+              <li>
+                <span className="service-scoping-number mono">01</span>
+                <h3>Describe the work</h3>
+                <p>Tell us about the workflow, users and problem to solve.</p>
+              </li>
+              <li>
+                <span className="service-scoping-number mono">02</span>
+                <h3>Map the system</h3>
+                <p>We define user flows, the data model and required integrations.</p>
+              </li>
+              <li>
+                <span className="service-scoping-number mono">03</span>
+                <h3>Review the quote</h3>
+                <p>Approve the fixed price and delivery date before code begins.</p>
+              </li>
+            </ol>
+            <Link to="/process" className="btn btn-outline service-scoping-link">
+              See how the process works <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <ClosingCta />
     </>
   )
 }

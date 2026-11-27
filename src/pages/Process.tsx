@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useSeo } from '../hooks/useSeo';
 import { faqs } from '../data/faq';
-import ClosingCta from '../components/ClosingCta';
 import InlineIcon from '../components/InlineIcon';
 
 interface PhaseItem {
@@ -15,37 +14,37 @@ interface PhaseItem {
 const PHASES: PhaseItem[] = [
   {
     step: 'STEP 01',
-    timeframe: 'Days 1 to 3',
+    timeframe: 'Before development',
     title: 'Scope & fixed quote',
     description:
-      'We review your requirements, map the user flows and define the data model. Before any code is written, you approve a fixed quote with delivery dates: the price does not creep later.',
+      'We turn your requirements into user flows, a data model and a written scope. You approve the fixed price and delivery date before development begins.',
     receives:
       'Feature list and user-journey spec · Database schema and integration plan · Guaranteed fixed quote',
   },
   {
     step: 'STEP 02',
-    timeframe: 'Week 1',
+    timeframe: 'First week',
     title: 'Staging link, live',
     description:
-      'Database schema, authentication and the core interface go in first. In week 1 you receive a private staging URL running real software with real queries and real auth, updated on every milestone.',
+      'We share a private staging link so you can try the working interface, database-backed features and sign-in before launch.',
     receives:
       'Live staging environment · Weekly written progress note · Staging build updated per milestone',
   },
   {
     step: 'STEP 03',
-    timeframe: 'Weeks 2 to 4+',
+    timeframe: 'At each milestone',
     title: 'Builds you can test',
     description:
-      'Payments, third-party APIs, background workers and edge cases get built and tested against the staging build you can already click through. Surprises surface here, while they are still cheap to fix.',
+      'We update staging and send a short note on what changed and what comes next. You can test each update and flag issues as development continues.',
     receives:
       'Integrations live on staging · Test pass on real flows · Performance and security check before launch',
   },
   {
     step: 'STEP 04',
-    timeframe: 'Launch & Beyond',
+    timeframe: 'Launch',
     title: 'Handover, all yours',
     description:
-      'Production deployment with SSL and domain configuration, then everything transfers to you: repository, cloud accounts, documentation. 30 days of post-launch fixes and monitoring are included in every build.',
+      'At launch, we transfer the repository, cloud accounts and documentation to you. The build includes 30 days of post-launch fixes.',
     receives:
       'Production launch · Complete repo and cloud account transfer · 30-day warranty and bug fixes',
   },
@@ -96,20 +95,22 @@ export default function Process() {
                     0{idx + 1}
                   </span>
                   <span className="phase-meta">
-                    {phase.step} · {phase.timeframe}
+                    {phase.timeframe}
                   </span>
                 </div>
-                <h2 className="phase-title" style={{ fontSize: '1.35rem', marginTop: '12px' }}>
-                  <InlineIcon
-                    category="ui"
-                    name={phase.step === 'STEP 01' ? 'file-text' : phase.step === 'STEP 02' ? 'eye' : phase.step === 'STEP 03' ? 'hammer' : 'key-round'}
-                    size={20}
-                  />
-                  {phase.title}
-                </h2>
-                <p className="phase-desc" style={{ color: 'var(--body-text)', lineHeight: 1.6, marginTop: '12px' }}>
-                  {phase.description}
-                </p>
+                <div className="phase-content">
+                  <h2 className="phase-title" style={{ fontSize: '1.35rem', marginTop: '12px' }}>
+                    <InlineIcon
+                      category="ui"
+                      name={phase.step === 'STEP 01' ? 'file-text' : phase.step === 'STEP 02' ? 'eye' : phase.step === 'STEP 03' ? 'hammer' : 'key-round'}
+                      size={20}
+                    />
+                    {phase.title}
+                  </h2>
+                  <p className="phase-desc" style={{ color: 'var(--body-text)', lineHeight: 1.6, marginTop: '12px' }}>
+                    {phase.description}
+                  </p>
+                </div>
                 <div className="phase-receives">
                   <div className="phase-receives-label mono">Included Deliverables</div>
                   <p className="mono">{phase.receives}</p>
@@ -201,7 +202,6 @@ export default function Process() {
         </div>
       </section>
 
-      <ClosingCta />
     </>
   );
 }

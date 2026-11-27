@@ -7,7 +7,6 @@ import { services } from '../data/services'
 import { artifactProjects } from '../data/projects'
 import { faqs } from '../data/faq'
 import SectionHeading from '../components/SectionHeading'
-import ClosingCta from '../components/ClosingCta'
 import Reveal from '../components/Reveal'
 import ProjectArtifact from '../components/ProjectArtifact'
 
@@ -30,6 +29,45 @@ function CapabilityIcon({ slug }: { slug: string }) {
 
 const HERO_WORDS = ['fail', 'break', 'hang', 'crash', 'drop']
 
+const techStackGroups = [
+  { technologies: ['Python', 'Django', 'FastAPI', 'Flask'] },
+  { technologies: ['PostgreSQL', 'Redis', 'MongoDB'] },
+  { technologies: ['Celery', 'RabbitMQ'] },
+  { technologies: ['Docker', 'AWS', 'GitHub Actions'] },
+  { technologies: ['React', 'TypeScript'] },
+]
+
+function TechStackTicker() {
+  return (
+    <div
+      className="stack-ticker"
+      role="region"
+      aria-label="Technology stack"
+      tabIndex={0}
+    >
+      <div className="stack-ticker-track">
+        {[0, 1].map((copy) => (
+          <div
+            className="stack-ticker-sequence"
+            key={copy}
+            aria-hidden={copy === 1 ? true : undefined}
+          >
+            {techStackGroups.map((group) => (
+              <div className="stack-ticker-group" key={group.technologies[0]}>
+                {group.technologies.map((technology) => (
+                  <span className="stack-chip" key={technology}>
+                    <TechMark label={technology} size={18} />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function shuffledHeroWords(excludeFirst?: string) {
   const words = [...HERO_WORDS]
   for (let index = words.length - 1; index > 0; index -= 1) {
@@ -47,42 +85,76 @@ function shuffledHeroWords(excludeFirst?: string) {
 
 function HeroWordRotator() {
   const [activeWord, setActiveWord] = useState('break')
+  const [typedText, setTypedText] = useState('break')
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let intervalId: number | undefined
+    let timeoutId: number | undefined
 
     const startRotation = () => {
-      if (intervalId !== undefined) {
-        window.clearInterval(intervalId)
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId)
       }
 
       if (motionPreference.matches) {
         setActiveWord('break')
+        setTypedText('break')
         return
       }
 
       setActiveWord('break')
+      setTypedText('break')
       let words = shuffledHeroWords('break')
       let wordIndex = 0
-      intervalId = window.setInterval(() => {
-        const nextWord = words[wordIndex]
-        setActiveWord(nextWord)
-        wordIndex += 1
 
-        if (wordIndex === words.length) {
-          words = shuffledHeroWords(nextWord)
-          wordIndex = 0
+      const holdWord = (word: string) => {
+        timeoutId = window.setTimeout(() => eraseWord(word, word.length), 3000)
+      }
+
+      const eraseWord = (word: string, length: number) => {
+        if (length === 0) {
+          if (wordIndex === words.length) {
+            words = shuffledHeroWords(word)
+            wordIndex = 0
+          }
+
+          const nextWord = words[wordIndex]
+          wordIndex += 1
+          setActiveWord(nextWord)
+          typeWord(nextWord, 0)
+          return
         }
-      }, 2200)
+
+        timeoutId = window.setTimeout(() => {
+          const remainingLength = length - 1
+          setTypedText(word.slice(0, remainingLength))
+          eraseWord(word, remainingLength)
+        }, 110)
+      }
+
+      const typeWord = (word: string, length: number) => {
+        if (length === word.length) {
+          setTypedText(word)
+          holdWord(word)
+          return
+        }
+
+        timeoutId = window.setTimeout(() => {
+          const nextLength = length + 1
+          setTypedText(word.slice(0, nextLength))
+          typeWord(word, nextLength)
+        }, 130)
+      }
+
+      holdWord('break')
     }
 
     startRotation()
     motionPreference.addEventListener('change', startRotation)
 
     return () => {
-      if (intervalId !== undefined) {
-        window.clearInterval(intervalId)
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId)
       }
       motionPreference.removeEventListener('change', startRotation)
     }
@@ -90,12 +162,13 @@ function HeroWordRotator() {
 
   return (
     <span className="hero-word-slot" aria-hidden="true">
+      <span className="hero-word-measure">break</span>
       {HERO_WORDS.map((word) => (
         <span
           key={word}
           className={word === activeWord ? 'hero-word-active' : undefined}
         >
-          {word}
+          {word === activeWord ? typedText : word}
         </span>
       ))}
     </span>
@@ -129,106 +202,85 @@ export default function Home() {
     <>
       {/* Hero Section */}
       <section className="hero" aria-labelledby="hero-heading">
-        <div className="container">
-          <div className="hero-sign-wrap" aria-hidden="true">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/brand/arixpro-sign.png"
-              className="hero-sign-video"
-            >
-              <source src="/brand/arixpro-sign-animation-hero.webm" type="video/webm" />
-              <img
-                src="/brand/arixpro-sign-animation-hero.gif"
-                alt=""
-                className="hero-sign-fallback"
-              />
-            </video>
-            <img
-              src="/brand/arixpro-sign.png"
-              alt=""
-              className="hero-sign-static"
-            />
+        <div className="container hero-layout">
+          <div className="hero-copy">
+            <p className="hero-label">Software Studio</p>
+
+            <h1 id="hero-heading">
+              <span aria-hidden="true">Backends that don't </span>
+              <HeroWordRotator />
+              <span aria-hidden="true"> when you grow.</span>
+              <span className="visually-hidden">Backends that don't break when you grow.</span>
+            </h1>
           </div>
 
-          <p className="hero-label">
-            Software Studio
-          </p>
+          <div className="hero-detail">
+            <div className="hero-route-line" aria-hidden="true">
+              <svg viewBox="0 0 600 24" fill="none" preserveAspectRatio="none">
+                <circle cx="4" cy="4" r="3.5" fill="#5B2EE5" />
+                <path
+                  className="hero-route-path"
+                  d="M 4 4 H 280 L 300 20 H 596"
+                  stroke="#5B2EE5"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <circle cx="596" cy="20" r="3.5" fill="#5B2EE5" />
+              </svg>
+            </div>
 
-          <h1 id="hero-heading">
-            <span aria-hidden="true">Backends that don't </span>
-            <HeroWordRotator />
-            <span aria-hidden="true"> when you grow.</span>
-            <span className="visually-hidden">Backends that don't break when you grow.</span>
-          </h1>
-
-          <div className="hero-route-line" aria-hidden="true">
-            <svg viewBox="0 0 600 24" fill="none" preserveAspectRatio="none">
-              <circle cx="4" cy="4" r="3.5" fill="#5B2EE5" />
-              <path
-                className="hero-route-path"
-                d="M 4 4 H 280 L 300 20 H 596"
-                stroke="#5B2EE5"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <circle cx="596" cy="20" r="3.5" fill="#5B2EE5" />
-            </svg>
-          </div>
-
-          <p className="hero-sub">
-            ArixPro is a software studio that builds Python backends, APIs and
-            SaaS platforms for startups and growing businesses. We quote a fixed price
-            before any code exists. At handover, the code, the cloud accounts and the IP
-            are yours.
-          </p>
-          <div className="hero-actions">
-            <Link to="/contact" className="btn btn-primary">
-              Start a project <ArrowRight size={16} className="btn-arrow" />
-            </Link>
-            <Link to="/work" className="btn btn-outline-light">
-              See our work
-            </Link>
+            <p className="hero-sub">
+              ArixPro is a software studio that builds Python backends, APIs and
+              SaaS platforms for startups and growing businesses. We quote a fixed price
+              before any code exists. At handover, the code, the cloud accounts and the IP
+              are yours.
+            </p>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn btn-primary">
+                Start a project <ArrowRight size={16} className="btn-arrow" />
+              </Link>
+              <Link to="/work" className="btn btn-outline-light">
+                See our work
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Proof Strip */}
-      <div className="proof-strip">
+      <aside className="proof-strip" aria-label="ArixPro at a glance">
         <div className="container">
-          <div className="proof-strip-inner">
-            <div className="proof-item">
-              <div className="proof-item-stat">100k+ daily requests</div>
-              <div className="proof-item-label">
+          <ul className="proof-strip-inner">
+            <li className="proof-item">
+              <p className="proof-item-stat">100k+ daily requests</p>
+              <p className="proof-item-label">
                 Python and Django APIs handling production traffic
-              </div>
-            </div>
-            <div className="proof-item">
-              <div className="proof-item-stat">3 active products</div>
-              <div className="proof-item-label">
+              </p>
+            </li>
+            <li className="proof-item">
+              <p className="proof-item-stat">3 active products</p>
+              <p className="proof-item-label">
                 Designed, built and maintained by ArixPro
-              </div>
-            </div>
-            <div className="proof-item">
-              <div className="proof-item-stat">100% code ownership</div>
-              <div className="proof-item-label">
+              </p>
+            </li>
+            <li className="proof-item">
+              <p className="proof-item-stat">100% code ownership</p>
+              <p className="proof-item-label">
                 Repository, cloud accounts and IP transferred on launch day
-              </div>
-            </div>
-            <div className="proof-item">
-              <div className="proof-item-stat">Fixed quotes</div>
-              <div className="proof-item-label">
+              </p>
+            </li>
+            <li className="proof-item">
+              <p className="proof-item-stat">Fixed quotes</p>
+              <p className="proof-item-label">
                 You talk to the engineers doing the work, the quote is fixed before we start, and the code is yours at handover.
-              </div>
-            </div>
-          </div>
+              </p>
+            </li>
+          </ul>
         </div>
-      </div>
+      </aside>
 
       {/* Services */}
-      <section className="section section--dots" id="services" aria-labelledby="services-heading">
+      <section className="section section--capabilities" id="services" aria-labelledby="services-heading">
         <div className="container">
           <Reveal>
             <SectionHeading
@@ -245,9 +297,6 @@ export default function Home() {
                   </h3>
                   <div className="capability-row-detail">
                     <p>{service.outcome}</p>
-                    <Link to={`/contact?service=${service.slug}`} className="capability-row-link">
-                      Scope this project
-                    </Link>
                   </div>
                 </article>
               ))}
@@ -276,7 +325,7 @@ export default function Home() {
                   key={project.slug}
                   project={project}
                   linkText="Case study →"
-                  linkClassName="project-artifact-link mono"
+                  linkClassName="btn btn-outline project-artifact-link"
                   titleTag="h3"
                   showListingCount={project.slug === 'jobharvester'}
                   imageLoading={index === 0 ? 'eager' : 'lazy'}
@@ -285,10 +334,6 @@ export default function Home() {
             </div>
           </Reveal>
         </div>
-      </section>
-
-      <section className="home-sign-divider" aria-hidden="true">
-        <img src="/brand/arixpro-sign.png" alt="" />
       </section>
 
       {/* How We Work */}
@@ -303,107 +348,55 @@ export default function Home() {
             <div className="process-grid">
               <div className="process-step">
                 <div className="process-step-badge mono" aria-hidden="true">01</div>
-                <div className="process-step-label">Step 01 · Days 1 to 3</div>
+                <div className="process-step-label">Before development</div>
                 <h3><InlineIcon category="ui" name="file-text" size={20} /> Scope &amp; fixed quote</h3>
                 <p>
-                  We map your user flows and data model, then quote a fixed price
-                  and date. You approve before any code exists. All of it runs over
-                  email, unless you'd rather talk.
+                  We turn your requirements into user flows, a data model and a
+                  written scope. You approve the fixed price and delivery date
+                  before development begins.
                 </p>
               </div>
               <div className="process-step">
                 <div className="process-step-badge mono" aria-hidden="true">02</div>
-                <div className="process-step-label">Step 02 · Week 1</div>
+                <div className="process-step-label">First week</div>
                 <h3><InlineIcon category="ui" name="eye" size={20} /> Staging link, live</h3>
                 <p>
-                  A private staging URL with the real database and auth: click
-                  through actual software in week 1, not mockups.
+                  We share a private staging link so you can try the working
+                  interface, database-backed features and sign-in before launch.
                 </p>
               </div>
               <div className="process-step">
                 <div className="process-step-badge mono" aria-hidden="true">03</div>
-                <div className="process-step-label">Step 03 · Weekly</div>
+                <div className="process-step-label">At each milestone</div>
                 <h3><InlineIcon category="ui" name="hammer" size={20} /> Builds you can test</h3>
                 <p>
-                  Staging updates on every milestone, with a short written note on
-                  what changed and what comes next.
+                  We update staging and send a short note on what changed and
+                  what comes next. You can test each update and flag issues as
+                  development continues.
                 </p>
               </div>
               <div className="process-step">
                 <div className="process-step-badge mono" aria-hidden="true">04</div>
-                <div className="process-step-label">Step 04 · Launch</div>
+                <div className="process-step-label">Launch</div>
                 <h3><InlineIcon category="ui" name="key-round" size={20} /> Handover, all yours</h3>
                 <p>
-                  Production deploy, then full transfer: repository, cloud
-                  accounts, and docs. 30 days of post-launch fixes included.
+                  At launch, we transfer the repository, cloud accounts and
+                  documentation to you. The build includes 30 days of
+                  post-launch fixes.
                 </p>
               </div>
             </div>
 
             {/* Stack block */}
             <div className="stack-block">
-              <div className="stack-block-label">Our Tech Stack</div>
-
-              <div className="stack-grid">
-                <div className="stack-row">
-                  <div className="stack-row-category">
-                    <span>Backend</span>
-                  </div>
-                  <div className="stack-row-items">
-                    <TechMark label="Python" />
-                    <TechMark label="Django" />
-                    <TechMark label="FastAPI" />
-                    <TechMark label="Flask" />
-                  </div>
-                </div>
-
-                <div className="stack-row">
-                  <div className="stack-row-category">
-                    <span>Data</span>
-                  </div>
-                  <div className="stack-row-items">
-                    <TechMark label="PostgreSQL" />
-                    <TechMark label="Redis" />
-                    <TechMark label="MongoDB" />
-                  </div>
-                </div>
-
-                <div className="stack-row">
-                  <div className="stack-row-category">
-                    <span>Async</span>
-                  </div>
-                  <div className="stack-row-items">
-                    <TechMark label="Celery" />
-                    <TechMark label="RabbitMQ" />
-                  </div>
-                </div>
-
-                <div className="stack-row">
-                  <div className="stack-row-category">
-                    <span>Infra</span>
-                  </div>
-                  <div className="stack-row-items">
-                    <TechMark label="Docker" />
-                    <TechMark label="AWS" />
-                    <TechMark label="GitHub Actions" />
-                  </div>
-                </div>
-
-                <div className="stack-row">
-                  <div className="stack-row-category">
-                    <span>Frontend</span>
-                  </div>
-                  <div className="stack-row-items">
-                    <TechMark label="React" />
-                    <TechMark label="TypeScript" />
-                  </div>
-                </div>
+              <div className="stack-block-heading">
+                <h3>Our Tech Stack</h3>
+                <p className="stack-note">
+                  If we cannot defend it in a technical interview, it does not go on
+                  this page.
+                </p>
               </div>
-
-              <p className="stack-note">
-                If we cannot defend it in a technical interview, it does not go on
-                this page.
-              </p>
+              <TechStackTicker />
             </div>
           </Reveal>
         </div>
@@ -450,8 +443,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <ClosingCta />
     </>
   )
 }

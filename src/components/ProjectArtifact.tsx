@@ -138,12 +138,16 @@ export default function ProjectArtifact({
   const TitleTag = titleTag;
 
   return (
-    <article className="project-artifact">
+    <Link
+      to={`/work/${project.slug}`}
+      className="project-artifact"
+      aria-label={`${project.name}: ${linkText}`}
+    >
       <ProjectArtifactImage project={project} loading={imageLoading} />
       <div className="project-artifact-copy">
         <div className="project-artifact-identity">
           <TitleTag className="project-artifact-title">
-            <Link to={`/work/${project.slug}`}>{project.name}</Link>
+            {project.name}
           </TitleTag>
         </div>
         <p className="project-artifact-description">{project.brief}</p>
@@ -163,12 +167,12 @@ export default function ProjectArtifact({
           })}
         </div>
         <div className="project-artifact-link-wrap">
-          <Link to={`/work/${project.slug}`} className={linkClassName}>
+          <span className={linkClassName}>
             {linkText}
             {showArrow && <ArrowRight size={15} className="btn-arrow" />}
-          </Link>
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
