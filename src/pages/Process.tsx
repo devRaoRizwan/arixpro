@@ -55,7 +55,7 @@ export default function Process() {
   useSeo({
     title: 'Process | ArixPro',
     description:
-      'From first call to production launch: simple milestones, working code every week, and the whole thing handed over to you at the end.',
+      'From first email to production launch: a fixed quote, working code every week, and the whole system handed over to you at the end.',
     canonical: 'https://arixpro.com/process',
   });
 
@@ -91,15 +91,15 @@ export default function Process() {
           <div className="phase-list" role="list">
             {PHASES.map((phase, idx) => (
               <article className="phase" key={phase.step} role="listitem">
-                <div className="phase__step-header">
-                  <span className="process-step__badge mono" aria-hidden="true">
+                <div className="phase-step-header">
+                  <span className="process-step-badge mono" aria-hidden="true">
                     0{idx + 1}
                   </span>
-                  <span className="phase__meta">
+                  <span className="phase-meta">
                     {phase.step} · {phase.timeframe}
                   </span>
                 </div>
-                <h2 className="phase__title" style={{ fontSize: '1.35rem', marginTop: '12px' }}>
+                <h2 className="phase-title" style={{ fontSize: '1.35rem', marginTop: '12px' }}>
                   <InlineIcon
                     category="ui"
                     name={phase.step === 'STEP 01' ? 'file-text' : phase.step === 'STEP 02' ? 'eye' : phase.step === 'STEP 03' ? 'hammer' : 'key-round'}
@@ -107,11 +107,11 @@ export default function Process() {
                   />
                   {phase.title}
                 </h2>
-                <p className="phase__desc" style={{ color: 'var(--body-text)', lineHeight: 1.6, marginTop: '12px' }}>
+                <p className="phase-desc" style={{ color: 'var(--body-text)', lineHeight: 1.6, marginTop: '12px' }}>
                   {phase.description}
                 </p>
-                <div className="phase__receives">
-                  <div className="phase__receives-label mono">Included Deliverables</div>
+                <div className="phase-receives">
+                  <div className="phase-receives-label mono">Included Deliverables</div>
                   <p className="mono">{phase.receives}</p>
                 </div>
               </article>
@@ -150,7 +150,7 @@ export default function Process() {
                 margin: 0,
               }}
             >
-              Every build follows automated test suites, type validation, and continuous staging deployments. You interact directly with the engineers writing and shipping your software — no middlemen, no handoff surprises.
+              Every build follows automated test suites, type validation, and continuous staging deployments. You work directly with the engineers writing and shipping your software.
             </p>
           </div>
         </div>

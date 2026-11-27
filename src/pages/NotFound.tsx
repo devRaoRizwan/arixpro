@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="section-label">404 Error</p>
         <h1 id="not-found-heading">This page doesn't exist.</h1>
         <p className="section-note">
-          The link is incorrect or the page has moved. The engineering backends, however, are very real.
+          The link may be incorrect or out of date. Use the links below to return home or browse our work.
         </p>
         <div className="cta-actions">
           <Link to="/" className="btn btn-primary">

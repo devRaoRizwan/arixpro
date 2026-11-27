@@ -509,7 +509,7 @@ export default function Contact() {
             <ul className="sidebar-bullets">
               <li>
                 <strong><InlineIcon category="ui" name="code" size={20} /> Talk directly with an engineer</strong>
-                <span>You'll write with an engineer — the people who would build it. No sales reps, no pushy pitches, and no call unless you ask for one.</span>
+                <span>You write directly with the engineer who would build it. Calls happen only if you ask for one.</span>
               </li>
               <li>
                 <strong><InlineIcon category="ui" name="clock" size={20} /> A clear reply within 24 hours</strong>

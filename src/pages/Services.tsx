@@ -55,26 +55,34 @@ export default function Services() {
           <div className="capability-sheet">
             {services.map((service) => (
               <article className="capability-row capability-row--detailed" key={service.slug}>
-                <h2 className="capability-row__name">
+                <h2 className="capability-row-name">
                   <CapabilityIcon slug={service.slug} />
                   {service.name}
                 </h2>
-                <div className="capability-row__detail">
+                <div className="capability-row-detail">
                   <p>{service.outcome}</p>
-                  <p className="capability-row__label">What we deliver</p>
-                  <ul className="capability-row__deliverables">
+                  <p className="capability-row-label">What we deliver</p>
+                  <ul className="capability-row-deliverables">
                     {service.deliverables.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>
+                        <InlineIcon
+                          category="ui"
+                          name="check"
+                          size={18}
+                          className="deliverable-check"
+                        />
+                        <span>{item}</span>
+                      </li>
                     ))}
                   </ul>
-                  <div className="capability-row__stack" aria-label="Technology stack">
+                  <div className="capability-row-stack" aria-label="Technology stack">
                     {service.stack.map((item) => (
                       <TechMark key={item} label={item} size={20} />
                     ))}
                   </div>
                   <Link
                     to={`/contact?service=${service.slug}`}
-                    className="capability-row__link"
+                    className="capability-row-link"
                   >
                     Scope this project
                   </Link>

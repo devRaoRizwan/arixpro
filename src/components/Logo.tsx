@@ -12,9 +12,9 @@ export default function Logo({ isFooter = false }: LogoProps) {
         src="/brand/arixpro-sign.png"
         alt={isFooter ? '' : 'ArixPro'}
         aria-hidden={isFooter ? true : undefined}
-        className="logo__sign-img"
+        className="logo-sign-img"
       />
-      <span className="logo__wordmark">
+      <span className="logo-wordmark">
         Arix<span className="pro">Pro.</span>
       </span>
     </Link>

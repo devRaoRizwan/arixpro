@@ -5,22 +5,22 @@ const ABOUT_POINTS = [
   {
     title: 'Direct engineer access',
     description:
-      'You communicate directly with the engineer writing your code. Zero account managers, zero sales layers, and zero translation loss.',
+      'You communicate directly with the engineer writing your code. There is no account manager or sales handoff.',
   },
   {
     title: 'Complete code ownership',
     description:
-      'Every repository, database schema, and deployment pipeline belongs to you on launch. Full intellectual property transfer, zero lock-in.',
+      'Every repository, database schema, and deployment pipeline transfers to you on launch, along with the intellectual property.',
   },
   {
     title: 'Guaranteed fixed quotes',
     description:
-      'Clear scope and fixed pricing agreed upfront before any code is written. If a feature takes longer, it is never added to your bill.',
+      'We agree on scope and a fixed price before coding starts. If a feature takes longer, the agreed price does not change.',
   },
   {
     title: 'Focused studio capacity',
     description:
-      'We deliberately stay compact and take on a limited number of systems at a time, ensuring each build gets undivided attention.',
+      'We keep the team compact and take on a limited number of systems at a time.',
   },
   {
     title: 'Weekly working builds',

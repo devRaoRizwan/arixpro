@@ -8,7 +8,7 @@ export default function Work() {
   useSeo({
     title: 'Work | ArixPro',
     description:
-      'Production software and systems engineered end-to-end by ArixPro: security tooling, data aggregators, and automated audit pipelines.',
+      'Production software built by ArixPro: security tooling, data aggregators, and automated audit pipelines.',
     canonical: `${site.url}/work`,
   });
 
@@ -20,8 +20,7 @@ export default function Work() {
             <p className="section-label">Selected Work</p>
             <h1 id="work-heading">Products we built</h1>
             <p className="section-note">
-              Real production systems designed, architected, and built end-to-end by this studio.
-              Click any project to deep dive into its architecture and implementation.
+              These production systems were designed, architected, and built by ArixPro. Open a product to review its architecture and implementation.
             </p>
           </div>
 
@@ -31,7 +30,7 @@ export default function Work() {
                 key={project.slug}
                 project={project}
                 linkText="Deep dive architecture"
-                linkClassName="project-artifact__link"
+                linkClassName="project-artifact-link"
                 showArrow
                 showListingCount={project.slug === 'jobharvester'}
                 imageLoading={index === 0 ? 'eager' : 'lazy'}

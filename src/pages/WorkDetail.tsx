@@ -71,16 +71,16 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
           <ProjectArtifactImage
             project={project}
             variant="detail"
-            className="work-detail__hero-frame"
+            className="work-detail-hero-frame"
             loading="eager"
           />
 
           {/* Key Specifications Bar */}
-          <div className="work-detail__specs">
+          <div className="work-detail-specs">
             {project.specs.map((spec) => (
-              <div key={spec.label} className="work-detail__spec-card">
-                <span className="mono work-detail__spec-label">{spec.label}</span>
-                <span className="work-detail__spec-value">
+              <div key={spec.label} className="work-detail-spec-card">
+                <span className="mono work-detail-spec-label">{spec.label}</span>
+                <span className="work-detail-spec-value">
                   {spec.liveListingCount ? (
                     <LiveListingCount />
                   ) : (
@@ -92,15 +92,15 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
           </div>
 
           {/* The Problem (Crisp points, no paragraphs) */}
-          <section className="work-detail__section" aria-labelledby="problem-heading">
+          <section className="work-detail-section" aria-labelledby="problem-heading">
             <h2 id="problem-heading" className="section-label">
               The Problem
             </h2>
-            <div className="work-detail__points-card">
-              <ul className="work-detail__bullet-list">
+            <div className="work-detail-points-card">
+              <ul className="work-detail-bullet-list">
                 {project.problemPoints.map((pt, idx) => (
                   <li key={idx}>
-                    <span className="work-detail__bullet-dot" aria-hidden="true" />
+                    <span className="work-detail-bullet-dot" aria-hidden="true" />
                     <span><ProjectCopy text={pt} projectSlug={project.slug} /></span>
                   </li>
                 ))}
@@ -110,15 +110,15 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
           <ProductScreenshot project={project} number={1} />
 
           {/* Key Engineering Decisions (Crisp 2-column cards) */}
-          <section className="work-detail__section" aria-labelledby="decisions-heading">
+          <section className="work-detail-section" aria-labelledby="decisions-heading">
             <h2 id="decisions-heading" className="section-label">
               Key Engineering Decisions
             </h2>
-            <div className="work-detail__decisions-grid">
+            <div className="work-detail-decisions-grid">
               {project.builtPoints.map((item, idx) => (
-                <div key={idx} className="work-detail__decision-card">
-                  <h3 className="work-detail__decision-title">{item.title}</h3>
-                  <p className="work-detail__decision-detail">
+                <div key={idx} className="work-detail-decision-card">
+                  <h3 className="work-detail-decision-title">{item.title}</h3>
+                  <p className="work-detail-decision-detail">
                     <ProjectCopy text={item.detail} projectSlug={project.slug} />
                   </p>
                 </div>
@@ -128,16 +128,16 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
           <ProductScreenshot project={project} number={2} />
 
           {/* System Pipeline (Crisp 3-stage cards, NO ascii flowcharts) */}
-          <section className="work-detail__section" aria-labelledby="pipeline-heading">
+          <section className="work-detail-section" aria-labelledby="pipeline-heading">
             <h2 id="pipeline-heading" className="section-label">
               System Pipeline
             </h2>
-            <div className="work-detail__pipeline-grid">
+            <div className="work-detail-pipeline-grid">
               {project.pipelineStages.map((stage) => (
-                <div key={stage.step} className="work-detail__pipeline-card">
-                  <span className="mono work-detail__pipeline-step">STAGE {stage.step}</span>
-                  <h3 className="work-detail__pipeline-title">{stage.title}</h3>
-                  <p className="work-detail__pipeline-detail">
+                <div key={stage.step} className="work-detail-pipeline-card">
+                  <span className="mono work-detail-pipeline-step">STAGE {stage.step}</span>
+                  <h3 className="work-detail-pipeline-title">{stage.title}</h3>
+                  <p className="work-detail-pipeline-detail">
                     <ProjectCopy text={stage.detail} projectSlug={project.slug} />
                   </p>
                 </div>
@@ -147,7 +147,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
           <ProductScreenshot project={project} number={3} />
 
           {project.slug === 'jobharvester' && (
-            <section className="work-detail__section" aria-labelledby="live-response-heading">
+            <section className="work-detail-section" aria-labelledby="live-response-heading">
               <h2 id="live-response-heading" className="section-label">
                 Live response
               </h2>
@@ -177,11 +177,11 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
           )}
 
           {/* Tech Stack */}
-          <section className="work-detail__section" aria-labelledby="tech-heading">
+          <section className="work-detail-section" aria-labelledby="tech-heading">
             <h2 id="tech-heading" className="section-label">
               Technologies Used
             </h2>
-            <div className="work-card-minimal__stack" style={{ marginTop: '16px' }}>
+            <div className="work-card-minimal-stack" style={{ marginTop: '16px' }}>
               {project.stack.map((item) => (
                 <TechMark
                   key={item}

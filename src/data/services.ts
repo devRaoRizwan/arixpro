@@ -91,7 +91,7 @@ export const services: Service[] = [
     outcome:
       'Code reviews and query analysis identify slow or fragile parts of an existing system. A review can deliver an audit, an automated test suite and an architecture roadmap.',
     deliverables: [
-      'Comprehensive codebase, security, and query performance audit',
+      'Codebase, security, and query performance audit',
       'Resolution of N+1 database queries, slow joins, and connection pooling issues',
       'Automated testing suites and CI/CD security scanning integration',
       'Clear documentation and architectural roadmap for ongoing scaling',

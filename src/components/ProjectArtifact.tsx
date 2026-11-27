@@ -72,7 +72,7 @@ export function ProjectArtifactImage({
           ? '(max-width: 768px) 100vw, 640px'
           : '(max-width: 768px) 100vw, 1152px'}
         alt={alt}
-        className="project-artifact-frame__image"
+        className="project-artifact-frame-image"
         width={1400}
         height={612}
         loading={loading}
@@ -94,7 +94,7 @@ export function ProductScreenshot({
   const source = `/work/${project.slug}-${number}`;
 
   return (
-    <figure className="work-detail__screenshot-frame">
+    <figure className="work-detail-screenshot-frame">
       <img
         src={`${source}.webp`}
         srcSet={`${source}-800.webp 800w, ${source}.webp 1600w`}
@@ -140,15 +140,15 @@ export default function ProjectArtifact({
   return (
     <article className="project-artifact">
       <ProjectArtifactImage project={project} loading={imageLoading} />
-      <div className="project-artifact__copy">
-        <div className="project-artifact__identity">
-          <TitleTag className="project-artifact__title">
+      <div className="project-artifact-copy">
+        <div className="project-artifact-identity">
+          <TitleTag className="project-artifact-title">
             <Link to={`/work/${project.slug}`}>{project.name}</Link>
           </TitleTag>
         </div>
-        <p className="project-artifact__description">{project.brief}</p>
+        <p className="project-artifact-description">{project.brief}</p>
         {showListingCount && <LiveListingCount />}
-        <div className="project-artifact__stack" aria-label={`${project.name} technology stack`}>
+        <div className="project-artifact-stack" aria-label={`${project.name} technology stack`}>
           {project.stack.map((item) => {
             const icon = productStackIcons[project.slug]?.[item];
             return (
@@ -162,7 +162,7 @@ export default function ProjectArtifact({
             );
           })}
         </div>
-        <div className="project-artifact__link-wrap">
+        <div className="project-artifact-link-wrap">
           <Link to={`/work/${project.slug}`} className={linkClassName}>
             {linkText}
             {showArrow && <ArrowRight size={15} className="btn-arrow" />}

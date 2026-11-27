@@ -46,10 +46,10 @@ export default function Navbar() {
   return (
     <>
       <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`} role="banner">
-        <div className="container navbar__inner">
+        <div className="container navbar-inner">
           <Logo />
           <nav aria-label="Main navigation">
-            <ul className="navbar__nav" role="list">
+            <ul className="navbar-nav" role="list">
               {site.nav.map((item) => (
                 <li key={item.path}>
                   <NavLink
@@ -62,7 +62,7 @@ export default function Navbar() {
               ))}
             </ul>
           </nav>
-          <Link to="/contact" className="btn btn-primary navbar__cta">
+          <Link to="/contact" className="btn btn-primary navbar-cta">
             Start a project <ArrowRight size={16} className="btn-arrow" />
           </Link>
           <button

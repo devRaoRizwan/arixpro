@@ -187,14 +187,14 @@ export const projects: Project[] = [
       'Checking a page properly means opening several tools: one for meta tags, one for security headers, a WHOIS lookup, a link checker. Each one gives its own verdict, and most of them do not show what they actually saw.',
     built: [
       'Single-pass 38-signal evaluation: fetches the page once and executes 38 isolated audit rules across SEO, accessibility, security headers, and domain telemetry.',
-      'SSRF & redirect protection: strictly refuses private, internal, or loopback IP resolutions and re-validates DNS at every single redirect hop.',
+      'SSRF & redirect protection: rejects private, internal, and loopback IP addresses, then rechecks DNS at each redirect.',
       'Anti-bot challenge detection: identifies Cloudflare or bot challenge gates up-front and flags the URL as blocked rather than scoring an irrelevant captcha wall.',
       'Evidence-backed reporting: every diagnostic includes the exact response header, DOM snippet, or RDAP record found, plus an actionable code fix.',
     ],
     architecture: [
       'URL submitted (public IP validation, SSRF-safe) → Job queued with 202 & polling token',
       'Background worker fetches with per-hop DNS checks → Bot gate check → Single BeautifulSoup parse → Parallel RDAP & link lookups',
-      '38 isolated audit rules → Weighted signal scoring (0–100) → Comprehensive report with evidence & fixes',
+      '38 isolated audit rules → Weighted signal scoring (0–100) → Report with evidence & fixes',
     ],
   },
   {
@@ -255,7 +255,7 @@ export const projects: Project[] = [
         step: '03',
         title: 'Searchable Feed',
         detail:
-          'Fast, paginated REST endpoints deliver real-time searchable listings to engineers across Pakistan.',
+          'Paginated REST endpoints deliver searchable listings to engineers across Pakistan.',
       },
     ],
     stack: ['Python', 'Django REST Framework', 'PostgreSQL', 'GitHub Actions', 'Selenium', 'React', 'Vite'],
@@ -268,7 +268,7 @@ export const projects: Project[] = [
       'Isolated per-company scrapers: each organization has its own dedicated crawler script so layout adjustments on one website never disrupt the broader ingestion pipeline.',
       'Deterministic URL de-duplication: incoming postings are indexed on canonical source URLs, updating existing job records rather than creating redundant duplicates.',
       'Secured API-only ingestion: crawlers authenticate via a dedicated ingest key header against throttled DRF serializers, completely isolating the PostgreSQL database.',
-      'Fast searchable interface: indexed listings are cached and exposed via a paginated REST API powering a responsive, instant-filter React client.',
+      'Searchable interface: indexed listings are cached and served by a paginated REST API to a responsive, filterable React client.',
     ],
     architecture: [
       'GitHub Actions cron trigger → Independent company crawlers (requests / Selenium / JSON) → BeautifulSoup parsing',
