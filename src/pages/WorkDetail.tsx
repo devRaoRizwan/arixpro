@@ -6,7 +6,7 @@ import { useSeo } from '../hooks/useSeo';
 import NotFound from './NotFound';
 import ClosingCta from '../components/ClosingCta';
 import LiveListingCount from '../components/LiveListingCount';
-import { ProjectArtifactImage } from '../components/ProjectArtifact';
+import { ProductScreenshot, ProductTile, ProjectArtifactImage } from '../components/ProjectArtifact';
 import InlineIcon, { TechMark } from '../components/InlineIcon';
 
 function ProjectCopy({ text, projectSlug }: { text: string; projectSlug: string }) {
@@ -57,16 +57,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
 
           {/* Title and tagline */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
-            {project.logo && (
-              <img
-                src={project.logo}
-                alt=""
-                width={44}
-                height={44}
-                className="work-card-minimal__logo"
-                loading="eager"
-              />
-            )}
+            <ProductTile name={project.name} />
             <div>
               <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', lineHeight: 1.15 }}>
                 {project.name}
@@ -76,6 +67,13 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               </p>
             </div>
           </div>
+
+          <ProjectArtifactImage
+            project={project}
+            variant="detail"
+            className="work-detail__hero-frame"
+            loading="eager"
+          />
 
           {/* Key Specifications Bar */}
           <div className="work-detail__specs">
@@ -93,13 +91,6 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
             ))}
           </div>
 
-          {/* Hero Preview Frame */}
-          <ProjectArtifactImage
-            project={project}
-            className="work-detail__hero-frame"
-            loading="eager"
-          />
-
           {/* The Problem (Crisp points, no paragraphs) */}
           <section className="work-detail__section" aria-labelledby="problem-heading">
             <h2 id="problem-heading" className="section-label">
@@ -116,6 +107,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               </ul>
             </div>
           </section>
+          <ProductScreenshot project={project} number={1} />
 
           {/* Key Engineering Decisions (Crisp 2-column cards) */}
           <section className="work-detail__section" aria-labelledby="decisions-heading">
@@ -133,6 +125,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               ))}
             </div>
           </section>
+          <ProductScreenshot project={project} number={2} />
 
           {/* System Pipeline (Crisp 3-stage cards, NO ascii flowcharts) */}
           <section className="work-detail__section" aria-labelledby="pipeline-heading">
@@ -151,6 +144,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               ))}
             </div>
           </section>
+          <ProductScreenshot project={project} number={3} />
 
           {project.slug === 'jobharvester' && (
             <section className="work-detail__section" aria-labelledby="live-response-heading">

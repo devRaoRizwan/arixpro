@@ -10,6 +10,8 @@ function serviceIcon(slug: string): string | undefined {
     'web-scraping-crawling': 'bot',
     'python-pipelines': 'workflow',
     'custom-backend-apis': 'server',
+    'full-stack-apps': 'layers',
+    'websites-online': 'globe',
     'system-rescue-optimization': 'gauge',
   }
   return icons[slug]
@@ -84,7 +86,7 @@ export default function Services() {
       </section>
 
       {/* Engineering Consultation Band */}
-      <section className="section section--ink" aria-labelledby="consult-heading">
+      <section className="section section--consultation" aria-labelledby="consult-heading">
         <div className="container">
           <div className="services-cta-banner">
             <div style={{ maxWidth: '64ch' }}>
@@ -93,13 +95,13 @@ export default function Services() {
               </p>
               <h2
                 id="consult-heading"
-                style={{ color: 'var(--paper)', marginBottom: '16px' }}
+                style={{ color: 'var(--ink)', marginBottom: '16px' }}
               >
                 Have a custom technical challenge?
               </h2>
               <p
                 style={{
-                  color: 'rgba(250,250,248,0.82)',
+                  color: 'var(--muted)',
                   fontSize: '1.0625rem',
                   lineHeight: 1.6,
                 }}
@@ -112,11 +114,6 @@ export default function Services() {
               <Link
                 to="/contact"
                 className="btn btn-primary"
-                style={{
-                  background: 'var(--paper)',
-                  color: 'var(--ink)',
-                  borderColor: 'var(--paper)',
-                }}
               >
                 Start a project discussion <ArrowRight size={16} className="btn-arrow" />
               </Link>

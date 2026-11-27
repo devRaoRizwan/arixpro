@@ -14,7 +14,7 @@ export default function Work() {
 
   return (
     <div>
-      <section className="section" aria-labelledby="work-heading">
+      <section className="section section--work" aria-labelledby="work-heading">
         <div className="container">
           <div className="section-heading" style={{ marginBottom: '56px' }}>
             <p className="section-label">Selected Work</p>
@@ -30,11 +30,11 @@ export default function Work() {
               <ProjectArtifact
                 key={project.slug}
                 project={project}
-                reverse={index === 1}
                 linkText="Deep dive architecture"
                 linkClassName="project-artifact__link"
                 showArrow
                 showListingCount={project.slug === 'jobharvester'}
+                imageLoading={index === 0 ? 'eager' : 'lazy'}
               />
             ))}
           </div>

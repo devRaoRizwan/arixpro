@@ -1,128 +1,173 @@
-import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/projects';
 import LiveListingCount from './LiveListingCount';
+import { TechMark } from './InlineIcon';
 
-const screenshotPaths: Record<string, string> = {
-  jobharvester: '/work/jobharvester-ui.png',
-  bomwatcher: '/work/bomwatcher-ui.png',
-  sitescopia: '/work/sitescopia-ui.png',
+const productHeroAlt: Record<string, string> = {
+  jobharvester: 'JobHarvester — a smarter way to discover the right opportunities',
+  bomwatcher: 'BOMWatcher — know every dependency and AI model your code ships with',
+  sitescopia: 'SiteScopia — see what your page is really telling you',
 };
 
-const screenshotAlt: Record<string, string> = {
-  jobharvester: 'JobHarvester — live job listings interface',
-  bomwatcher: 'BOMWatcher — AI bill of materials report',
-  sitescopia: 'SiteScopia — website scan report',
+const screenshotAlt: Record<string, readonly [string, string, string]> = {
+  jobharvester: [
+    'JobHarvester job page — Senior SQA Automation Engineer at Code Ninja',
+    'JobHarvester company directory — browse the companies we track',
+    'JobHarvester homepage — fresh opportunities with live job counts',
+  ],
+  bomwatcher: [
+    'BOMWatcher homepage with a sample bom.cdx.json report',
+    'BOMWatcher dashboard — repos scanned, libraries and AI models in use',
+    'BOMWatcher repository view — libraries, AI models and services for one repo',
+  ],
+  sitescopia: [
+    'SiteScopia homepage — paste a URL to analyze a page',
+    'SiteScopia checks — 38 checks across seven categories',
+    'SiteScopia report for stripe.com — overall health 96 out of 100 with a category breakdown',
+  ],
+};
+
+const productStackIcons: Record<
+  string,
+  Record<string, { name: string; category: 'tech' | 'ui' }>
+> = {
+  jobharvester: {
+    Selenium: { name: 'selenium', category: 'tech' },
+  },
+  bomwatcher: {
+    Syft: { name: 'package-search', category: 'ui' },
+    'CycloneDX 1.6': { name: 'file-json', category: 'ui' },
+  },
+  sitescopia: {
+    httpx: { name: 'arrow-left-right', category: 'ui' },
+    asyncio: { name: 'refresh-cw', category: 'ui' },
+    BeautifulSoup4: { name: 'file-code', category: 'ui' },
+    RDAP: { name: 'globe', category: 'ui' },
+  },
 };
 
 interface ProjectArtifactImageProps {
   project: Project;
+  variant?: 'index' | 'detail';
   loading?: 'eager' | 'lazy';
   className?: string;
 }
 
 export function ProjectArtifactImage({
   project,
+  variant = 'index',
   loading = 'lazy',
   className = '',
 }: ProjectArtifactImageProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [available, setAvailable] = useState(false);
-  const src = screenshotPaths[project.slug];
-  const alt = screenshotAlt[project.slug] ?? `${project.name} screenshot`;
-
-  useEffect(() => {
-    if (!src) return;
-
-    const controller = new AbortController();
-    void fetch(src, { method: 'HEAD', signal: controller.signal })
-      .then((response) => {
-        if (response.ok && response.headers.get('content-type')?.startsWith('image/png')) {
-          setAvailable(true);
-        }
-      })
-      .catch(() => {
-        // Keep the text frame when an owner screenshot is unavailable.
-      });
-
-    return () => controller.abort();
-  }, [src]);
+  const alt = productHeroAlt[project.slug] ?? `${project.name} product`;
+  const source = `/work/${project.slug}${variant === 'detail' ? '-light' : ''}`;
 
   return (
     <div className={`project-artifact-frame ${className}`}>
-      {!loaded && (
-        <div className="project-artifact-frame__fallback" role="img" aria-label={alt}>
-          <strong>{project.name}</strong>
-          <span>{project.stack.join(' · ')}</span>
-        </div>
-      )}
-      {available && src && (
-        <img
-          src={src}
-          alt={alt}
-          className={`project-artifact-frame__image${loaded ? ' is-loaded' : ''}`}
-          width={1440}
-          height={900}
-          loading={loading}
-          onLoad={() => setLoaded(true)}
-          onError={() => {
-            setAvailable(false);
-            setLoaded(false);
-          }}
-        />
-      )}
+      <img
+        src={`${source}.webp`}
+        srcSet={`${source}-800.webp 800w, ${source}.webp 1400w`}
+        sizes={variant === 'index'
+          ? '(max-width: 768px) 100vw, 640px'
+          : '(max-width: 768px) 100vw, 1152px'}
+        alt={alt}
+        className="project-artifact-frame__image"
+        width={1400}
+        height={612}
+        loading={loading}
+      />
     </div>
+  );
+}
+
+export function ProductScreenshot({
+  project,
+  number,
+}: {
+  project: Project;
+  number: 1 | 2 | 3;
+}) {
+  const alt = screenshotAlt[project.slug]?.[number - 1];
+  if (!alt) return null;
+
+  const source = `/work/${project.slug}-${number}`;
+
+  return (
+    <figure className="work-detail__screenshot-frame">
+      <img
+        src={`${source}.webp`}
+        srcSet={`${source}-800.webp 800w, ${source}.webp 1600w`}
+        sizes="(max-width: 768px) 100vw, 1152px"
+        alt={alt}
+        width={1600}
+        height={777}
+        loading="lazy"
+      />
+    </figure>
+  );
+}
+
+export function ProductTile({ name }: { name: string }) {
+  return (
+    <span className="product-tile" aria-hidden="true">
+      {name.charAt(0)}
+    </span>
   );
 }
 
 interface ProjectArtifactProps {
   project: Project;
-  reverse?: boolean;
   linkText: string;
   linkClassName: string;
   titleTag?: 'h2' | 'h3';
   showArrow?: boolean;
   showListingCount?: boolean;
+  imageLoading?: 'eager' | 'lazy';
 }
 
 export default function ProjectArtifact({
   project,
-  reverse = false,
   linkText,
   linkClassName,
   titleTag = 'h2',
   showArrow = false,
   showListingCount = false,
+  imageLoading = 'lazy',
 }: ProjectArtifactProps) {
   const TitleTag = titleTag;
 
   return (
-    <article className={`project-artifact${reverse ? ' project-artifact--reverse' : ''}`}>
-      <ProjectArtifactImage project={project} />
+    <article className="project-artifact">
+      <ProjectArtifactImage project={project} loading={imageLoading} />
       <div className="project-artifact__copy">
         <div className="project-artifact__identity">
-          {project.logo && (
-            <img
-              src={project.logo}
-              alt=""
-              className="project-artifact__logo"
-              width={38}
-              height={38}
-              loading="lazy"
-            />
-          )}
           <TitleTag className="project-artifact__title">
             <Link to={`/work/${project.slug}`}>{project.name}</Link>
           </TitleTag>
         </div>
         <p className="project-artifact__description">{project.brief}</p>
         {showListingCount && <LiveListingCount />}
-        <p className="project-artifact__stack">{project.stack.join(' · ')}</p>
-        <Link to={`/work/${project.slug}`} className={linkClassName}>
-          {linkText}
-          {showArrow && <ArrowRight size={15} className="btn-arrow" />}
-        </Link>
+        <div className="project-artifact__stack" aria-label={`${project.name} technology stack`}>
+          {project.stack.map((item) => {
+            const icon = productStackIcons[project.slug]?.[item];
+            return (
+              <TechMark
+                key={item}
+                label={item}
+                size={18}
+                iconName={icon?.name}
+                category={icon?.category}
+              />
+            );
+          })}
+        </div>
+        <div className="project-artifact__link-wrap">
+          <Link to={`/work/${project.slug}`} className={linkClassName}>
+            {linkText}
+            {showArrow && <ArrowRight size={15} className="btn-arrow" />}
+          </Link>
+        </div>
       </div>
     </article>
   );

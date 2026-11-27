@@ -1,13 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  Server,
-  Database,
-  Zap,
-  Cloud,
-  Layout,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import InlineIcon, { TechMark } from '../components/InlineIcon'
 import { useSeo } from '../hooks/useSeo'
 import { services } from '../data/services'
@@ -23,6 +16,8 @@ function serviceIcon(slug: string): string | undefined {
     'web-scraping-crawling': 'bot',
     'python-pipelines': 'workflow',
     'custom-backend-apis': 'server',
+    'full-stack-apps': 'layers',
+    'websites-online': 'globe',
     'system-rescue-optimization': 'gauge',
   }
   return icons[slug]
@@ -192,7 +187,7 @@ export default function Home() {
       </section>
 
       {/* Selected Work */}
-      <section className="section" id="work" aria-labelledby="work-heading">
+      <section className="section section--work" id="work" aria-labelledby="work-heading">
         <div className="container">
           <Reveal>
             <SectionHeading
@@ -205,11 +200,11 @@ export default function Home() {
                 <ProjectArtifact
                   key={project.slug}
                   project={project}
-                  reverse={index === 1}
                   linkText="Case study →"
                   linkClassName="project-artifact__link mono"
                   titleTag="h3"
                   showListingCount={project.slug === 'jobharvester'}
+                  imageLoading={index === 0 ? 'eager' : 'lazy'}
                 />
               ))}
             </div>
@@ -277,7 +272,6 @@ export default function Home() {
               <div className="stack-grid">
                 <div className="stack-row">
                   <div className="stack-row__category">
-                    <Server size={15} className="stack-category-icon" aria-hidden="true" />
                     <span>Backend</span>
                   </div>
                   <div className="stack-row__items">
@@ -290,7 +284,6 @@ export default function Home() {
 
                 <div className="stack-row">
                   <div className="stack-row__category">
-                    <Database size={15} className="stack-category-icon" aria-hidden="true" />
                     <span>Data</span>
                   </div>
                   <div className="stack-row__items">
@@ -302,7 +295,6 @@ export default function Home() {
 
                 <div className="stack-row">
                   <div className="stack-row__category">
-                    <Zap size={15} className="stack-category-icon" aria-hidden="true" />
                     <span>Async</span>
                   </div>
                   <div className="stack-row__items">
@@ -313,7 +305,6 @@ export default function Home() {
 
                 <div className="stack-row">
                   <div className="stack-row__category">
-                    <Cloud size={15} className="stack-category-icon" aria-hidden="true" />
                     <span>Infra</span>
                   </div>
                   <div className="stack-row__items">
@@ -325,7 +316,6 @@ export default function Home() {
 
                 <div className="stack-row">
                   <div className="stack-row__category">
-                    <Layout size={15} className="stack-category-icon" aria-hidden="true" />
                     <span>Frontend</span>
                   </div>
                   <div className="stack-row__items">

@@ -14,36 +14,36 @@ interface PhaseItem {
 
 const PHASES: PhaseItem[] = [
   {
-    step: 'Phase 01',
+    step: 'STEP 01',
     timeframe: 'Days 1 to 3',
-    title: 'Scope & fixed-price agreement',
+    title: 'Scope & fixed quote',
     description:
       'We review your requirements, map the user flows and define the data model. Before any code is written, you approve a fixed quote with delivery dates: the price does not creep later.',
     receives:
       'Feature list and user-journey spec · Database schema and integration plan · Guaranteed fixed quote',
   },
   {
-    step: 'Phase 02',
+    step: 'STEP 02',
     timeframe: 'Week 1',
-    title: 'Core build & live staging link',
+    title: 'Staging link, live',
     description:
       'Database schema, authentication and the core interface go in first. In week 1 you receive a private staging URL running real software with real queries and real auth, updated on every milestone.',
     receives:
       'Live staging environment · Weekly written progress note · Staging build updated per milestone',
   },
   {
-    step: 'Phase 03',
+    step: 'STEP 03',
     timeframe: 'Weeks 2 to 4+',
-    title: 'Integrations & testing',
+    title: 'Builds you can test',
     description:
       'Payments, third-party APIs, background workers and edge cases get built and tested against the staging build you can already click through. Surprises surface here, while they are still cheap to fix.',
     receives:
       'Integrations live on staging · Test pass on real flows · Performance and security check before launch',
   },
   {
-    step: 'Phase 04',
+    step: 'STEP 04',
     timeframe: 'Launch & Beyond',
-    title: 'Launch & full handover',
+    title: 'Handover, all yours',
     description:
       'Production deployment with SSL and domain configuration, then everything transfers to you: repository, cloud accounts, documentation. 30 days of post-launch fixes and monitoring are included in every build.',
     receives:
@@ -84,7 +84,7 @@ export default function Process() {
               className="section-note"
               style={{ fontSize: '1.125rem', marginTop: '20px', maxWidth: '64ch' }}
             >
-              From first call to production launch: simple milestones, working code every week, and the whole system handed over to you at the end.
+              From first email to production launch: a fixed quote, working code every week, and the whole system handed over to you at the end.
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export default function Process() {
                 <h2 className="phase__title" style={{ fontSize: '1.35rem', marginTop: '12px' }}>
                   <InlineIcon
                     category="ui"
-                    name={phase.step === 'Phase 01' ? 'file-text' : phase.step === 'Phase 02' ? 'eye' : phase.step === 'Phase 03' ? 'hammer' : 'key-round'}
+                    name={phase.step === 'STEP 01' ? 'file-text' : phase.step === 'STEP 02' ? 'eye' : phase.step === 'STEP 03' ? 'hammer' : 'key-round'}
                     size={20}
                   />
                   {phase.title}

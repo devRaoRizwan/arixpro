@@ -1,4 +1,20 @@
 import type { CSSProperties } from 'react'
+import {
+  ArrowLeftRight,
+  Cloud,
+  CodeXml,
+  CreditCard,
+  FileCode2,
+  FileJson2,
+  Globe as GlobeIcon,
+  KeyRound,
+  PackageSearch,
+  RefreshCw,
+  Server,
+  Wind,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react'
 
 const iconAssets = import.meta.glob<string>('../../icons/**/*.svg', {
   eager: true,
@@ -34,6 +50,25 @@ const techIconByLabel: Record<string, string> = {
   OpenAPI: 'openapiinitiative',
 }
 
+const fallbackIconByLabel: Record<string, LucideIcon> = {
+  BeautifulSoup4: FileCode2,
+  Selenium: CodeXml,
+  Playwright: CodeXml,
+  JWT: KeyRound,
+  Stripe: CreditCard,
+  'Tailwind CSS': Wind,
+  'FastAPI / Django': Server,
+  Vite: Zap,
+  'Static Prerendering': FileCode2,
+  Cloudflare: Cloud,
+  'Query Optimization': Zap,
+  Syft: PackageSearch,
+  'CycloneDX 1.6': FileJson2,
+  httpx: ArrowLeftRight,
+  asyncio: RefreshCw,
+  RDAP: GlobeIcon,
+}
+
 export default function InlineIcon({
   category,
   name,
@@ -44,6 +79,17 @@ export default function InlineIcon({
   const svg = iconAssets[assetPath]
 
   if (!svg) {
+    if (category === 'ui' && name === 'globe') {
+      return (
+        <span
+          className={`inline-icon${className ? ` ${className}` : ''}`}
+          style={{ width: size, height: size }}
+          aria-hidden="true"
+        >
+          <GlobeIcon width={size} height={size} focusable="false" strokeWidth={1.8} />
+        </span>
+      )
+    }
     throw new Error(`Missing inline icon asset: ${assetPath}`)
   }
 
@@ -66,16 +112,32 @@ export function TechMark({
   label,
   size = 26,
   iconName,
+  category = 'tech',
 }: {
   label: string
   size?: number
   iconName?: string
+  category?: 'tech' | 'ui'
 }) {
   const resolvedIcon = iconName ?? techIconByLabel[label]
+  const FallbackIcon = fallbackIconByLabel[label]
 
   return (
     <span className="tech-mark">
-      {resolvedIcon && <InlineIcon category="tech" name={resolvedIcon} size={size} />}
+      {resolvedIcon ? (
+        <InlineIcon category={category} name={resolvedIcon} size={size} />
+      ) : (
+        FallbackIcon && (
+          <FallbackIcon
+            className="inline-icon"
+            width={size}
+            height={size}
+            aria-hidden="true"
+            focusable="false"
+            strokeWidth={1.8}
+          />
+        )
+      )}
       <span>{label}</span>
     </span>
   )
