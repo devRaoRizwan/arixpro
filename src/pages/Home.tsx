@@ -177,9 +177,9 @@ function HeroWordRotator() {
 
 export default function Home() {
   useSeo({
-    title: 'ArixPro | Backend-first software studio in Lahore',
+    title: 'Python Backend Development & Django REST APIs | ArixPro',
     description:
-      'ArixPro is a custom software studio that builds Python backends, APIs and SaaS platforms for startups and growing businesses. We quote a fixed price before any code exists. At handover, the code, the cloud accounts and the IP are yours.',
+      'Backend-first software studio in Lahore building Python backends, APIs and SaaS platforms. Fixed quotes, direct engineer access, 100% code ownership.',
     canonical: 'https://arixpro.com/',
   })
 

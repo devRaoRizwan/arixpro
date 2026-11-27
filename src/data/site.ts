@@ -12,7 +12,7 @@ export const site = {
     { label: 'Contact', path: '/contact' },
   ],
   socials: {
-    linkedin: 'https://www.linkedin.com/company/arixpro.studio/home/?viewAsMember=true',
+    linkedin: 'https://www.linkedin.com/company/arixpro.studio',
     github: 'https://github.com/arixpro',
     instagram: 'https://www.instagram.com/arixpro.studio/',
     facebook: 'https://www.facebook.com/profile.php?id=61594211541429',

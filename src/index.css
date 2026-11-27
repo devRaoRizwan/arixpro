@@ -2644,6 +2644,24 @@ section {
   padding-top: 24px;
 }
 
+.work-live-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0 0 24px;
+}
+
+.work-live-links a {
+  color: var(--violet);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.work-live-links a:hover {
+  text-decoration: underline;
+}
+
 .project-artifact-link {
   display: inline-flex;
   align-items: center;
@@ -2666,6 +2684,80 @@ section {
   color: var(--white);
   border-color: var(--ink);
   text-decoration: none;
+}
+
+.about-team h2 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.bicycle-illustration {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+  margin: 32px auto 24px;
+  overflow: visible;
+}
+
+.bicycle-linework {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bicycle-wheel {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bicycle-spokes {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.bicycle-details {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bicycle-frame {
+  stroke: var(--violet);
+  stroke-width: 3;
+}
+
+.bicycle-names {
+  fill: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.bicycle-illustration.is-drawn .bicycle-linework > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: bicycle-draw 2s ease-out forwards;
+}
+
+@keyframes bicycle-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.about-team-copy {
+  max-width: 72ch;
+  margin: 0 auto;
+  color: var(--body-text);
+  text-align: center;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bicycle-illustration.is-drawn .bicycle-linework > * {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
 }
 
 .live-listing-count {

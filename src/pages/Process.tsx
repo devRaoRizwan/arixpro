@@ -52,24 +52,16 @@ const PHASES: PhaseItem[] = [
 
 export default function Process() {
   useSeo({
-    title: 'Process | ArixPro',
+    title: 'Our Process — Fixed Quote to Production in 4 Steps | ArixPro',
     description:
-      'From first email to production launch: a fixed quote, working code every week, and the whole system handed over to you at the end.',
+      'How an ArixPro project runs: email brief, a 3-day scope, one fixed quote, weekly working builds, launch with a 30-day warranty. No sales call required.',
     canonical: 'https://arixpro.com/process',
   });
 
-  const [openFaqs, setOpenFaqs] = useState<Set<number>>(new Set([0]));
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const toggleFaq = (index: number) => {
-    setOpenFaqs((prev) => {
-      const next = new Set(prev);
-      if (next.has(index)) {
-        next.delete(index);
-      } else {
-        next.add(index);
-      }
-      return next;
-    });
+    setOpenFaq((current) => (current === index ? null : index));
   };
 
   return (
@@ -166,7 +158,7 @@ export default function Process() {
 
           <div className="faq-list">
             {faqs.map((faq, index) => {
-              const isOpen = openFaqs.has(index);
+              const isOpen = openFaq === index;
               return (
                 <div className="faq-item" key={index}>
                   <button

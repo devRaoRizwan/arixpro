@@ -5,9 +5,9 @@ import { useSeo } from '../hooks/useSeo';
 
 export default function Work() {
   useSeo({
-    title: 'Work | ArixPro',
+    title: "Our Work — Python Backends & Products We've Built | ArixPro",
     description:
-      'Production software built by ArixPro: security tooling, data aggregators, and automated audit pipelines.',
+      'Products ArixPro designed and built: JobHarvester, BOMWatcher and SiteScopia — three live products built on Python, Django and FastAPI. Open them and try them.',
     canonical: `${site.url}/work`,
   });
 
@@ -28,9 +28,8 @@ export default function Work() {
               <ProjectArtifact
                 key={project.slug}
                 project={project}
-                linkText="Deep dive architecture"
+                linkText="Case study →"
                 linkClassName="project-artifact-link"
-                showArrow
                 showListingCount={project.slug === 'jobharvester'}
                 imageLoading={index === 0 ? 'eager' : 'lazy'}
               />

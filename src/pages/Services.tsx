@@ -23,9 +23,9 @@ function CapabilityIcon({ slug }: { slug: string }) {
 
 export default function Services() {
   useSeo({
-    title: 'Services & Capabilities | ArixPro',
+    title: 'Backend Development Services — Django, FastAPI & APIs | ArixPro',
     description:
-      'ArixPro builds crawlers, Python data pipelines, REST APIs and web applications. Service details include core stacks and deliverables.',
+      'Backend development services: Django and FastAPI APIs, SaaS backends, automation, web scraping and system rescue. Scoped in 3 days, one fixed quote.',
     canonical: 'https://arixpro.com/services',
   })
 

@@ -45,6 +45,7 @@ export function useSeo({ title, description, canonical, ogImage }: SeoProps) {
     setMeta('og:locale', 'en_US', 'property');
     setMeta('og:image', image, 'property');
     setMeta('twitter:card', 'summary_large_image');
+    if (canonical) setMeta('twitter:url', canonical);
     setMeta('twitter:title', title);
     setMeta('twitter:description', description);
     setMeta('twitter:image', image);

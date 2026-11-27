@@ -103,7 +103,7 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'GitHub Actions', 'Syft', 'CycloneDX 1.6', 'PostgreSQL', 'React 19'],
     coverImage: '/images/projects/bomwatcher.webp',
     logo: '/images/projects/bomwatcher-logo.svg',
-    links: [],
+    links: [{ label: 'Visit the live product', url: 'https://bomwatcher.vercel.app' }],
     problem:
       'AI features are going into codebases faster than anyone tracks them. Most teams cannot quickly say which models they call, from which providers, in which repos, or under what licenses.',
     built: [
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'httpx', 'asyncio', 'BeautifulSoup4', 'RDAP', 'React', 'Vite'],
     coverImage: '/images/projects/sitescopia.webp',
     logo: '/images/projects/sitescopia-logo.svg',
-    links: [],
+    links: [{ label: 'Visit the live product', url: 'https://sitescopia.online' }],
     problem:
       'Checking a page properly means opening several tools: one for meta tags, one for security headers, a WHOIS lookup, a link checker. Each one gives its own verdict, and most of them do not show what they actually saw.',
     built: [
@@ -261,7 +261,10 @@ export const projects: Project[] = [
     stack: ['Python', 'Django REST Framework', 'PostgreSQL', 'GitHub Actions', 'Selenium', 'React', 'Vite'],
     coverImage: '/images/projects/jobharvester.webp',
     logo: '/images/projects/jobharvester-logo.webp',
-    links: [],
+    links: [
+      { label: 'Visit the live demo', url: 'https://job-harvester-demo.vercel.app' },
+      { label: 'See the live API', url: 'https://jobharvester-backend-3bto.onrender.com/api/v1/jobs/' },
+    ],
     problem:
       'Tech jobs in Lahore and across Pakistan are spread across dozens of company career pages, each with its own layout, and many never reach the big job boards. Finding them means checking site after site by hand.',
     built: [

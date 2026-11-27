@@ -6,7 +6,7 @@ export interface Faq {
 export const faqs: Faq[] = [
   {
     question: 'How much does a backend cost?',
-    answer: 'Fixed quote after a 3-day scope — MVP backends start at $4,500, API work at $2,500, and a Rescue & Scale audit is a flat $750. The agreed price is final: if a feature takes longer than we estimated, that is our problem, not your invoice.',
+    answer: 'It depends on the scope, so we scope first — three days, by email — and then give you one fixed quote for the whole build. That number does not change halfway through.',
   },
   {
     question: 'Who owns the code?',

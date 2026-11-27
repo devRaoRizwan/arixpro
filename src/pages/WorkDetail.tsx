@@ -33,9 +33,30 @@ interface WorkDetailViewProps {
 }
 
 function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
-  useSeo({
+  const projectSeo = {
+    jobharvester: {
+      title: 'JobHarvester — Tech Jobs Aggregator for Pakistan | ArixPro',
+      description:
+        'JobHarvester pulls tech jobs for the Pakistani market into one searchable feed, served by a Django REST API with live listings. Built by ArixPro.',
+    },
+    bomwatcher: {
+      title: 'BOMWatcher — Component Price & Stock Alerts | ArixPro',
+      description:
+        'BOMWatcher watches prices and stock for a list of electronic components and flags changes as they happen. Built by ArixPro with Python and Django.',
+    },
+    sitescopia: {
+      title: 'SiteScopia — Website Health & SEO Scanner | ArixPro',
+      description:
+        'SiteScopia runs a full technical health scan on any website — performance, SEO and security — and reports the findings in plain language. By ArixPro.',
+    },
+  }[project.slug] ?? {
     title: `${project.name} | ArixPro`,
     description: project.brief,
+  }
+
+  useSeo({
+    title: projectSeo.title,
+    description: projectSeo.description,
     canonical: `${site.url}/work/${project.slug}`,
     ogImage: `${site.url}/og-image.png`,
   });
@@ -66,6 +87,16 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               </p>
             </div>
           </div>
+
+          {project.links.length > 0 && (
+            <nav className="work-live-links" aria-label={`${project.name} live links`}>
+              {project.links.map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )}
 
           <ProjectArtifactImage
             project={project}

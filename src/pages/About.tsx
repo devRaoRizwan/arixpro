@@ -1,4 +1,5 @@
 import { useSeo } from '../hooks/useSeo';
+import BicycleTeam from '../components/BicycleTeam';
 
 const ABOUT_POINTS = [
   {
@@ -35,9 +36,9 @@ const ABOUT_POINTS = [
 
 export default function About() {
   useSeo({
-    title: 'About | ArixPro',
+    title: 'About ArixPro — Two Friends Building Backends | ArixPro',
     description:
-      'ArixPro is an independent, backend-first software studio in Lahore. We design, build, and maintain Python backends, APIs, and SaaS platforms.',
+      'ArixPro is two friends in Lahore building backends — Rizwan on the rear wheel, Aneeq on the front. One small studio, direct to the engineers.',
     canonical: 'https://arixpro.com/about',
   });
 
@@ -70,6 +71,17 @@ export default function About() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section about-team" aria-labelledby="team-heading">
+        <div className="container">
+          <p className="section-label">THE TEAM</p>
+          <h2 id="team-heading">Two wheels. One bicycle.</h2>
+          <BicycleTeam />
+          <p className="about-team-copy">
+            ArixPro is two friends, Rizwan and Aneeq. Rizwan builds the backends and the APIs. Aneeq builds alongside him on everything the studio ships. Take either wheel off and the bicycle does not move — that is the whole org chart.
+          </p>
         </div>
       </section>
 

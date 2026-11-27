@@ -8,7 +8,7 @@ At checkpoint: 225 repository files (excluding `node_modules` and `.git`); produ
 
 Scanned all 57 files under `public/`; `src/assets/` contains no files. The source scan covered `src/`, `index.html`, the manifest, CSS, data, and JSON-LD. The built-output scan covered prerendered HTML and the emitted JS/CSS. A file was removed only if both scans had zero references.
 
-**Result:** no eligible image, favicon, or media files. Total saved: **0 bytes (0 KB)**. The known-dead names `logo-app-icon.svg` and `*-ui.png` are absent from the inventory. No empty asset folders were created or removed.
+**Result at original audit checkpoint:** no eligible image, favicon, or media files. Total saved at that checkpoint: **0 bytes (0 KB)**. The known-dead names `logo-app-icon.svg` and `*-ui.png` were absent from the inventory. No empty asset folders were created or removed.
 
 | Asset(s) | Source reference proof | Built-output proof | Disposition |
 |---|---|---|---|
@@ -33,9 +33,9 @@ Scanned all 57 files under `public/`; `src/assets/` contains no files. The sourc
 | `public/work/sitescopia.webp`, `public/work/sitescopia-800.webp` | `ProjectArtifactImage` builds `/work/${project.slug}` and its `-800` srcset | `dist/index.html`, `dist/work/index.html` | Kept; index hero and responsive variant |
 | `public/work/sitescopia-light.webp`, `public/work/sitescopia-light-800.webp` | `ProjectArtifactImage` builds the detail `-light` path and its `-800` srcset | `dist/work/sitescopia/index.html` | Kept; product detail hero and responsive variant |
 | `public/work/sitescopia-1.webp`, `public/work/sitescopia-1-800.webp`, `public/work/sitescopia-2.webp`, `public/work/sitescopia-2-800.webp`, `public/work/sitescopia-3.webp`, `public/work/sitescopia-3-800.webp` | `ProductScreenshot` builds numbered paths and `-800` srcsets | `dist/work/sitescopia/index.html` | Kept; product detail screenshots and responsive variants |
-| `public/work/jobbr.webp`, `public/work/jobbr-800.webp`, `public/work/jobbr-light.webp`, `public/work/jobbr-light-800.webp` | No source reference found | No built-page reference found | Kept; explicitly protected pending the Jobbr owner decision |
+| Four unreferenced legacy product screenshots | No source reference found | No built-page reference found | Deleted in the 2026-11-28 mop-up pass; 110,378 bytes removed |
 
-`ProjectArtifactImage` and `ProductScreenshot` use slug/number templates, so exact WebP basenames do not appear in source text; the rendered HTML contains each resolved `src` and `srcset` path. The Jobbr images are intentionally not rendered.
+`ProjectArtifactImage` and `ProductScreenshot` use slug/number templates, so exact WebP basenames do not appear in source text; the rendered HTML contains each resolved `src` and `srcset` path. The deleted screenshots were not rendered.
 
 ### Kept, but suspicious
 
@@ -48,7 +48,7 @@ Scanned all 57 files under `public/`; `src/assets/` contains no files. The sourc
 
 - `npm run build` prerendered `/`, `/services`, `/work`, `/work/jobharvester`, `/work/bomwatcher`, `/work/sitescopia`, `/process`, `/about`, `/contact`, and `/404`.
 - Checked **421** local `src`, `srcset`, `href`, and CSS `url()` targets from built HTML/CSS: **0 missing**.
-- The manifest, icons, and all four protected Jobbr images remain present.
+- The manifest and icon assets remain present.
 - Services prerender contains 24 inline `check.svg` icons, one per deliverable.
 
 ## Dunder class rename

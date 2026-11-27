@@ -16,18 +16,31 @@ interface FormErrors {
 const intentOptions = ['Discuss an idea', 'Build something new', 'Fix or scale an existing system', 'Backend audit', 'Something else'];
 const timelineOptions = ['As soon as possible', 'Within a month', '1–3 months', 'No fixed deadline'];
 const budgetOptions = ['Not sure yet', 'Under $2,500', '$2,500 – $4,500', '$4,500 – $10,000', 'Over $10,000'];
+const buildServiceSlugs = new Set([
+  'web-scraping-crawling',
+  'python-pipelines',
+  'custom-backend-apis',
+  'full-stack-apps',
+  'websites-online',
+]);
 
 export default function Contact() {
   useSeo({
-    title: 'Start a project | ArixPro',
+    title: 'Start a Project — Email-First Backend Development | ArixPro',
     description:
-      'Share what you are building. An ArixPro engineer will review your brief and reply by email with clear next steps.',
+      'Start a project with ArixPro by email. Send a brief and get feasibility notes and a fixed quote within one business day. No call required.',
     canonical: 'https://arixpro.com/contact',
   });
 
   const [searchParams] = useSearchParams();
 
-  const [intent, setIntent] = useState('');
+  const [intent, setIntent] = useState(() => {
+    const serviceSlug = searchParams.get('service');
+    if (serviceSlug === 'system-rescue-optimization') {
+      return 'Fix or scale an existing system';
+    }
+    return serviceSlug && buildServiceSlugs.has(serviceSlug) ? 'Build something new' : '';
+  });
   const [requirements, setRequirements] = useState(() => {
     const serviceSlug = searchParams.get('service');
     const matched = services.find((service) => service.slug === serviceSlug);
