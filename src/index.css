@@ -519,7 +519,7 @@ section {
   display: flex;
 }
 
-.mobile-nav a {
+.mobile-nav > a:not(.btn) {
   font-size: 1rem;
   font-weight: 500;
   color: var(--ink);
@@ -528,8 +528,8 @@ section {
   transition: color 150ms ease, padding-left 150ms ease;
 }
 
-.mobile-nav a:hover,
-.mobile-nav a.active {
+.mobile-nav > a:not(.btn):hover,
+.mobile-nav > a:not(.btn).active {
   color: var(--violet);
   padding-left: 6px;
 }
