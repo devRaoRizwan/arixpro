@@ -5,6 +5,12 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tmp
+*.bak
+*.zip
+*~
+*.swp
+*.swo
 
 # Environment
 .env

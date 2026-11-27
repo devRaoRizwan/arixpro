@@ -1,51 +1,60 @@
 # ArixPro
 
-Backend-first software studio in Lahore, Pakistan, working worldwide. Builds Python backends, APIs and SaaS platforms for startups and growing businesses.
+ArixPro is a custom software studio in Lahore, Pakistan. The site presents its engineering capabilities, three studio products, delivery process, and an email-first project enquiry form.
 
 ## Stack
 
-- **Framework**: React 19 + TypeScript + Vite
-- **Routing**: react-router-dom
-- **Styling**: Single hand-written CSS file (`src/index.css`) with design system tokens (Space Grotesk, Inter, JetBrains Mono)
-- **Icons**: lucide-react
-- **Prerendering**: vite-prerender-plugin (static HTML prerendered for all public routes)
-- **Analytics**: @vercel/analytics
+- React 19 and TypeScript
+- React Router 7
+- Vite 8 with static prerendering through `vite-prerender-plugin`
+- Hand-authored CSS in `src/index.css` (Space Grotesk, Inter, and JetBrains Mono)
+- Lucide React for interface icons, plus the inline SVG pack in `icons/`
+- Vercel Analytics
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/services` | Services and capabilities |
+| `/work` | Selected products |
+| `/work/jobharvester` | JobHarvester product detail |
+| `/work/bomwatcher` | BOMWatcher product detail |
+| `/work/sitescopia` | SiteScopia product detail |
+| `/process` | Delivery process |
+| `/about` | About ArixPro |
+| `/contact` | Project brief |
+| Unknown paths | 404 page |
+
+These nine public routes and the 404 page are prerendered at build time.
+
+## Project enquiry form
+
+The Contact page submits the ordered project brief to Formspree using the `VITE_FORMSPREE_ID` environment variable. Configure that Formspree form to deliver notifications to `contact@arixpro.com`. The form only shows its success state after Formspree returns a successful response. If the ID is not configured, the page opens a prefilled email instead; a failed submission keeps the entered values and offers the direct email address.
+
+The JobHarvester live listing count uses a same-origin `/api/jobharvester/jobs` route, proxied to the public API through the deployment rewrite configuration. The UI keeps its fallback count if the request fails.
 
 ## Commands
 
 ```bash
-npm install       # Install dependencies
-npm run dev       # Start local development server
-npm run build     # Typecheck (tsc -b) and prerender to dist/
-npm run preview   # Preview production build locally
+npm install
+npm run dev
+npm run build
+npm run preview
+npm run lint
 ```
 
-## Content Rule
+`npm run build` type-checks the project and creates the prerendered site in `dist/`.
 
-ALL site content lives in `src/data/` as typed TypeScript files:
-- `src/data/site.ts`: Company info, navigation links, and social URLs.
-- `src/data/services.ts`: The 3 service offerings with outcomes, deliverables, timelines, and pricing.
-- `src/data/projects.ts`: The 4 studio products with architecture specs, problem statements, and stack tags.
-- `src/data/faq.ts`: Transparent questions and answers on pricing, ownership, timezones, and support.
+## Folder layout
 
-Pages import content from `src/data/` — no copy is hard-coded inside components.
-
-## Routes
-
-| Route | Page | Description |
-| --- | --- | --- |
-| `/` | Home | Hero with live JobHarvester API code panel, proof strip, services summary, selected work, 4-step process, founder section, FAQ, and project CTA. |
-| `/services` | Services | 3 core service offerings with deliverables, pricing, timelines, and Rescue & Scale audit band. |
-| `/work` | Work | The studio's 4 public products: JobHarvester, BOMWatcher, SiteScopia, and Jobbr. |
-| `/work/:slug` | Project Detail | Detailed breakdown of each product: problem, what we built, architecture flow, stack, and demo links. |
-| `/process` | Process | 4-phase delivery model from scope to launch, deliverables checklist, and complete studio FAQ. |
-| `/about` | About | Independent studio manifesto, engineering standards, and operational principles. |
-| `/contact` | Contact | Real project enquiry form with Formspree integration and prefill support (`?service=<slug>`). |
-| `*` | 404 | Helpful not-found page with links back to Home and Work. |
-
-## Before Deploying
-
-1. Create a form at [formspree.io](https://formspree.io) set to send email notifications to `contact@arixpro.com`.
-2. Set `VITE_FORMSPREE_ID` in your Vercel project environment variables.
-3. Submit a real test enquiry through `/contact` and confirm that the notification email arrives.
-4. Re-count the live JobHarvester listing figure and update `src/data/projects.ts` and `src/pages/Home.tsx` together before launch.
+- `icons/tech/`, `icons/ui/`: supplied inline technology and interface SVGs
+- `public/brand/`: ArixPro sign artwork and animation
+- `public/images/projects/`: product cover images and marks
+- `public/`: favicon set, social image, manifest, sitemap, robots, and hosting files
+- `src/components/`: shared interface components
+- `src/data/`: typed site, service, product, and FAQ content
+- `src/hooks/`: shared React hooks, including page metadata
+- `src/pages/`: route-level pages
+- `src/prerender.tsx`: page rendering and metadata capture for static output
+- `scripts/build.mjs`: production build post-processing
