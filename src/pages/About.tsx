@@ -36,9 +36,8 @@ const ABOUT_POINTS = [
 
 export default function About() {
   useSeo({
-    title: 'About ArixPro — Two Friends Building Backends | ArixPro',
-    description:
-      'ArixPro is two friends in Lahore building backends — Rizwan on the rear wheel, Aneeq on the front. One small studio, direct to the engineers.',
+    title: 'About ArixPro — A Two-Engineer Backend Studio in Lahore',
+    description: 'ArixPro is a two-engineer backend software studio in Lahore, Pakistan. We build the systems businesses run on — and hold every claim to a standard we can defend in a technical interview.',
     canonical: 'https://arixpro.com/about',
   });
 

@@ -5,10 +5,11 @@ import InlineIcon, { TechMark } from '../components/InlineIcon'
 import { useSeo } from '../hooks/useSeo'
 import { services } from '../data/services'
 import { artifactProjects } from '../data/projects'
-import { faqs } from '../data/faq'
+import { homeFaqs } from '../data/faq'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import ProjectArtifact from '../components/ProjectArtifact'
+import StructuredData from '../components/StructuredData'
 
 function serviceIcon(slug: string): string | undefined {
   const icons: Record<string, string> = {
@@ -177,9 +178,8 @@ function HeroWordRotator() {
 
 export default function Home() {
   useSeo({
-    title: 'Python Backend Development & Django REST APIs | ArixPro',
-    description:
-      'Backend-first software studio in Lahore building Python backends, APIs and SaaS platforms. Fixed quotes, direct engineer access, 100% code ownership.',
+    title: 'ArixPro | Backend-First Software Studio in Lahore',
+    description: 'ArixPro is a backend-first software studio in Lahore working worldwide. We build Python backends, APIs and SaaS platforms — fixed quote after a 3-day scope, full code ownership.',
     canonical: 'https://arixpro.com/',
   })
 
@@ -188,18 +188,16 @@ export default function Home() {
     setOpenFaq((prev) => (prev === idx ? null : idx))
   }
 
-  const homeFaqs = [
-    ...faqs.slice(0, 3),
-    {
-      question: 'Do I have to get on a call?',
-      answer:
-        "No. The brief, the feasibility notes, the scope and the fixed quote can all run over email. If you'd like a call at any point, we'll arrange one — it's your choice, never a requirement.",
-    },
-    ...faqs.slice(3, 4),
-  ]
-
   return (
     <>
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: homeFaqs.map((faq) => ({
+          '@type': 'Question', name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }} />
       {/* Hero Section */}
       <section className="hero" aria-labelledby="hero-heading">
         <div className="container hero-layout">
@@ -391,10 +389,6 @@ export default function Home() {
             <div className="stack-block">
               <div className="stack-block-heading">
                 <h3>Our Tech Stack</h3>
-                <p className="stack-note">
-                  If we cannot defend it in a technical interview, it does not go on
-                  this page.
-                </p>
               </div>
               <TechStackTicker />
             </div>

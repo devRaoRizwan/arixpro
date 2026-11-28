@@ -5,26 +5,26 @@ import LiveListingCount from './LiveListingCount';
 import { TechMark } from './InlineIcon';
 
 const productHeroAlt: Record<string, string> = {
-  jobharvester: 'JobHarvester — a smarter way to discover the right opportunities',
-  bomwatcher: 'BOMWatcher — know every dependency and AI model your code ships with',
-  sitescopia: 'SiteScopia — see what your page is really telling you',
+  jobharvester: 'JobHarvester job search interface showing a searchable feed of Pakistan technology jobs',
+  bomwatcher: 'BOMWatcher dashboard showing tracked software components and supplier price and stock changes',
+  sitescopia: 'SiteScopia website health report showing prioritized search, accessibility, security, speed and domain findings',
 };
 
 const screenshotAlt: Record<string, readonly [string, string, string]> = {
   jobharvester: [
     'JobHarvester job page — Senior SQA Automation Engineer at Code Ninja',
-    'JobHarvester company directory — browse the companies we track',
+    'JobHarvester company directory showing technology employers tracked across Pakistan',
     'JobHarvester homepage — fresh opportunities with live job counts',
   ],
   bomwatcher: [
-    'BOMWatcher homepage with a sample bom.cdx.json report',
-    'BOMWatcher dashboard — repos scanned, libraries and AI models in use',
-    'BOMWatcher repository view — libraries, AI models and services for one repo',
+    'BOMWatcher sample bill of materials report showing software component inventory',
+    'BOMWatcher dashboard showing repositories scanned, libraries and AI models in use',
+    'BOMWatcher repository view showing libraries, AI models and services in one repository',
   ],
   sitescopia: [
-    'SiteScopia homepage — paste a URL to analyze a page',
-    'SiteScopia checks — 38 checks across seven categories',
-    'SiteScopia report for stripe.com — overall health 96 out of 100 with a category breakdown',
+    'SiteScopia homepage showing the URL field used to start a website health check',
+    'SiteScopia check list showing website checks across seven categories',
+    'SiteScopia example report showing a website health score and category breakdown',
   ],
 };
 

@@ -5,9 +5,8 @@ import { useSeo } from '../hooks/useSeo';
 
 export default function Work() {
   useSeo({
-    title: "Our Work — Python Backends & Products We've Built | ArixPro",
-    description:
-      'Products ArixPro designed and built: JobHarvester, BOMWatcher and SiteScopia — three live products built on Python, Django and FastAPI. Open them and try them.',
+    title: 'Our Work — Live Backend Products | ArixPro',
+    description: "Live products built by ArixPro: JobHarvester, automated job aggregation for Pakistan's tech market; BOMWatcher, supplier price and stock monitoring; SiteScopia, website health checks.",
     canonical: `${site.url}/work`,
   });
 

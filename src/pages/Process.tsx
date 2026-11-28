@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSeo } from '../hooks/useSeo';
 import { faqs } from '../data/faq';
 import InlineIcon from '../components/InlineIcon';
+import StructuredData from '../components/StructuredData';
 
 interface PhaseItem {
   step: string;
@@ -52,11 +53,11 @@ const PHASES: PhaseItem[] = [
 
 export default function Process() {
   useSeo({
-    title: 'Our Process — Fixed Quote to Production in 4 Steps | ArixPro',
-    description:
-      'How an ArixPro project runs: email brief, a 3-day scope, one fixed quote, weekly working builds, launch with a 30-day warranty. No sales call required.',
+    title: 'How We Work — Scope, Fixed Quote, Build | ArixPro',
+    description: 'How ArixPro works: send a brief by email, get feasibility notes within one business day, a 3-day scope, one fixed quote, week-1 staging, and a 30-day warranty on delivery.',
     canonical: 'https://arixpro.com/process',
   });
+
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -66,6 +67,14 @@ export default function Process() {
 
   return (
     <>
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question', name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }} />
       <section className="section section--dots" aria-labelledby="process-heading">
         <div className="container">
           <div className="section-heading">

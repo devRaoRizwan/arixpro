@@ -35,19 +35,16 @@ interface WorkDetailViewProps {
 function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
   const projectSeo = {
     jobharvester: {
-      title: 'JobHarvester — Tech Jobs Aggregator for Pakistan | ArixPro',
-      description:
-        'JobHarvester pulls tech jobs for the Pakistani market into one searchable feed, served by a Django REST API with live listings. Built by ArixPro.',
+      title: "JobHarvester — Automated Job Aggregation for Pakistan's Tech Market | ArixPro",
+      description: 'JobHarvester pulls tech jobs from across Pakistan\'s market into one live, searchable feed — automatically, every day. Built and run by ArixPro. Try the live demo.',
     },
     bomwatcher: {
-      title: 'BOMWatcher — Component Price & Stock Alerts | ArixPro',
-      description:
-        'BOMWatcher watches prices and stock for a list of electronic components and flags changes as they happen. Built by ArixPro with Python and Django.',
+      title: 'BOMWatcher — Supplier Price & Stock Change Monitoring | ArixPro',
+      description: 'BOMWatcher watches supplier pages and flags price and stock changes, so you never quote a customer from stale prices. A live product by ArixPro.',
     },
     sitescopia: {
-      title: 'SiteScopia — Website Health & SEO Scanner | ArixPro',
-      description:
-        'SiteScopia runs a full technical health scan on any website — performance, SEO and security — and reports the findings in plain language. By ArixPro.',
+      title: 'SiteScopia — Website Health Checks with Proof & Fixes | ArixPro',
+      description: 'SiteScopia checks any public website across search, accessibility, security, speed and domain — every finding with proof and a fix, in priority order. By ArixPro.',
     },
   }[project.slug] ?? {
     title: `${project.name} | ArixPro`,

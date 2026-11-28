@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { useSeo } from '../hooks/useSeo'
 import { services } from '../data/services'
 import InlineIcon, { TechMark } from '../components/InlineIcon'
+import StructuredData from '../components/StructuredData'
 
 function serviceIcon(slug: string): string | undefined {
   const icons: Record<string, string> = {
@@ -23,14 +24,33 @@ function CapabilityIcon({ slug }: { slug: string }) {
 
 export default function Services() {
   useSeo({
-    title: 'Backend Development Services — Django, FastAPI & APIs | ArixPro',
-    description:
-      'Backend development services: Django and FastAPI APIs, SaaS backends, automation, web scraping and system rescue. Scoped in 3 days, one fixed quote.',
+    title: 'Backend Development Services — APIs & SaaS Platforms | ArixPro',
+    description: 'Backend development services from ArixPro: SaaS backends and MVPs, API development and integrations, automation, and rescue work on existing systems. Email-first, fixed quotes.',
     canonical: 'https://arixpro.com/services',
   })
 
   return (
     <>
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Service', name: 'SaaS Backend & MVP',
+            description: 'Web applications combine a backend with a browser interface. React and TypeScript can power dashboards, internal tools and SaaS platforms.',
+            provider: { '@id': 'https://arixpro.com/#organization' }, areaServed: 'Worldwide',
+          },
+          {
+            '@type': 'Service', name: 'APIs & Integrations',
+            description: 'Backends and REST APIs in Django REST Framework or FastAPI. Permissions, pagination and OpenAPI docs are in from the first endpoint.',
+            provider: { '@id': 'https://arixpro.com/#organization' }, areaServed: 'Worldwide',
+          },
+          {
+            '@type': 'Service', name: 'Rescue & Scale Audit',
+            description: 'Code reviews and query analysis identify slow or fragile parts of an existing system. A review can deliver an audit, an automated test suite and an architecture roadmap.',
+            provider: { '@id': 'https://arixpro.com/#organization' }, areaServed: 'Worldwide',
+          },
+        ],
+      }} />
       {/* Services offerings */}
       <section className="section section--capabilities" aria-labelledby="services-page-title">
         <div className="container">

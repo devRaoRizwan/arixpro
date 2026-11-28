@@ -25,3 +25,13 @@ export const faqs: Faq[] = [
     answer: "We build Python backends, APIs, and web products, not mobile apps or WordPress sites. If your project needs either, we'll tell you and refer you elsewhere.",
   },
 ];
+
+export const homeFaqs: Faq[] = [
+  ...faqs.slice(0, 3),
+  {
+    question: 'Do I have to get on a call?',
+    answer:
+      "No. The brief, the feasibility notes, the scope and the fixed quote can all run over email. If you'd like a call at any point, we'll arrange one — it's your choice, never a requirement.",
+  },
+  ...faqs.slice(3, 4),
+];

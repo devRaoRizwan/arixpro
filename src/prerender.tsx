@@ -20,7 +20,6 @@ export async function prerender({ url }: { url: string }) {
     { type: 'meta', props: { property: 'og:description', content: description } },
     { type: 'meta', props: { property: 'og:url', content: canonical } },
     { type: 'meta', props: { property: 'og:type', content: 'website' } },
-    { type: 'meta', props: { property: 'og:url', content: canonical } },
     { type: 'meta', props: { property: 'og:site_name', content: 'ArixPro' } },
     { type: 'meta', props: { property: 'og:locale', content: 'en_US' } },
     { type: 'meta', props: { property: 'og:image', content: ogImage } },
