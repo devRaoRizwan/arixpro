@@ -535,7 +535,7 @@ export default function Contact() {
               <CheckCircle2 size={30} strokeWidth={2.2} />
             </div>
             <p id="dialog-desc" className="modal-body">
-              Received — thank you. An engineer will reply to your email within one business day with feasibility notes and the next steps. No call is required; if you'd like one at any point, just say so in the thread.
+              Thanks for reaching out. We’ll reply by email within one business day.
             </p>
             <div className="modal-actions">
               <button
