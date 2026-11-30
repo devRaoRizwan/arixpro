@@ -284,7 +284,7 @@ export default function Contact() {
         </div>
 
         <div className="contact-layout">
-          <div>
+          <div className="contact-form-card interactive-card">
             <form onSubmit={handleSubmit} noValidate>
                 <div className="form-group">
                   <label htmlFor="contact-intent">What do you need? *</label>
@@ -488,7 +488,7 @@ export default function Contact() {
 
           </div>
 
-          <aside className="sidebar-box" aria-labelledby="commitment-heading">
+          <aside className="sidebar-box contact-expectations-card interactive-card" aria-labelledby="commitment-heading">
             <h2 id="commitment-heading" style={{ fontSize: '1.0625rem', fontWeight: 600, marginBottom: '16px' }}>
               What to expect
             </h2>

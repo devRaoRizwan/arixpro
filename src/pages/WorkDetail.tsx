@@ -20,7 +20,7 @@ function ProjectCopy({ text, projectSlug }: { text: string; projectSlug: string 
     <>
       {text.slice(0, phraseIndex).trimEnd()}
       {' '}
-      <InlineIcon category="tech" name="github" size={20} className="inline-icon--copy" />
+      <InlineIcon category="tech" name="github" size={20} className="inline-icon-copy" />
       {' '}
       {text.slice(phraseIndex)}
     </>
@@ -99,13 +99,13 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
             project={project}
             variant="detail"
             className="work-detail-hero-frame"
-            loading="eager"
+            loading="lazy"
           />
 
           {/* Key Specifications Bar */}
-          <div className="work-detail-specs">
+            <div className="work-detail-specs">
             {project.specs.map((spec) => (
-              <div key={spec.label} className="work-detail-spec-card">
+              <div key={spec.label} className="work-detail-spec-card interactive-card">
                 <span className="mono work-detail-spec-label">{spec.label}</span>
                 <span className="work-detail-spec-value">
                   {spec.liveListingCount ? (
@@ -118,12 +118,21 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
             ))}
           </div>
 
+          <section className="work-detail-gallery" aria-labelledby="gallery-heading">
+            <h2 id="gallery-heading">Product screenshots</h2>
+            <div className="work-detail-gallery-list">
+              <ProductScreenshot project={project} number={1} />
+              <ProductScreenshot project={project} number={2} />
+              <ProductScreenshot project={project} number={3} />
+            </div>
+          </section>
+
           {/* The Problem (Crisp points, no paragraphs) */}
           <section className="work-detail-section" aria-labelledby="problem-heading">
             <h2 id="problem-heading" className="section-label">
               The Problem
             </h2>
-            <div className="work-detail-points-card">
+            <div className="work-detail-points-card interactive-card">
               <ul className="work-detail-bullet-list">
                 {project.problemPoints.map((pt, idx) => (
                   <li key={idx}>
@@ -134,8 +143,6 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               </ul>
             </div>
           </section>
-          <ProductScreenshot project={project} number={1} />
-
           {/* Key Engineering Decisions (Crisp 2-column cards) */}
           <section className="work-detail-section" aria-labelledby="decisions-heading">
             <h2 id="decisions-heading" className="section-label">
@@ -143,7 +150,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
             </h2>
             <div className="work-detail-decisions-grid">
               {project.builtPoints.map((item, idx) => (
-                <div key={idx} className="work-detail-decision-card">
+                <div key={idx} className="work-detail-decision-card interactive-card">
                   <h3 className="work-detail-decision-title">{item.title}</h3>
                   <p className="work-detail-decision-detail">
                     <ProjectCopy text={item.detail} projectSlug={project.slug} />
@@ -152,8 +159,6 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               ))}
             </div>
           </section>
-          <ProductScreenshot project={project} number={2} />
-
           {/* System Pipeline (Crisp 3-stage cards, NO ascii flowcharts) */}
           <section className="work-detail-section" aria-labelledby="pipeline-heading">
             <h2 id="pipeline-heading" className="section-label">
@@ -161,7 +166,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
             </h2>
             <div className="work-detail-pipeline-grid">
               {project.pipelineStages.map((stage) => (
-                <div key={stage.step} className="work-detail-pipeline-card">
+                <div key={stage.step} className="work-detail-pipeline-card interactive-card">
                   <span className="mono work-detail-pipeline-step">STAGE {stage.step}</span>
                   <h3 className="work-detail-pipeline-title">{stage.title}</h3>
                   <p className="work-detail-pipeline-detail">
@@ -171,38 +176,6 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               ))}
             </div>
           </section>
-          <ProductScreenshot project={project} number={3} />
-
-          {project.slug === 'jobharvester' && (
-            <section className="work-detail-section" aria-labelledby="live-response-heading">
-              <h2 id="live-response-heading" className="section-label">
-                Live response
-              </h2>
-              <figure className="live-response">
-                <pre>
-                  <code>{`GET /api/v1/jobs/ → 200
-{
-  "count": 1711,
-  "results": [
-    {
-      "title": "Senior Software Engineer - AI/ML & Data Scientist",
-      "company": {
-        "name": "Devsinc",
-        "data_source": "crawler",
-        "last_seen": "2026-11-27T07:17:07Z"
-      },
-      …
-    }
-  ]
-}`}</code>
-                </pre>
-                <figcaption>
-                  A real response from the production API, captured 27 Nov 2026.
-                </figcaption>
-              </figure>
-            </section>
-          )}
-
           {/* Tech Stack */}
           <section className="work-detail-section" aria-labelledby="tech-heading">
             <h2 id="tech-heading" className="section-label">

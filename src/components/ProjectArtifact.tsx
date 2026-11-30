@@ -2,7 +2,12 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/projects';
 import LiveListingCount from './LiveListingCount';
-import { TechMark } from './InlineIcon';
+
+const productDomains: Record<string, string> = {
+  jobharvester: 'job-harvester-demo.vercel.app',
+  bomwatcher: 'bomwatcher.vercel.app',
+  sitescopia: 'sitescopia.online',
+};
 
 const productHeroAlt: Record<string, string> = {
   jobharvester: 'JobHarvester job search interface showing a searchable feed of Pakistan technology jobs',
@@ -28,30 +33,18 @@ const screenshotAlt: Record<string, readonly [string, string, string]> = {
   ],
 };
 
-const productStackIcons: Record<
-  string,
-  Record<string, { name: string; category: 'tech' | 'ui' }>
-> = {
-  jobharvester: {
-    Selenium: { name: 'selenium', category: 'tech' },
-  },
-  bomwatcher: {
-    Syft: { name: 'package-search', category: 'ui' },
-    'CycloneDX 1.6': { name: 'file-json', category: 'ui' },
-  },
-  sitescopia: {
-    httpx: { name: 'arrow-left-right', category: 'ui' },
-    asyncio: { name: 'refresh-cw', category: 'ui' },
-    BeautifulSoup4: { name: 'file-code', category: 'ui' },
-    RDAP: { name: 'globe', category: 'ui' },
-  },
-};
-
-interface ProjectArtifactImageProps {
-  project: Project;
-  variant?: 'index' | 'detail';
-  loading?: 'eager' | 'lazy';
-  className?: string;
+function BrowserChrome({ project }: { project: Project }) {
+  return (
+    <div className="browser-frame-chrome" aria-hidden="true">
+      <span className="browser-frame-dots">
+        <span />
+        <span />
+        <span />
+      </span>
+      <span className="browser-frame-url">{productDomains[project.slug]}</span>
+      <span className="browser-frame-chrome-spacer" />
+    </div>
+  );
 }
 
 export function ProjectArtifactImage({
@@ -59,12 +52,18 @@ export function ProjectArtifactImage({
   variant = 'index',
   loading = 'lazy',
   className = '',
-}: ProjectArtifactImageProps) {
+}: {
+  project: Project;
+  variant?: 'index' | 'detail';
+  loading?: 'eager' | 'lazy';
+  className?: string;
+}) {
   const alt = productHeroAlt[project.slug] ?? `${project.name} product`;
   const source = `/work/${project.slug}${variant === 'detail' ? '-light' : ''}`;
 
   return (
-    <div className={`project-artifact-frame ${className}`}>
+    <div className={`browser-frame project-artifact-frame ${className}`}>
+      <BrowserChrome project={project} />
       <img
         src={`${source}.webp`}
         srcSet={`${source}-800.webp 800w, ${source}.webp 1400w`}
@@ -88,22 +87,26 @@ export function ProductScreenshot({
   project: Project;
   number: 1 | 2 | 3;
 }) {
-  const alt = screenshotAlt[project.slug]?.[number - 1];
-  if (!alt) return null;
+  const caption = screenshotAlt[project.slug]?.[number - 1];
+  if (!caption) return null;
 
   const source = `/work/${project.slug}-${number}`;
 
   return (
-    <figure className="work-detail-screenshot-frame">
-      <img
-        src={`${source}.webp`}
-        srcSet={`${source}-800.webp 800w, ${source}.webp 1600w`}
-        sizes="(max-width: 768px) 100vw, 1152px"
-        alt={alt}
-        width={1600}
-        height={777}
-        loading="lazy"
-      />
+    <figure className="browser-gallery-card interactive-card">
+      <div className="browser-frame">
+        <BrowserChrome project={project} />
+        <img
+          src={`${source}.webp`}
+          srcSet={`${source}-800.webp 800w, ${source}.webp 1600w`}
+          sizes="(max-width: 768px) 100vw, 1152px"
+          alt={caption}
+          width={1600}
+          height={777}
+          loading="lazy"
+        />
+      </div>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
@@ -116,63 +119,48 @@ export function ProductTile({ name }: { name: string }) {
   );
 }
 
-interface ProjectArtifactProps {
-  project: Project;
-  linkText: string;
-  linkClassName: string;
-  titleTag?: 'h2' | 'h3';
-  showArrow?: boolean;
-  showListingCount?: boolean;
-  imageLoading?: 'eager' | 'lazy';
-}
-
 export default function ProjectArtifact({
   project,
-  linkText,
-  linkClassName,
-  titleTag = 'h2',
-  showArrow = false,
-  showListingCount = false,
+  index = 0,
   imageLoading = 'lazy',
-}: ProjectArtifactProps) {
-  const TitleTag = titleTag;
+}: {
+  project: Project;
+  index?: number;
+  imageLoading?: 'eager' | 'lazy';
+}) {
+  const firstScreenshotAlt = screenshotAlt[project.slug]?.[0] ?? `${project.name} product interface`;
 
   return (
-    <Link
-      to={`/work/${project.slug}`}
-      className="project-artifact"
-      aria-label={`${project.name}: ${linkText}`}
-    >
-      <ProjectArtifactImage project={project} loading={imageLoading} />
-      <div className="project-artifact-copy">
-        <div className="project-artifact-identity">
-          <TitleTag className="project-artifact-title">
-            {project.name}
-          </TitleTag>
+    <article className={`work-product-row interactive-card${index % 2 === 1 ? ' work-product-row-reversed' : ''}`}>
+      <Link
+        to={`/work/${project.slug}`}
+        className="work-product-image-link"
+        aria-label={`View ${project.name} product page`}
+      >
+        <div className="browser-frame">
+          <BrowserChrome project={project} />
+          <img
+            src={`/work/${project.slug}-1.webp`}
+            srcSet={`/work/${project.slug}-1-800.webp 800w, /work/${project.slug}-1.webp 1600w`}
+            sizes="(max-width: 760px) 100vw, 58vw"
+            alt={firstScreenshotAlt}
+            width={1600}
+            height={777}
+            loading={imageLoading}
+          />
         </div>
-        <p className="project-artifact-description">{project.brief}</p>
-        {showListingCount && <LiveListingCount />}
-        <div className="project-artifact-stack" aria-label={`${project.name} technology stack`}>
-          {project.stack.map((item) => {
-            const icon = productStackIcons[project.slug]?.[item];
-            return (
-              <TechMark
-                key={item}
-                label={item}
-                size={18}
-                iconName={icon?.name}
-                category={icon?.category}
-              />
-            );
-          })}
-        </div>
-        <div className="project-artifact-link-wrap">
-          <span className={linkClassName}>
-            {linkText}
-            {showArrow && <ArrowRight size={15} className="btn-arrow" />}
-          </span>
-        </div>
+      </Link>
+      <div className="work-product-copy">
+        <span className="live-badge"><span className="live-status-dot" />Live</span>
+        <h2><Link to={`/work/${project.slug}`}>{project.name}</Link></h2>
+        <p>{project.tagline}</p>
+        {project.slug === 'jobharvester' && (
+          <div className="metric-chip"><LiveListingCount /></div>
+        )}
+        <Link to={`/work/${project.slug}`} className="work-product-link">
+          View product <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }

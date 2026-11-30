@@ -20,7 +20,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <InlineIcon category="ui" name="map-pin" size={18} className="inline-icon--location" />
+                <InlineIcon category="ui" name="map-pin" size={18} className="inline-icon-location" />
                 <span>{site.address}</span>
               </a>
             </p>

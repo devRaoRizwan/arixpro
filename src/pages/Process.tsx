@@ -75,7 +75,7 @@ export default function Process() {
           acceptedAnswer: { '@type': 'Answer', text: faq.answer },
         })),
       }} />
-      <section className="section section--dots" aria-labelledby="process-heading">
+      <section className="section section-dots" aria-labelledby="process-heading">
         <div className="container">
           <div className="section-heading">
             <p className="section-label">Process</p>
@@ -90,7 +90,7 @@ export default function Process() {
 
           <div className="phase-list" role="list">
             {PHASES.map((phase, idx) => (
-              <article className="phase" key={phase.step} role="listitem">
+              <article className="phase interactive-card" key={phase.step} role="listitem">
                 <div className="phase-step-header">
                   <span className="process-step-badge mono" aria-hidden="true">
                     0{idx + 1}
@@ -121,13 +121,13 @@ export default function Process() {
           </div>
 
           <div
-            className="workflow-note"
+              className="workflow-note interactive-card"
             style={{
               marginTop: '36px',
               border: '1px solid var(--line)',
               borderRadius: 'var(--radius)',
               padding: '32px',
-              background: 'var(--paper)',
+              background: 'var(--paper-card)',
             }}
           >
             <div
@@ -169,7 +169,7 @@ export default function Process() {
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
-                <div className="faq-item" key={index}>
+                <div className="faq-item interactive-card" key={index}>
                   <button
                     type="button"
                     className="faq-question"

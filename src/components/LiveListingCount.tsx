@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
-const fallbackCount = '1,600+ live listings';
 const jobsEndpoint = '/api/jobharvester/jobs';
 
-export default function LiveListingCount() {
+export default function LiveListingCount({ countOnly = false }: { countOnly?: boolean }) {
   const [count, setCount] = useState<number | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -17,12 +17,14 @@ export default function LiveListingCount() {
         return response.json() as Promise<{ count?: unknown }>;
       })
       .then((data) => {
-        if (typeof data.count === 'number' && Number.isSafeInteger(data.count) && data.count >= 0) {
-          setCount(data.count);
+        if (typeof data.count !== 'number' || !Number.isSafeInteger(data.count) || data.count < 0) {
+          throw new Error('JobHarvester API returned an invalid count');
         }
+        setCount(data.count);
       })
-      .catch(() => {
-        // Keep the requested fallback when the API is unavailable.
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        setUnavailable(true);
       });
 
     return () => controller.abort();
@@ -30,7 +32,9 @@ export default function LiveListingCount() {
 
   return (
     <span className="live-listing-count" aria-live="polite" aria-atomic="true">
-      {count === null ? fallbackCount : `${new Intl.NumberFormat('en-US').format(count)} live listings`}
+      {count === null
+        ? countOnly ? '—' : unavailable ? 'Live count unavailable' : 'Loading live count…'
+        : countOnly ? new Intl.NumberFormat('en-US').format(count) : `${new Intl.NumberFormat('en-US').format(count)} live listings`}
     </span>
   );
 }

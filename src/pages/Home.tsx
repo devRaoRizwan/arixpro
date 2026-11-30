@@ -1,34 +1,41 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Bot, Layers, Server, Smartphone } from 'lucide-react'
 import InlineIcon, { TechMark } from '../components/InlineIcon'
 import { useSeo } from '../hooks/useSeo'
-import { services } from '../data/services'
 import { artifactProjects } from '../data/projects'
 import { homeFaqs } from '../data/faq'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import ProjectArtifact from '../components/ProjectArtifact'
+import ProjectArtifact, { ProjectArtifactImage } from '../components/ProjectArtifact'
+import LiveApiTerminal from '../components/LiveApiTerminal'
+import LiveListingCount from '../components/LiveListingCount'
 import StructuredData from '../components/StructuredData'
 
-function serviceIcon(slug: string): string | undefined {
-  const icons: Record<string, string> = {
-    'web-scraping-crawling': 'bot',
-    'python-pipelines': 'workflow',
-    'custom-backend-apis': 'server',
-    'full-stack-apps': 'layers',
-    'websites-online': 'globe',
-    'system-rescue-optimization': 'gauge',
-  }
-  return icons[slug]
-}
-
-function CapabilityIcon({ slug }: { slug: string }) {
-  const icon = serviceIcon(slug)
-  return icon ? <InlineIcon category="ui" name={icon} size={20} /> : null
-}
-
 const HERO_WORDS = ['break', 'crash', 'drop', 'fail']
+
+const homeServiceCards = [
+  {
+    name: 'Backends and APIs',
+    scope: 'APIs, permissions and integrations for your product.',
+    icon: Server,
+  },
+  {
+    name: 'Web Platforms, Full-Stack',
+    scope: 'A complete product from database to interface.',
+    icon: Layers,
+  },
+  {
+    name: 'Mobile Apps',
+    scope: 'iOS and Android apps, with the backend they need.',
+    icon: Smartphone,
+  },
+  {
+    name: 'Chatbots',
+    scope: 'Support and lead bots connected to your content.',
+    icon: Bot,
+  },
+]
 
 const techStackGroups = [
   { technologies: ['Python', 'Django', 'FastAPI', 'Flask'] },
@@ -215,15 +222,15 @@ export default function Home() {
           <div className="hero-detail">
             <div className="hero-route-line" aria-hidden="true">
               <svg viewBox="0 0 600 24" fill="none" preserveAspectRatio="none">
-                <circle cx="4" cy="4" r="3.5" fill="#5B2EE5" />
+                <circle cx="4" cy="4" r="3.5" fill="var(--violet)" />
                 <path
                   className="hero-route-path"
                   d="M 4 4 H 280 L 300 20 H 596"
-                  stroke="#5B2EE5"
+                  stroke="var(--violet)"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
-                <circle cx="596" cy="20" r="3.5" fill="#5B2EE5" />
+                <circle cx="596" cy="20" r="3.5" fill="var(--violet)" />
               </svg>
             </div>
 
@@ -240,10 +247,52 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <div className="container">
+          <div className="hero-showcase" role="group" aria-label="ArixPro products">
+            {artifactProjects.map((project, index) => (
+              <Link
+                className={`hero-showcase-card${index === 1 ? ' hero-showcase-card-middle' : index === 0 ? ' hero-showcase-card-left' : ' hero-showcase-card-right'}`}
+                to={`/work/${project.slug}`}
+                key={project.slug}
+                aria-label={`View ${project.name}`}
+              >
+                <ProjectArtifactImage
+                  project={project}
+                  variant="detail"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="proof-band" aria-label="ArixPro in numbers">
+        <div className="container">
+          <div className="proof-stat-grid">
+            <article className="proof-stat-card interactive-card">
+              <p className="proof-stat-value">100k+</p>
+              <p>requests a day behind the studio’s APIs</p>
+            </article>
+            <article className="proof-stat-card interactive-card">
+              <p className="proof-stat-value"><LiveListingCount countOnly /></p>
+              <p>live listings on our own platform today</p>
+            </article>
+            <article className="proof-stat-card interactive-card">
+              <p className="proof-stat-value">30 days</p>
+              <p>warranty on every build</p>
+            </article>
+            <article className="proof-stat-card interactive-card">
+              <p className="proof-stat-value">100%</p>
+              <p>code ownership, always</p>
+            </article>
+          </div>
+          <LiveApiTerminal />
+        </div>
       </section>
 
       {/* Services */}
-      <section className="section section--capabilities" id="services" aria-labelledby="services-heading">
+      <section className="section section-capabilities" id="services" aria-labelledby="services-heading">
         <div className="container">
           <Reveal>
             <SectionHeading
@@ -251,30 +300,22 @@ export default function Home() {
               title="What we build"
               note="We build and connect the software businesses need, from data pipelines and APIs to full web products and mobile apps."
             />
-            <div className="capability-sheet">
-              {services.map((service) => (
-                <article className="capability-row" key={service.slug}>
-                  <h3 className="capability-row-name">
-                    <CapabilityIcon slug={service.slug} />
-                    {service.name}
-                  </h3>
-                  <div className="capability-row-detail">
-                    <p>{service.outcome}</p>
-                  </div>
-                </article>
+            <div className="home-service-grid">
+              {homeServiceCards.map(({ name, scope, icon: Icon }) => (
+                <Link className="home-service-card interactive-card" to="/services" key={name}>
+                  <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
+                  <h3>{name}</h3>
+                  <p>{scope}</p>
+                  <span className="home-service-link">See services <ArrowRight size={16} aria-hidden="true" /></span>
+                </Link>
               ))}
-            </div>
-            <div style={{ marginTop: '40px', textAlign: 'center' }}>
-              <Link to="/services" className="btn btn-outline">
-                Explore all engineering capabilities <ArrowRight size={16} className="btn-arrow" />
-              </Link>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* Selected Work */}
-      <section className="section section--work" id="work" aria-labelledby="work-heading">
+      <section className="section section-work" id="work" aria-labelledby="work-heading">
         <div className="container">
           <Reveal>
             <SectionHeading
@@ -282,16 +323,13 @@ export default function Home() {
               title="Products we built"
               note="ArixPro designed and built these products. Each is public, live and inspectable."
             />
-            <div className="project-artifact-list">
+            <div className="work-product-list">
               {artifactProjects.map((project, index) => (
                 <ProjectArtifact
                   key={project.slug}
                   project={project}
-                  linkText="Case study →"
-                  linkClassName="btn btn-outline project-artifact-link"
-                  titleTag="h3"
-                  showListingCount={project.slug === 'jobharvester'}
-                  imageLoading={index === 0 ? 'eager' : 'lazy'}
+                  index={index}
+                  imageLoading="lazy"
                 />
               ))}
             </div>
@@ -300,7 +338,7 @@ export default function Home() {
       </section>
 
       {/* How We Work */}
-      <section className="section section--dots" id="process" aria-labelledby="process-heading">
+      <section className="section section-dots" id="process" aria-labelledby="process-heading">
         <div className="container">
           <Reveal>
             <SectionHeading
@@ -309,7 +347,7 @@ export default function Home() {
               note="You review working software through a private staging link in the first week."
             />
             <div className="process-grid">
-              <div className="process-step">
+              <div className="process-step interactive-card">
                 <div className="process-step-badge mono" aria-hidden="true">01</div>
                 <div className="process-step-label">Before development</div>
                 <h3><InlineIcon category="ui" name="file-text" size={20} /> Scope &amp; fixed quote</h3>
@@ -319,7 +357,7 @@ export default function Home() {
                   before development begins.
                 </p>
               </div>
-              <div className="process-step">
+              <div className="process-step interactive-card">
                 <div className="process-step-badge mono" aria-hidden="true">02</div>
                 <div className="process-step-label">First week</div>
                 <h3><InlineIcon category="ui" name="eye" size={20} /> Staging link, live</h3>
@@ -328,7 +366,7 @@ export default function Home() {
                   interface, database-backed features and sign-in before launch.
                 </p>
               </div>
-              <div className="process-step">
+              <div className="process-step interactive-card">
                 <div className="process-step-badge mono" aria-hidden="true">03</div>
                 <div className="process-step-label">At each milestone</div>
                 <h3><InlineIcon category="ui" name="hammer" size={20} /> Builds you can test</h3>
@@ -338,7 +376,7 @@ export default function Home() {
                   development continues.
                 </p>
               </div>
-              <div className="process-step">
+              <div className="process-step interactive-card">
                 <div className="process-step-badge mono" aria-hidden="true">04</div>
                 <div className="process-step-label">Launch</div>
                 <h3><InlineIcon category="ui" name="key-round" size={20} /> Handover, all yours</h3>
@@ -371,7 +409,7 @@ export default function Home() {
             />
             <div className="faq-list">
               {homeFaqs.map((faq, idx) => (
-                <div className="faq-item" key={idx}>
+                <div className="faq-item interactive-card" key={idx}>
                   <button
                     type="button"
                     className="faq-question"
@@ -402,24 +440,39 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="home-cta-section" aria-labelledby="home-cta-heading">
+        <div className="container">
+          <div className="home-cta-card interactive-card">
+            <div>
+              <p className="section-label">Start a project</p>
+              <h2 id="home-cta-heading">Ready to scope your software?</h2>
+              <p>Share a brief and get feasibility notes, a scope and one fixed quote before any code is written.</p>
+            </div>
+            <Link to="/contact" className="btn btn-primary">
+              Start a project <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="products-band" aria-labelledby="products-band-heading">
         <div className="container">
           <h2 id="products-band-heading">Built and run by ArixPro</h2>
           <ul className="products-band-list">
             <li>
-              <Link to="/work/jobharvester">
+              <Link className="interactive-card" to="/work/jobharvester">
                 <span className="products-band-name">JobHarvester</span>
                 <span>Job aggregation for the Pakistani tech market, live today.</span>
               </Link>
             </li>
             <li>
-              <Link to="/work/bomwatcher">
+              <Link className="interactive-card" to="/work/bomwatcher">
                 <span className="products-band-name">BOMWatcher</span>
                 <span>An AI bill of materials for your GitHub repos.</span>
               </Link>
             </li>
             <li>
-              <Link to="/work/sitescopia">
+              <Link className="interactive-card" to="/work/sitescopia">
                 <span className="products-band-name">SiteScopia</span>
                 <span>Website health checks, every finding with proof and a fix.</span>
               </Link>

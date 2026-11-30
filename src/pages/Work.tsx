@@ -12,7 +12,7 @@ export default function Work() {
 
   return (
     <div>
-      <section className="section section--work" aria-labelledby="work-heading">
+      <section className="section section-work" aria-labelledby="work-heading">
         <div className="container">
           <div className="section-heading" style={{ marginBottom: '56px' }}>
             <p className="section-label">Selected Work</p>
@@ -22,15 +22,13 @@ export default function Work() {
             </p>
           </div>
 
-          <div className="project-artifact-list">
+          <div className="work-product-list">
             {artifactProjects.map((project, index) => (
               <ProjectArtifact
                 key={project.slug}
                 project={project}
-                linkText="Case study →"
-                linkClassName="project-artifact-link"
-                showListingCount={project.slug === 'jobharvester'}
-                imageLoading={index === 0 ? 'eager' : 'lazy'}
+                index={index}
+                imageLoading="lazy"
               />
             ))}
           </div>

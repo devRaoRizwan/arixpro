@@ -45,7 +45,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`} role="banner">
+      <header className={`navbar${scrolled ? ' navbar-scrolled' : ''}`} role="banner">
         <div className="container navbar-inner">
           <Logo />
           <nav aria-label="Main navigation">
