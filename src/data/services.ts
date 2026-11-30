@@ -119,7 +119,7 @@ export const services: Service[] = [
       'Accounts and notifications',
       'Store submission support',
     ],
-    stack: [],
+    stack: ['Flutter', 'React Native', 'Dart', 'Android', 'iOS'],
     icon: 'Zap',
   },
   {
@@ -135,7 +135,7 @@ export const services: Service[] = [
       'Accessibility pass',
       'Performance pass',
     ],
-    stack: [],
+    stack: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite'],
     icon: 'Globe',
   },
   {
@@ -151,7 +151,7 @@ export const services: Service[] = [
       'Human handoff',
       'Conversation logs',
     ],
-    stack: [],
+    stack: ['OpenAI', 'LangChain', 'WhatsApp'],
     icon: 'Bot',
   },
 ];

@@ -65,9 +65,9 @@ export default function Services() {
         <div className="container">
           <h2 id="services-list-heading" className="visually-hidden">Software services</h2>
           <div className="service-card-grid">
-            {services.map((service, index) => {
+            {services.map((service) => {
               return (
-                <article id={service.slug} className={`service-card interactive-card${index % 2 ? ' service-card-white' : ''}`} key={service.slug}>
+                <article id={service.slug} className="service-card interactive-card" key={service.slug}>
                   {service.slug === 'chatbots' ? (
                     <InlineIcon category="tech" name="chatbot" size={28} className="service-card-icon" />
                   ) : service.slug === 'mobile-apps' ? (
@@ -77,6 +77,7 @@ export default function Services() {
                   )}
                   <h2>{service.name}</h2>
                   <p className="service-card-scope">{service.displayDescription ?? service.outcome}</p>
+                  <p className="service-card-section-label">What’s included</p>
                   <ul className="service-card-deliverables">
                     {service.deliverables.map((item) => (
                       <li key={item}>
@@ -85,13 +86,14 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <div className="service-stack" aria-label={`${service.name} technology stack`}>
-                    {service.stack.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
+                  <p className="service-card-section-label service-card-tech-label">Technology</p>
+                  <div className="service-stack" role="list" aria-label={`${service.name} technology stack`}>
+                    {service.stack.map((technology) => <span className="stack-chip" role="listitem" key={technology}><TechMark label={technology} size={18} /></span>)}
                   </div>
                   <div className="service-card-footer">
-                    <p>Fixed quote after a 3-day scope.</p>
                     <Link to={`/contact?service=${service.slug}`} className="service-card-link">
-                      Scope this over email
+                      Discuss this service
+                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </article>
@@ -119,11 +121,15 @@ export default function Services() {
               { name: 'Map the system', timeline: 'A 3-day scope', deliverables: ['User flows', 'Data model', 'Required integrations'] },
               { name: 'Review the quote', timeline: 'Before development begins', deliverables: ['Written scope', 'Delivery date', 'One fixed quote'] },
             ].map((offer, index) => (
-              <article className={`offer-card interactive-card${index === 1 ? ' offer-card-featured' : ''}`} key={offer.name}>
-                <p className="offer-timeline">{offer.timeline}</p>
+              <article className="offer-card" key={offer.name}>
+                <div className="offer-card-step">
+                  <span className="offer-number">0{index + 1}</span>
+                  <span className="offer-timeline">{offer.timeline}</span>
+                </div>
                 <h3>{offer.name}</h3>
-                <ul>{offer.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
-                <p className="offer-quote">One fixed quote before code begins.</p>
+                <ul>{offer.deliverables.map((item) => (
+                  <li key={item}><InlineIcon category="ui" name="check" size={16} /><span>{item}</span></li>
+                ))}</ul>
               </article>
             ))}
           </div>

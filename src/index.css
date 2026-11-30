@@ -3210,10 +3210,20 @@ section {
   margin-bottom: 0;
 }
 
+.service-card-section-label {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
 .service-card-deliverables {
   display: grid;
   gap: 8px;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
   color: var(--body-text);
@@ -3237,14 +3247,9 @@ section {
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: 20px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
-}
-
-.service-card-footer > p {
-  color: var(--muted);
-  font-size: 0.8125rem;
 }
 
 .service-card-link {
@@ -3254,15 +3259,25 @@ section {
   width: fit-content;
   padding-top: 0;
   margin-top: 0;
-  color: var(--violet);
+  gap: 8px;
+  color: var(--ink);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transition: color 160ms ease;
 }
 
 .service-card-link:hover,
 .service-card-link:focus-visible {
-  color: var(--violet-hover);
+  color: var(--violet);
+}
+
+.service-card-link span {
+  transition: transform 160ms ease;
+}
+
+.service-card-link:hover span,
+.service-card-link:focus-visible span {
+  transform: translateX(4px);
 }
 
 .service-stack {
@@ -3270,11 +3285,15 @@ section {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .service-stack:empty {
   display: none;
+}
+
+.service-card-tech-label {
+  margin-top: 18px;
 }
 
 .service-card > .service-card-mobile-icons {
@@ -3345,20 +3364,50 @@ section {
 .offer-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 .offer-card {
   display: flex;
   min-width: 0;
-  min-height: 280px;
+  min-height: 250px;
   flex-direction: column;
-  padding: 20px;
+  padding: 24px;
   background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.offer-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--violet);
+  box-shadow: 0 12px 28px rgb(16 16 20 / 7%);
+}
+
+.offer-card-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.offer-number {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--violet);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .offer-timeline {
-  margin-bottom: 12px;
+  margin: 0;
   color: var(--muted);
   font-size: 0.75rem;
 }
@@ -3371,9 +3420,23 @@ section {
 .offer-card ul {
   display: grid;
   gap: 8px;
-  padding-left: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--body-text);
   font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.offer-card li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.offer-card li .inline-icon {
+  color: var(--violet);
 }
 
 .offer-quote {
