@@ -4,7 +4,7 @@ import { useSeo } from '../hooks/useSeo';
 
 export default function NotFound() {
   useSeo({
-    title: 'Page Not Found | ArixPro Software Studio',
+    title: 'Page Not Found | ArixPro',
     description: 'The page you are looking for does not exist.',
     canonical: 'https://arixpro.com/404',
   });

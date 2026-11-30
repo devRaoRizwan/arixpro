@@ -53,7 +53,7 @@ const PHASES: PhaseItem[] = [
 
 export default function Process() {
   useSeo({
-    title: 'How We Work — Scope, Fixed Quote, Build | ArixPro Software Studio',
+    title: 'How We Work — Scope, Fixed Quote, Build | ArixPro',
     description: 'How ArixPro works: send a brief by email, get feasibility notes within one business day, a 3-day scope, one fixed quote, week-1 staging, and a 30-day warranty on delivery.',
     canonical: 'https://arixpro.com/process',
   });

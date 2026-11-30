@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p className="mono">© ArixPro Software Studio. All rights reserved.</p>
+          <p className="mono">© ArixPro. All rights reserved.</p>
         </div>
       </div>
     </footer>

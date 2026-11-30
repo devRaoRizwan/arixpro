@@ -30,7 +30,7 @@ const buildServiceSlugs = new Set([
 
 export default function Contact() {
   useSeo({
-    title: 'Start a Project — Email-First Custom Software | ArixPro Software Studio',
+    title: 'Start a Project — Email-First Custom Software | ArixPro',
     description: 'Start a project with ArixPro, a custom software studio in Lahore working worldwide. Send a brief by email — an engineer replies within one business day with feasibility notes, then a fixed quote after a 3-day scope.',
     canonical: 'https://arixpro.com/contact',
   });

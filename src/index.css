@@ -587,13 +587,6 @@ section {
   letter-spacing: -0.01em;
 }
 
-.logo-studio {
-  color: var(--ink);
-  font-size: 0.72em;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-
 .logo-wordmark .pro {
   color: var(--violet);
 }

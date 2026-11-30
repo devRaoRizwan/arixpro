@@ -41,7 +41,7 @@ export function useSeo({ title, description, canonical, ogImage }: SeoProps) {
     setMeta('og:title', title, 'property');
     setMeta('og:description', description, 'property');
     setMeta('og:type', 'website', 'property');
-    setMeta('og:site_name', 'ArixPro Software Studio', 'property');
+    setMeta('og:site_name', 'ArixPro', 'property');
     setMeta('og:locale', 'en_US', 'property');
     setMeta('og:image', image, 'property');
     setMeta('twitter:card', 'summary_large_image');

@@ -178,8 +178,8 @@ function HeroWordRotator() {
 
 export default function Home() {
   useSeo({
-    title: 'ArixPro Software Studio | Custom Software Built in Lahore',
-    description: 'ArixPro Software Studio builds custom software in Lahore for clients worldwide: web platforms, mobile apps, backends, pipelines, chatbots and SEO. Fixed quote after a 3-day scope, full code ownership.',
+    title: 'ArixPro | Custom Software Built in Lahore',
+    description: 'ArixPro builds custom software in Lahore for clients worldwide: web platforms, mobile apps, backends, pipelines, chatbots and SEO. Fixed quote after a 3-day scope, full code ownership.',
     canonical: 'https://arixpro.com/',
   })
 

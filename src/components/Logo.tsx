@@ -7,7 +7,7 @@ interface LogoProps {
 
 export default function Logo({ isFooter = false }: LogoProps) {
   return (
-    <Link to="/" className="logo" aria-label="ArixPro Software Studio home">
+    <Link to="/" className="logo" aria-label="ArixPro home">
       <img
         src="/brand/arixpro-sign.png"
         alt={isFooter ? '' : 'ArixPro'}
@@ -15,7 +15,7 @@ export default function Logo({ isFooter = false }: LogoProps) {
         className="logo-sign-img"
       />
       <span className="logo-wordmark">
-        Arix<span className="pro">Pro</span> <span className="logo-studio">Software Studio</span>
+        Arix<span className="pro">Pro</span>
       </span>
     </Link>
   )
