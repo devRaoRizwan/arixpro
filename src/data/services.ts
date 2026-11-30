@@ -99,4 +99,64 @@ export const services: Service[] = [
     stack: ['Python', 'PostgreSQL', 'GitHub Actions', 'Query Optimization', 'Docker'],
     icon: 'Zap',
   },
+  {
+    slug: 'web-platforms-full-stack',
+    name: 'Web Platforms, Full-Stack',
+    shortDesc: 'Complete web products from the database to the interface.',
+    outcome:
+      'Complete web products, from the database to the interface. One studio owns the whole build, so the frontend and the backend agree with each other from the first week.',
+    deliverables: [
+      'Product scope and architecture',
+      'Database and API',
+      'Interface build',
+      'Deployment and handover',
+    ],
+    stack: [],
+    icon: 'Layers',
+  },
+  {
+    slug: 'mobile-apps',
+    name: 'Mobile Apps',
+    shortDesc: 'iOS and Android apps built with the backend they need.',
+    outcome:
+      'iOS and Android apps, built on one codebase where that fits, with the backend they need to run. Accounts, payments, notifications and the API behind the app are part of the same build, not a second project.',
+    deliverables: [
+      'App for iOS and Android',
+      'Backend and API',
+      'Accounts and notifications',
+      'Store submission support',
+    ],
+    stack: [],
+    icon: 'Zap',
+  },
+  {
+    slug: 'frontends',
+    name: 'Frontends',
+    shortDesc: 'Accessible, fast interfaces connected to your API.',
+    outcome:
+      'Interfaces for web platforms and dashboards, built against your existing API or one we build with it. Fast pages, accessible markup, and nothing the browser does not need.',
+    deliverables: [
+      'Interface build in your stack',
+      'Connected to your API',
+      'Accessibility pass',
+      'Performance pass',
+    ],
+    stack: [],
+    icon: 'Globe',
+  },
+  {
+    slug: 'chatbots',
+    name: 'Chatbots',
+    shortDesc: 'Support and lead handling connected to your systems.',
+    outcome:
+      'Chatbots for support and lead handling, connected to your own data and systems. The bot answers from your content, hands off to a person when it should, and every conversation is logged where you can read it.',
+    deliverables: [
+      'Bot built on your content',
+      'Connected to your systems',
+      'Human handoff',
+      'Conversation logs',
+    ],
+    stack: [],
+    icon: 'Bot',
+  },
 ];

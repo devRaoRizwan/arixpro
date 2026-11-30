@@ -28,7 +28,7 @@ function CapabilityIcon({ slug }: { slug: string }) {
   return icon ? <InlineIcon category="ui" name={icon} size={20} /> : null
 }
 
-const HERO_WORDS = ['fail', 'break', 'hang', 'crash', 'drop']
+const HERO_WORDS = ['break', 'crash', 'drop', 'fail']
 
 const techStackGroups = [
   { technologies: ['Python', 'Django', 'FastAPI', 'Flask'] },
@@ -178,8 +178,8 @@ function HeroWordRotator() {
 
 export default function Home() {
   useSeo({
-    title: 'ArixPro | Backend-First Software Studio in Lahore',
-    description: 'ArixPro is a backend-first software studio in Lahore working worldwide. We build Python backends, APIs and SaaS platforms — fixed quote after a 3-day scope, full code ownership.',
+    title: 'ArixPro Software Studio | Custom Software Built in Lahore',
+    description: 'ArixPro Software Studio builds custom software in Lahore for clients worldwide: web platforms, mobile apps, backends, pipelines, chatbots and SEO. Fixed quote after a 3-day scope, full code ownership.',
     canonical: 'https://arixpro.com/',
   })
 
@@ -205,10 +205,10 @@ export default function Home() {
             <p className="hero-label">Software Studio</p>
 
             <h1 id="hero-heading">
-              <span aria-hidden="true">Backends that don't </span>
+              <span aria-hidden="true">Custom software that does not </span>
               <HeroWordRotator />
               <span aria-hidden="true"> when you grow.</span>
-              <span className="visually-hidden">Backends that don't break when you grow.</span>
+              <span className="visually-hidden">Custom software that does not break when you grow.</span>
             </h1>
           </div>
 
@@ -228,10 +228,7 @@ export default function Home() {
             </div>
 
             <p className="hero-sub">
-              ArixPro is a software studio that builds Python backends, APIs and
-              SaaS platforms for startups and growing businesses. We quote a fixed price
-              before any code exists. At handover, the code, the cloud accounts and the IP
-              are yours.
+              Web platforms, mobile apps, backends, data pipelines, frontends, chatbots and SEO. Scoped over email, one fixed quote, code fully yours.
             </p>
             <div className="hero-actions">
               <Link to="/contact" className="btn btn-primary">
@@ -245,38 +242,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Proof Strip */}
-      <aside className="proof-strip" aria-label="ArixPro at a glance">
-        <div className="container">
-          <ul className="proof-strip-inner">
-            <li className="proof-item">
-              <p className="proof-item-stat">100k+ daily requests</p>
-              <p className="proof-item-label">
-                Python and Django APIs handling production traffic
-              </p>
-            </li>
-            <li className="proof-item">
-              <p className="proof-item-stat">3 active products</p>
-              <p className="proof-item-label">
-                Designed, built and maintained by ArixPro
-              </p>
-            </li>
-            <li className="proof-item">
-              <p className="proof-item-stat">100% code ownership</p>
-              <p className="proof-item-label">
-                Repository, cloud accounts and IP transferred on launch day
-              </p>
-            </li>
-            <li className="proof-item">
-              <p className="proof-item-stat">Fixed quotes</p>
-              <p className="proof-item-label">
-                You talk to the engineers doing the work, the quote is fixed before we start, and the code is yours at handover.
-              </p>
-            </li>
-          </ul>
-        </div>
-      </aside>
-
       {/* Services */}
       <section className="section section--capabilities" id="services" aria-labelledby="services-heading">
         <div className="container">
@@ -284,7 +249,7 @@ export default function Home() {
             <SectionHeading
               label="Capabilities"
               title="What we build"
-              note="Automated scrapers, data pipelines, APIs and backends. Server-side work is the whole practice."
+              note="We build and connect the software businesses need, from data pipelines and APIs to full web products and mobile apps."
             />
             <div className="capability-sheet">
               {services.map((service) => (
@@ -434,6 +399,32 @@ export default function Home() {
               ))}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="products-band" aria-labelledby="products-band-heading">
+        <div className="container">
+          <h2 id="products-band-heading">Built and run by ArixPro</h2>
+          <ul className="products-band-list">
+            <li>
+              <Link to="/work/jobharvester">
+                <span className="products-band-name">JobHarvester</span>
+                <span>Job aggregation for the Pakistani tech market, live today.</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/work/bomwatcher">
+                <span className="products-band-name">BOMWatcher</span>
+                <span>An AI bill of materials for your GitHub repos.</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/work/sitescopia">
+                <span className="products-band-name">SiteScopia</span>
+                <span>Website health checks, every finding with proof and a fix.</span>
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 

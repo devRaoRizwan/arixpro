@@ -22,12 +22,16 @@ const buildServiceSlugs = new Set([
   'custom-backend-apis',
   'full-stack-apps',
   'websites-online',
+  'web-platforms-full-stack',
+  'mobile-apps',
+  'frontends',
+  'chatbots',
 ]);
 
 export default function Contact() {
   useSeo({
-    title: 'Start a Project — Email-First Backend Development | ArixPro',
-    description: 'Start a project with ArixPro, a backend-first software studio in Lahore working worldwide. Send a brief by email — an engineer replies within one business day with feasibility notes, then a fixed quote after a 3-day scope.',
+    title: 'Start a Project — Email-First Custom Software | ArixPro Software Studio',
+    description: 'Start a project with ArixPro, a custom software studio in Lahore working worldwide. Send a brief by email — an engineer replies within one business day with feasibility notes, then a fixed quote after a 3-day scope.',
     canonical: 'https://arixpro.com/contact',
   });
 

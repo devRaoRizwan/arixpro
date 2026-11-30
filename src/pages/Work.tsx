@@ -5,7 +5,7 @@ import { useSeo } from '../hooks/useSeo';
 
 export default function Work() {
   useSeo({
-    title: 'Our Work — Live Backend Products | ArixPro',
+    title: 'Our Work — Live Products | ArixPro Software Studio',
     description: "Live products built by ArixPro: JobHarvester, automated job aggregation for Pakistan's tech market; BOMWatcher, supplier price and stock monitoring; SiteScopia, website health checks.",
     canonical: `${site.url}/work`,
   });

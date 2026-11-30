@@ -24,8 +24,8 @@ function CapabilityIcon({ slug }: { slug: string }) {
 
 export default function Services() {
   useSeo({
-    title: 'Backend Development Services — APIs & SaaS Platforms | ArixPro',
-    description: 'Backend development services from ArixPro: SaaS backends and MVPs, API development and integrations, automation, and rescue work on existing systems. Email-first, fixed quotes.',
+    title: 'Software Services — Web, Mobile, Backend and SEO | ArixPro Software Studio',
+    description: 'Custom software services from ArixPro Software Studio: full-stack web platforms, mobile apps, backends and APIs, data pipelines, frontends, chatbots and SEO. Fixed quote after a 3-day scope.',
     canonical: 'https://arixpro.com/services',
   })
 
@@ -49,6 +49,13 @@ export default function Services() {
             description: 'Code reviews and query analysis identify slow or fragile parts of an existing system. A review can deliver an audit, an automated test suite and an architecture roadmap.',
             provider: { '@id': 'https://arixpro.com/#organization' }, areaServed: 'Worldwide',
           },
+          ...services.slice(6).map((service) => ({
+            '@type': 'Service',
+            name: service.name,
+            description: service.outcome,
+            provider: { '@id': 'https://arixpro.com/#organization' },
+            areaServed: 'Worldwide',
+          })),
         ],
       }} />
       {/* Services offerings */}
@@ -67,7 +74,7 @@ export default function Services() {
               }}
             >
               We build crawlers, data pipelines, APIs and web applications for teams with software to automate or extend.
-              Each service lists its core stack and deliverables.
+              Each service lists its scope and deliverables.
             </p>
           </div>
 
@@ -80,11 +87,13 @@ export default function Services() {
                     {service.name}
                   </h2>
                   <p className="capability-row-summary">{service.shortDesc}</p>
-                  <div className="capability-row-stack" aria-label="Technology stack">
-                    {service.stack.map((item) => (
-                      <TechMark key={item} label={item} size={20} />
-                    ))}
-                  </div>
+                  {service.stack.length > 0 && (
+                    <div className="capability-row-stack" aria-label="Technology stack">
+                      {service.stack.map((item) => (
+                        <TechMark key={item} label={item} size={20} />
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="capability-row-detail">
                   <p>{service.outcome}</p>
@@ -102,6 +111,10 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
+                  {service.slug.startsWith('web-platforms-') ||
+                  ['mobile-apps', 'frontends', 'chatbots'].includes(service.slug) ? (
+                    <p className="capability-row-closing">Fixed quote after a 3-day scope.</p>
+                  ) : null}
                   <Link
                     to={`/contact?service=${service.slug}`}
                     className="btn btn-outline capability-row-link"

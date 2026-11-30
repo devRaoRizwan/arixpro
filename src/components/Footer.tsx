@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Logo isFooter />
             <p className="footer-copy">
-              Backend-first software studio
+              Custom software studio
             </p>
             <p className="footer-copy">
               <a
@@ -69,7 +69,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p className="mono">© 2026 ArixPro. All rights reserved.</p>
+          <p className="mono">© ArixPro Software Studio. All rights reserved.</p>
         </div>
       </div>
     </footer>

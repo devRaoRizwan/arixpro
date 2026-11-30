@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
   },
   {
     question: 'Do you build mobile apps or WordPress sites?',
-    answer: "We build Python backends, APIs, and web products, not mobile apps or WordPress sites. If your project needs either, we'll tell you and refer you elsewhere.",
+    answer: "We build web platforms, mobile apps, backends, APIs, data pipelines, frontends, chatbots, and SEO. Share your requirements and we can confirm whether the work fits.",
   },
 ];
 

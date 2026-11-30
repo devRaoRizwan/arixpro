@@ -580,11 +580,18 @@ section {
 
 .logo-wordmark {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1;
   letter-spacing: -0.01em;
+}
+
+.logo-studio {
+  color: var(--ink);
+  font-size: 0.72em;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .logo-wordmark .pro {
@@ -643,6 +650,63 @@ section {
 .hero-word-slot > .hero-word-measure {
   visibility: hidden;
   white-space: nowrap;
+}
+
+.products-band {
+  padding: 64px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.products-band h2 {
+  margin: 0 0 28px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.products-band-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.products-band-list a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  color: var(--body-text);
+  text-decoration: none;
+}
+
+.products-band-list a:hover,
+.products-band-list a:focus-visible {
+  border-color: var(--violet);
+  color: var(--ink);
+}
+
+.products-band-name {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.capability-row-closing {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .products-band-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 .hero-word-slot > .hero-word-active {

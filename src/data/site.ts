@@ -1,5 +1,5 @@
 export const site = {
-  name: 'ArixPro',
+  name: 'ArixPro Software Studio',
   email: 'contact@arixpro.com',
   address: 'Kickstart, 158-D Commercial Broadway, DHA Phase 8, Lahore 54000, Pakistan',
   mapAddress: 'Kickstart, 158-D Commercial Broadway, DHA Phase 8, Lahore 54000, Pakistan',

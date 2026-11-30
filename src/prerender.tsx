@@ -7,10 +7,10 @@ export async function prerender({ url }: { url: string }) {
   const html = renderToString(<App url={url} />)
 
   const seo = getCapturedSeo()
-  const title = seo?.title || 'Python Backend Development & Django REST APIs | ArixPro'
+  const title = seo?.title || 'ArixPro Software Studio | Custom Software Built in Lahore'
   const description =
     seo?.description ||
-    'Backend-first software studio in Lahore building Python backends, APIs and SaaS platforms. Fixed quotes, direct engineer access, 100% code ownership.'
+    'ArixPro Software Studio builds custom software in Lahore for clients worldwide: web platforms, mobile apps, backends, pipelines, chatbots and SEO. Fixed quote after a 3-day scope, full code ownership.'
   const canonical = seo?.canonical || `https://arixpro.com${url === '/' ? '' : url}`
   const ogImage = seo?.ogImage || 'https://arixpro.com/og-image.png'
 
@@ -20,7 +20,7 @@ export async function prerender({ url }: { url: string }) {
     { type: 'meta', props: { property: 'og:description', content: description } },
     { type: 'meta', props: { property: 'og:url', content: canonical } },
     { type: 'meta', props: { property: 'og:type', content: 'website' } },
-    { type: 'meta', props: { property: 'og:site_name', content: 'ArixPro' } },
+    { type: 'meta', props: { property: 'og:site_name', content: 'ArixPro Software Studio' } },
     { type: 'meta', props: { property: 'og:locale', content: 'en_US' } },
     { type: 'meta', props: { property: 'og:image', content: ogImage } },
     { type: 'meta', props: { property: 'og:image:width', content: '1200' } },
