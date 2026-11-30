@@ -12,6 +12,7 @@ import StructuredData from '../components/StructuredData'
 import { services } from '../data/services'
 
 const HERO_WORDS = ['break', 'crash', 'drop', 'fail']
+const HERO_CAPABILITIES = ['Web platforms', 'Mobile apps', 'Backends', 'Data pipelines', 'Frontends', 'Chatbots', 'SEO']
 
 const techStackGroups = [
   { name: 'Backend and APIs', technologies: ['Python', 'Django', 'FastAPI', 'Flask', 'PostgreSQL', 'MongoDB', 'Redis', 'Celery', 'RabbitMQ', 'Docker', 'Stripe', 'JWT', 'Selenium', 'Playwright', 'BeautifulSoup'] },
@@ -121,6 +122,47 @@ function HeroWordRotator() {
   )
 }
 
+function HeroCapabilities() {
+  const [activeCapability, setActiveCapability] = useState(0)
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let interval: number | undefined
+    const syncMotionPreference = () => {
+      if (interval !== undefined) window.clearInterval(interval)
+      interval = undefined
+      if (motionPreference.matches) return
+      interval = window.setInterval(() => {
+        setActiveCapability((current) => (current + 1) % HERO_CAPABILITIES.length)
+      }, 1400)
+    }
+    syncMotionPreference()
+    motionPreference.addEventListener('change', syncMotionPreference)
+    return () => {
+      if (interval !== undefined) window.clearInterval(interval)
+      motionPreference.removeEventListener('change', syncMotionPreference)
+    }
+  }, [])
+
+  return (
+    <div className="hero-capabilities-wrap">
+      <div className="hero-capabilities" role="list" aria-label="Software services">
+        {HERO_CAPABILITIES.map((capability, index) => (
+          <span
+            className={`hero-capability-chip${index === activeCapability ? ' is-highlighted' : ''}`}
+            role="listitem"
+            key={capability}
+          >
+            {capability}
+          </span>
+        ))}
+      </div>
+      <p className="hero-sub">Scoped over email, one fixed quote, code fully yours.</p>
+      <p className="visually-hidden">Web platforms, mobile apps, backends, data pipelines, frontends, chatbots and SEO.</p>
+    </div>
+  )
+}
+
 export default function Home() {
   useSeo({
     title: 'ArixPro | Custom Software Built in Lahore',
@@ -155,9 +197,7 @@ export default function Home() {
               <span aria-hidden="true"> when you grow.</span>
               <span className="visually-hidden">Custom software that does not break when you grow.</span>
             </h1>
-            <p className="hero-sub">
-              Web platforms, mobile apps, backends, data pipelines, frontends, chatbots and SEO. Scoped over email, one fixed quote, code fully yours.
-            </p>
+            <HeroCapabilities />
             <div className="hero-actions">
               <Link to="/work" className="btn btn-primary">
                 See our work
