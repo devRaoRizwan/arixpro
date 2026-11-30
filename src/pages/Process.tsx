@@ -100,7 +100,7 @@ export default function Process() {
                   </span>
                 </div>
                 <div className="phase-content">
-                  <h2 className="phase-title" style={{ fontSize: '1.35rem', marginTop: '12px' }}>
+                  <h2 className="phase-title" style={{ marginTop: '12px' }}>
                     <InlineIcon
                       category="ui"
                       name={phase.step === 'STEP 01' ? 'file-text' : phase.step === 'STEP 02' ? 'eye' : phase.step === 'STEP 03' ? 'hammer' : 'key-round'}

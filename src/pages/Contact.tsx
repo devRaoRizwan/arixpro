@@ -13,21 +13,9 @@ interface FormErrors {
   email?: string;
 }
 
-const intentOptions = ['Discuss an idea', 'Build something new', 'Fix or scale an existing system', 'Backend audit', 'Something else'];
+const intentOptions = ['Discuss an idea', ...services.map((service) => service.name), 'Build something new', 'Fix or scale an existing system', 'Backend audit', 'Something else'];
 const timelineOptions = ['As soon as possible', 'Within a month', '1–3 months', 'No fixed deadline'];
 const budgetOptions = ['Not sure yet', 'Under $2,500', '$2,500 – $4,500', '$4,500 – $10,000', 'Over $10,000'];
-const buildServiceSlugs = new Set([
-  'web-scraping-crawling',
-  'python-pipelines',
-  'custom-backend-apis',
-  'full-stack-apps',
-  'websites-online',
-  'web-platforms-full-stack',
-  'mobile-apps',
-  'frontends',
-  'chatbots',
-]);
-
 export default function Contact() {
   useSeo({
     title: 'Start a Project — Email-First Custom Software | ArixPro',
@@ -39,14 +27,13 @@ export default function Contact() {
 
   const [intent, setIntent] = useState(() => {
     const serviceSlug = searchParams.get('service');
-    if (serviceSlug === 'system-rescue-optimization') {
-      return 'Fix or scale an existing system';
-    }
-    return serviceSlug && buildServiceSlugs.has(serviceSlug) ? 'Build something new' : '';
+    const resolvedSlug = serviceSlug === 'full-stack-apps' ? 'web-platforms-full-stack' : serviceSlug;
+    return services.find((service) => service.slug === resolvedSlug)?.name ?? '';
   });
   const [requirements, setRequirements] = useState(() => {
     const serviceSlug = searchParams.get('service');
-    const matched = services.find((service) => service.slug === serviceSlug);
+    const resolvedSlug = serviceSlug === 'full-stack-apps' ? 'web-platforms-full-stack' : serviceSlug;
+    const matched = services.find((service) => service.slug === resolvedSlug);
     return matched ? `I want to scope a project: ${matched.name}.` : '';
   });
   const [connects, setConnects] = useState('');
@@ -489,7 +476,7 @@ export default function Contact() {
           </div>
 
           <aside className="sidebar-box contact-expectations-card interactive-card" aria-labelledby="commitment-heading">
-            <h2 id="commitment-heading" style={{ fontSize: '1.0625rem', fontWeight: 600, marginBottom: '16px' }}>
+            <h2 id="commitment-heading" style={{ fontWeight: 600, marginBottom: '16px' }}>
               What to expect
             </h2>
             <ul className="sidebar-bullets">

@@ -95,14 +95,6 @@ export default function Navbar() {
             {item.label}
           </NavLink>
         ))}
-        <Link
-          to="/contact"
-          className="btn btn-primary"
-          onClick={() => setOpen(false)}
-          style={{ width: '100%', justifyContent: 'center' }}
-        >
-          Start a project <ArrowRight size={16} className="btn-arrow" />
-        </Link>
       </nav>
     </>
   )

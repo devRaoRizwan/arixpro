@@ -76,7 +76,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
             <ProductTile name={project.name} />
             <div>
-              <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', lineHeight: 1.15 }}>
+              <h1 className="product-page-title">
                 {project.name}
               </h1>
               <p style={{ color: 'var(--muted)', fontSize: '1.0625rem', marginTop: '4px' }}>

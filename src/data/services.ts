@@ -2,6 +2,7 @@ export interface Service {
   slug: string;
   name: string;
   shortDesc: string;
+  displayDescription?: string;
   outcome: string;
   deliverables: string[];
   stack: string[];
@@ -13,6 +14,7 @@ export const services: Service[] = [
     slug: 'web-scraping-crawling',
     name: 'Automation & Web Scraping (Crawling)',
     shortDesc: 'Scheduled crawlers collect and normalize data from web pages.',
+    displayDescription: 'Playwright can handle JavaScript-rendered pages, with results written to PostgreSQL.',
     outcome:
       'Scheduled crawlers collect data from web pages and normalize it for your systems. Playwright can handle JavaScript-rendered pages, with results written to PostgreSQL.',
     deliverables: [
@@ -28,6 +30,7 @@ export const services: Service[] = [
     slug: 'python-pipelines',
     name: 'Python Data & Event Pipelines',
     shortDesc: 'Background jobs run in Python workers and process events asynchronously.',
+    displayDescription: 'Celery and Redis handle queues, retries and scheduled jobs.',
     outcome:
       'Python pipelines run slow or complex jobs in the background. Celery and Redis handle queues, retries and scheduled jobs.',
     deliverables: [
@@ -43,6 +46,7 @@ export const services: Service[] = [
     slug: 'custom-backend-apis',
     name: 'Custom Backend Architecture & REST APIs',
     shortDesc: 'Python backends, database schemas and REST APIs.',
+    displayDescription: 'Permissions, pagination and OpenAPI docs are in from the first endpoint.',
     outcome:
       'Backends and REST APIs in Django REST Framework or FastAPI. Permissions, pagination and OpenAPI docs are in from the first endpoint.',
     deliverables: [
@@ -55,24 +59,10 @@ export const services: Service[] = [
     icon: 'Server',
   },
   {
-    slug: 'full-stack-apps',
-    name: 'Full-Stack Web Applications',
-    shortDesc: 'Web applications with browser interfaces and backend services.',
-    outcome:
-      'Web applications combine a backend with a browser interface. React and TypeScript can power dashboards, internal tools and SaaS platforms.',
-    deliverables: [
-      'Interactive single-page apps (SPA) built with React, TypeScript, and Tailwind CSS',
-      'Secure session management, user workflows, and role-gated admin panels',
-      'Real-time data visualization, search filters, and export capabilities',
-      'Production deployment on cloud infrastructure (Render, AWS, or Vercel)',
-    ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI / Django', 'PostgreSQL'],
-    icon: 'Layers',
-  },
-  {
     slug: 'websites-online',
     name: 'Complete Websites & Online Presence',
     shortDesc: 'Business websites with enquiry forms and search metadata.',
+    displayDescription: 'Work can include technical SEO, social metadata and a custom domain.',
     outcome:
       'Websites give a business a place to explain its services and receive enquiries. Work can include technical SEO, social metadata and a custom domain.',
     deliverables: [
@@ -88,6 +78,7 @@ export const services: Service[] = [
     slug: 'system-rescue-optimization',
     name: 'System Optimization & Code Rescue',
     shortDesc: 'Query tuning, legacy refactoring and codebase reviews for existing systems.',
+    displayDescription: 'Code reviews and query analysis identify slow or fragile parts of an existing system. A review can deliver an audit, an automated test suite and an architecture roadmap.',
     outcome:
       'Code reviews and query analysis identify slow or fragile parts of an existing system. A review can deliver an audit, an automated test suite and an architecture roadmap.',
     deliverables: [
@@ -102,22 +93,24 @@ export const services: Service[] = [
   {
     slug: 'web-platforms-full-stack',
     name: 'Web Platforms, Full-Stack',
-    shortDesc: 'Complete web products from the database to the interface.',
+    shortDesc: 'Web applications with browser interfaces and backend services.',
     outcome:
       'Complete web products, from the database to the interface. One studio owns the whole build, so the frontend and the backend agree with each other from the first week.',
+    displayDescription: 'React and TypeScript can power dashboards, internal tools and SaaS platforms. One studio owns the whole build, so the frontend and the backend agree with each other from the first week.',
     deliverables: [
-      'Product scope and architecture',
-      'Database and API',
-      'Interface build',
-      'Deployment and handover',
+      'Interactive single-page apps (SPA) built with React, TypeScript, and Tailwind CSS',
+      'Secure session management, user workflows, and role-gated admin panels',
+      'Real-time data visualization, search filters, and export capabilities',
+      'Production deployment on cloud infrastructure (Render, AWS, or Vercel)',
     ],
-    stack: [],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'FastAPI / Django', 'PostgreSQL'],
     icon: 'Layers',
   },
   {
     slug: 'mobile-apps',
     name: 'Mobile Apps',
     shortDesc: 'iOS and Android apps built with the backend they need.',
+    displayDescription: 'Built on one codebase where that fits, with the backend they need to run. Accounts, payments, notifications and the API behind the app are part of the same build, not a second project.',
     outcome:
       'iOS and Android apps, built on one codebase where that fits, with the backend they need to run. Accounts, payments, notifications and the API behind the app are part of the same build, not a second project.',
     deliverables: [
@@ -133,6 +126,7 @@ export const services: Service[] = [
     slug: 'frontends',
     name: 'Frontends',
     shortDesc: 'Accessible, fast interfaces connected to your API.',
+    displayDescription: 'Interfaces for web platforms and dashboards, built against your existing API or one we build with it. Nothing the browser does not need.',
     outcome:
       'Interfaces for web platforms and dashboards, built against your existing API or one we build with it. Fast pages, accessible markup, and nothing the browser does not need.',
     deliverables: [
@@ -148,6 +142,7 @@ export const services: Service[] = [
     slug: 'chatbots',
     name: 'Chatbots',
     shortDesc: 'Support and lead handling connected to your systems.',
+    displayDescription: 'The bot answers from your content, hands off to a person when it should, and every conversation is logged where you can read it.',
     outcome:
       'Chatbots for support and lead handling, connected to your own data and systems. The bot answers from your content, hands off to a person when it should, and every conversation is logged where you can read it.',
     deliverables: [

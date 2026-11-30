@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Bot, Layers, Server, Smartphone } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import InlineIcon, { TechMark } from '../components/InlineIcon'
 import { useSeo } from '../hooks/useSeo'
 import { artifactProjects } from '../data/projects'
@@ -11,38 +11,17 @@ import ProjectArtifact, { ProjectArtifactImage } from '../components/ProjectArti
 import LiveApiTerminal from '../components/LiveApiTerminal'
 import LiveListingCount from '../components/LiveListingCount'
 import StructuredData from '../components/StructuredData'
+import { services } from '../data/services'
 
 const HERO_WORDS = ['break', 'crash', 'drop', 'fail']
-
-const homeServiceCards = [
-  {
-    name: 'Backends and APIs',
-    scope: 'APIs, permissions and integrations for your product.',
-    icon: Server,
-  },
-  {
-    name: 'Web Platforms, Full-Stack',
-    scope: 'A complete product from database to interface.',
-    icon: Layers,
-  },
-  {
-    name: 'Mobile Apps',
-    scope: 'iOS and Android apps, with the backend they need.',
-    icon: Smartphone,
-  },
-  {
-    name: 'Chatbots',
-    scope: 'Support and lead bots connected to your content.',
-    icon: Bot,
-  },
-]
 
 const techStackGroups = [
   { technologies: ['Python', 'Django', 'FastAPI', 'Flask'] },
   { technologies: ['PostgreSQL', 'Redis', 'MongoDB'] },
   { technologies: ['Celery', 'RabbitMQ'] },
   { technologies: ['Docker', 'AWS', 'GitHub Actions'] },
-  { technologies: ['React', 'TypeScript'] },
+  { technologies: ['React', 'React Native', 'TypeScript'] },
+  { technologies: ['Flutter', 'iOS', 'Android', 'WordPress'] },
 ]
 
 function TechStackTicker() {
@@ -76,109 +55,74 @@ function TechStackTicker() {
   )
 }
 
-function shuffledHeroWords(excludeFirst?: string) {
-  const words = [...HERO_WORDS]
-  for (let index = words.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1))
-    ;[words[index], words[randomIndex]] = [words[randomIndex], words[index]]
-  }
-
-  if (excludeFirst && words[0] === excludeFirst) {
-    const replacementIndex = words.findIndex((word) => word !== excludeFirst)
-    ;[words[0], words[replacementIndex]] = [words[replacementIndex], words[0]]
-  }
-
-  return words
-}
-
 function HeroWordRotator() {
   const [activeWord, setActiveWord] = useState('break')
-  const [typedText, setTypedText] = useState('break')
+  const [outgoingWord, setOutgoingWord] = useState<string | null>(null)
+  const [incomingVisible, setIncomingVisible] = useState(false)
+  const [slotWidth, setSlotWidth] = useState<number | null>(null)
+  const measureRef = useRef<HTMLSpanElement>(null)
+  const activeWordRef = useRef('break')
+  const wordWidthsRef = useRef<Record<string, number>>({})
+
+  useLayoutEffect(() => {
+    const measuredWidth = measureRef.current?.getBoundingClientRect().width
+    if (measuredWidth !== undefined) {
+      wordWidthsRef.current[activeWord] = measuredWidth
+      if (!outgoingWord) setSlotWidth(measuredWidth)
+    }
+
+    if (!outgoingWord) return
+
+    setIncomingVisible(false)
+    const animationFrame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setIncomingVisible(true))
+    })
+    const transitionTimeout = window.setTimeout(() => setOutgoingWord(null), 200)
+    return () => {
+      window.cancelAnimationFrame(animationFrame)
+      window.clearTimeout(transitionTimeout)
+    }
+  }, [activeWord, outgoingWord])
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let timeoutId: number | undefined
-
-    const startRotation = () => {
-      if (timeoutId !== undefined) {
-        window.clearTimeout(timeoutId)
-      }
-
-      if (motionPreference.matches) {
-        setActiveWord('break')
-        setTypedText('break')
-        return
-      }
-
-      setActiveWord('break')
-      setTypedText('break')
-      let words = shuffledHeroWords('break')
-      let wordIndex = 0
-
-      const holdWord = (word: string) => {
-        timeoutId = window.setTimeout(() => eraseWord(word, word.length), 3000)
-      }
-
-      const eraseWord = (word: string, length: number) => {
-        if (length === 0) {
-          if (wordIndex === words.length) {
-            words = shuffledHeroWords(word)
-            wordIndex = 0
-          }
-
-          const nextWord = words[wordIndex]
-          wordIndex += 1
-          setActiveWord(nextWord)
-          typeWord(nextWord, 0)
-          return
-        }
-
-        timeoutId = window.setTimeout(() => {
-          const remainingLength = length - 1
-          setTypedText(word.slice(0, remainingLength))
-          eraseWord(word, remainingLength)
-        }, 110)
-      }
-
-      const typeWord = (word: string, length: number) => {
-        if (length === word.length) {
-          setTypedText(word)
-          holdWord(word)
-          return
-        }
-
-        timeoutId = window.setTimeout(() => {
-          const nextLength = length + 1
-          setTypedText(word.slice(0, nextLength))
-          typeWord(word, nextLength)
-        }, 130)
-      }
-
-      holdWord('break')
+    let interval: number | undefined
+    const syncMotionPreference = () => {
+      if (interval !== undefined) window.clearInterval(interval)
+      interval = undefined
+      if (motionPreference.matches) return
+      interval = window.setInterval(() => {
+        const currentWord = activeWordRef.current
+        const nextWord = HERO_WORDS[(HERO_WORDS.indexOf(currentWord) + 1) % HERO_WORDS.length]
+        setOutgoingWord(currentWord)
+        setSlotWidth(wordWidthsRef.current[currentWord] ?? 0)
+        activeWordRef.current = nextWord
+        setActiveWord(nextWord)
+      }, 3000)
     }
-
-    startRotation()
-    motionPreference.addEventListener('change', startRotation)
-
+    syncMotionPreference()
+    motionPreference.addEventListener('change', syncMotionPreference)
     return () => {
-      if (timeoutId !== undefined) {
-        window.clearTimeout(timeoutId)
-      }
-      motionPreference.removeEventListener('change', startRotation)
+      if (interval !== undefined) window.clearInterval(interval)
+      motionPreference.removeEventListener('change', syncMotionPreference)
     }
   }, [])
 
   return (
-    <span className="hero-word-slot" aria-hidden="true">
-      <span className="hero-word-measure">break</span>
-      {HERO_WORDS.map((word) => (
-        <span
-          key={word}
-          className={word === activeWord ? 'hero-word-active' : undefined}
-        >
-          {word === activeWord ? typedText : word}
+    <span
+      className="hero-word-slot"
+      aria-hidden="true"
+      style={slotWidth === null ? undefined : { width: `${slotWidth}px` }}
+    >
+      <span className="hero-word-measure" ref={measureRef}>{activeWord}</span>
+      {outgoingWord && (
+        <span className={`hero-word-outgoing${incomingVisible ? ' hero-word-exiting' : ''}`}>
+          {outgoingWord}
         </span>
-      ))}
+      )}
+      <span className={`hero-word-active${outgoingWord && !incomingVisible ? ' hero-word-entering' : ''}`}>
+        {activeWord}
+      </span>
     </span>
   )
 }
@@ -208,7 +152,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="hero" aria-labelledby="hero-heading">
         <div className="container hero-layout">
-          <div className="hero-copy">
+          <div className="hero-copy hero-main">
             <p className="hero-label">Software Studio</p>
 
             <h1 id="hero-heading">
@@ -217,37 +161,20 @@ export default function Home() {
               <span aria-hidden="true"> when you grow.</span>
               <span className="visually-hidden">Custom software that does not break when you grow.</span>
             </h1>
-          </div>
-
-          <div className="hero-detail">
-            <div className="hero-route-line" aria-hidden="true">
-              <svg viewBox="0 0 600 24" fill="none" preserveAspectRatio="none">
-                <circle cx="4" cy="4" r="3.5" fill="var(--violet)" />
-                <path
-                  className="hero-route-path"
-                  d="M 4 4 H 280 L 300 20 H 596"
-                  stroke="var(--violet)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <circle cx="596" cy="20" r="3.5" fill="var(--violet)" />
-              </svg>
-            </div>
-
             <p className="hero-sub">
               Web platforms, mobile apps, backends, data pipelines, frontends, chatbots and SEO. Scoped over email, one fixed quote, code fully yours.
             </p>
             <div className="hero-actions">
-              <Link to="/contact" className="btn btn-primary">
-                Start a project <ArrowRight size={16} className="btn-arrow" />
-              </Link>
-              <Link to="/work" className="btn btn-outline-light">
+              <Link to="/work" className="btn btn-primary">
                 See our work
+                <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
               </Link>
             </div>
           </div>
+          <LiveApiTerminal />
         </div>
-        <div className="container">
+
+        <div className="container hero-showcase-container">
           <div className="hero-showcase" role="group" aria-label="ArixPro products">
             {artifactProjects.map((project, index) => (
               <Link
@@ -256,11 +183,7 @@ export default function Home() {
                 key={project.slug}
                 aria-label={`View ${project.name}`}
               >
-                <ProjectArtifactImage
-                  project={project}
-                  variant="detail"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                />
+                <ProjectArtifactImage project={project} variant="detail" loading={index === 0 ? 'eager' : 'lazy'} />
               </Link>
             ))}
           </div>
@@ -269,6 +192,7 @@ export default function Home() {
 
       <section className="proof-band" aria-label="ArixPro in numbers">
         <div className="container">
+          <h2 className="proof-band-heading">ArixPro in numbers</h2>
           <div className="proof-stat-grid">
             <article className="proof-stat-card interactive-card">
               <p className="proof-stat-value">100k+</p>
@@ -287,7 +211,6 @@ export default function Home() {
               <p>code ownership, always</p>
             </article>
           </div>
-          <LiveApiTerminal />
         </div>
       </section>
 
@@ -301,13 +224,18 @@ export default function Home() {
               note="We build and connect the software businesses need, from data pipelines and APIs to full web products and mobile apps."
             />
             <div className="home-service-grid">
-              {homeServiceCards.map(({ name, scope, icon: Icon }) => (
-                <Link className="home-service-card interactive-card" to="/services" key={name}>
-                  <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
-                  <h3>{name}</h3>
-                  <p>{scope}</p>
-                  <span className="home-service-link">See services <ArrowRight size={16} aria-hidden="true" /></span>
-                </Link>
+              {services.map((service) => (
+                <article className="home-service-card interactive-card" key={service.slug}>
+                  {service.slug === 'chatbots' ? <InlineIcon category="tech" name="chatbot" size={24} />
+                    : service.slug === 'mobile-apps' ? <span className="service-card-mobile-icons"><InlineIcon category="tech" name="android" size={20} /><InlineIcon category="tech" name="ios" size={20} /></span>
+                    : <InlineIcon category="ui" name={{ Bot: 'bot', Workflow: 'workflow', Server: 'server', Layers: 'layers', Globe: 'globe', Zap: 'gauge' }[service.icon]} size={24} />}
+                  <h3>{service.name}</h3>
+                  <p>{service.displayDescription ?? service.outcome}</p>
+                  <div className="service-stack" aria-label={`${service.name} technology stack`}>
+                    {service.stack.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
+                  </div>
+                  <p className="capability-row-closing">Fixed quote after a 3-day scope.</p>
+                </article>
               ))}
             </div>
           </Reveal>
@@ -352,9 +280,7 @@ export default function Home() {
                 <div className="process-step-label">Before development</div>
                 <h3><InlineIcon category="ui" name="file-text" size={20} /> Scope &amp; fixed quote</h3>
                 <p>
-                  We turn your requirements into user flows, a data model and a
-                  written scope. You approve the fixed price and delivery date
-                  before development begins.
+                  We turn requirements into user flows, a data model and a scope.
                 </p>
               </div>
               <div className="process-step interactive-card">
@@ -362,8 +288,7 @@ export default function Home() {
                 <div className="process-step-label">First week</div>
                 <h3><InlineIcon category="ui" name="eye" size={20} /> Staging link, live</h3>
                 <p>
-                  We share a private staging link so you can try the working
-                  interface, database-backed features and sign-in before launch.
+                  We share a staging link to try the working interface and sign-in.
                 </p>
               </div>
               <div className="process-step interactive-card">
@@ -371,9 +296,7 @@ export default function Home() {
                 <div className="process-step-label">At each milestone</div>
                 <h3><InlineIcon category="ui" name="hammer" size={20} /> Builds you can test</h3>
                 <p>
-                  We update staging and send a short note on what changed and
-                  what comes next. You can test each update and flag issues as
-                  development continues.
+                  We update staging and send a note on what changed.
                 </p>
               </div>
               <div className="process-step interactive-card">
@@ -381,9 +304,7 @@ export default function Home() {
                 <div className="process-step-label">Launch</div>
                 <h3><InlineIcon category="ui" name="key-round" size={20} /> Handover, all yours</h3>
                 <p>
-                  At launch, we transfer the repository, cloud accounts and
-                  documentation to you. The build includes 30 days of
-                  post-launch fixes.
+                  At launch, we transfer the repository, cloud accounts and documentation to you.
                 </p>
               </div>
             </div>
@@ -449,7 +370,7 @@ export default function Home() {
               <p>Share a brief and get feasibility notes, a scope and one fixed quote before any code is written.</p>
             </div>
             <Link to="/contact" className="btn btn-primary">
-              Start a project <ArrowRight size={16} aria-hidden="true" />
+              Contact <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
