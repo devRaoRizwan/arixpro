@@ -4,7 +4,6 @@ import { projects, Project } from '../data/projects';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
 import NotFound from './NotFound';
-import LiveListingCount from '../components/LiveListingCount';
 import { ProductScreenshot, ProductTile, ProjectArtifactImage } from '../components/ProjectArtifact';
 import InlineIcon, { TechMark } from '../components/InlineIcon';
 
@@ -36,7 +35,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
   const projectSeo = {
     jobharvester: {
       title: "JobHarvester — Automated Job Aggregation for Pakistan's Tech Market | ArixPro",
-      description: 'JobHarvester pulls tech jobs from across Pakistan\'s market into one live, searchable feed — automatically, every day. Built and run by ArixPro. Try the live demo.',
+      description: 'JobHarvester pulls tech jobs from across Pakistan\'s market into one live, searchable feed — automatically, every day. Try the live demo.',
     },
     bomwatcher: {
       title: 'BOMWatcher — Supplier Price & Stock Change Monitoring | ArixPro',
@@ -108,11 +107,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               <div key={spec.label} className="work-detail-spec-card interactive-card">
                 <span className="mono work-detail-spec-label">{spec.label}</span>
                 <span className="work-detail-spec-value">
-                  {spec.liveListingCount ? (
-                    <LiveListingCount />
-                  ) : (
-                    <ProjectCopy text={spec.value ?? ''} projectSlug={project.slug} />
-                  )}
+                  <ProjectCopy text={spec.value} projectSlug={project.slug} />
                 </span>
               </div>
             ))}

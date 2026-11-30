@@ -77,9 +77,6 @@ export default function Services() {
                   )}
                   <h2>{service.name}</h2>
                   <p className="service-card-scope">{service.displayDescription ?? service.outcome}</p>
-                  <div className="service-stack" aria-label={`${service.name} technology stack`}>
-                    {service.stack.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
-                  </div>
                   <ul className="service-card-deliverables">
                     {service.deliverables.map((item) => (
                       <li key={item}>
@@ -88,6 +85,9 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
+                  <div className="service-stack" aria-label={`${service.name} technology stack`}>
+                    {service.stack.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
+                  </div>
                   <div className="service-card-footer">
                     <p>Fixed quote after a 3-day scope.</p>
                     <Link to={`/contact?service=${service.slug}`} className="service-card-link">

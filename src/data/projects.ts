@@ -3,9 +3,10 @@ export interface ProjectLink {
   url: string;
 }
 
-export type ProjectSpec =
-  | { label: string; value: string; liveListingCount?: false }
-  | { label: string; liveListingCount: true; value?: never };
+export interface ProjectSpec {
+  label: string;
+  value: string;
+}
 
 export interface ProjectHighlight {
   title: string;
@@ -209,7 +210,7 @@ export const projects: Project[] = [
       { label: 'Scraping Architecture', value: 'Isolated per-company crawlers' },
       { label: 'Ingest Security', value: 'DRF serializers & ingest key auth' },
       { label: 'Deduplication', value: 'Deterministic source URL indexing' },
-      { label: 'Data Volume', liveListingCount: true },
+      { label: 'Data Volume', value: '1,700+ live listings' },
     ],
     problemPoints: [
       'Tech opportunities are scattered across dozens of individual company career pages with no single source.',

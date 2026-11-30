@@ -1,13 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/projects';
-import LiveListingCount from './LiveListingCount';
-
-const productDomains: Record<string, string> = {
-  jobharvester: 'job-harvester-demo.vercel.app',
-  bomwatcher: 'bomwatcher.vercel.app',
-  sitescopia: 'sitescopia.online',
-};
 
 const productHeroAlt: Record<string, string> = {
   jobharvester: 'JobHarvester job search interface showing a searchable feed of Pakistan technology jobs',
@@ -41,7 +34,7 @@ function BrowserChrome({ project }: { project: Project }) {
         <span />
         <span />
       </span>
-      <span className="browser-frame-url">{productDomains[project.slug]}</span>
+      <span className="browser-frame-url">{project.name}</span>
       <span className="browser-frame-chrome-spacer" />
     </div>
   );
@@ -155,7 +148,7 @@ export default function ProjectArtifact({
         <h2><Link to={`/work/${project.slug}`}>{project.name}</Link></h2>
         <p>{project.tagline}</p>
         {project.slug === 'jobharvester' && (
-          <div className="metric-chip"><LiveListingCount /></div>
+          <div className="metric-chip">1,700+ live listings</div>
         )}
         <Link to={`/work/${project.slug}`} className="work-product-link">
           View product <ArrowRight size={16} aria-hidden="true" />

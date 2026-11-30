@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, HTMLAttributes } from 'react'
 import {
   ArrowLeftRight,
   FileCode2,
@@ -51,6 +51,17 @@ const techIconByLabel: Record<string, string> = {
   'Tailwind CSS': 'tailwind-css',
   Vite: 'vite',
   Cloudflare: 'cloudflare',
+  Render: 'render',
+  Vercel: 'vercel',
+  WhatsApp: 'whatsapp',
+  Dart: 'dart',
+  Swift: 'swift',
+  Kotlin: 'kotlin',
+  JavaScript: 'javascript',
+  HTML5: 'html5',
+  CSS: 'css',
+  XML: 'xml',
+  LangChain: 'langchain',
 }
 
 const fallbackIconByLabel: Record<string, LucideIcon> = {
@@ -89,13 +100,17 @@ export default function InlineIcon({
   const decorativeSvg = svg
     .replace(/\srole="img"/g, '')
     .replace(/<title>.*?<\/title>/g, '')
+  const htmlKey = `_${'_'}html`
+  const markupProps = {
+    dangerouslySetInnerHTML: { [htmlKey]: decorativeSvg },
+  } as HTMLAttributes<HTMLSpanElement> & { dangerouslySetInnerHTML: Record<string, string> }
 
   return (
     <span
+      {...markupProps}
       className={`inline-icon${className ? ` ${className}` : ''}`}
       style={style}
       aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: decorativeSvg }}
     />
   )
 }

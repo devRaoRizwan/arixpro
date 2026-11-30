@@ -7,50 +7,39 @@ import { artifactProjects } from '../data/projects'
 import { homeFaqs } from '../data/faq'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
-import ProjectArtifact, { ProjectArtifactImage } from '../components/ProjectArtifact'
-import LiveApiTerminal from '../components/LiveApiTerminal'
-import LiveListingCount from '../components/LiveListingCount'
+import { ProjectArtifactImage } from '../components/ProjectArtifact'
 import StructuredData from '../components/StructuredData'
 import { services } from '../data/services'
 
 const HERO_WORDS = ['break', 'crash', 'drop', 'fail']
 
 const techStackGroups = [
-  { technologies: ['Python', 'Django', 'FastAPI', 'Flask'] },
-  { technologies: ['PostgreSQL', 'Redis', 'MongoDB'] },
-  { technologies: ['Celery', 'RabbitMQ'] },
-  { technologies: ['Docker', 'AWS', 'GitHub Actions'] },
-  { technologies: ['React', 'React Native', 'TypeScript'] },
-  { technologies: ['Flutter', 'iOS', 'Android', 'WordPress'] },
+  { name: 'Backend and APIs', technologies: ['Python', 'Django', 'FastAPI', 'Flask', 'PostgreSQL', 'MongoDB', 'Redis', 'Celery', 'RabbitMQ', 'Docker', 'Stripe', 'JWT', 'Selenium', 'Playwright', 'BeautifulSoup'] },
+  { name: 'Mobile Apps', technologies: ['Flutter', 'Dart', 'React Native', 'Swift', 'Kotlin', 'Java', 'Android', 'iOS', 'XML'] },
+  { name: 'Frontend', technologies: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite', 'WordPress'] },
+  { name: 'Chatbots and AI', technologies: ['OpenAI', 'LangChain', 'WhatsApp'] },
+  { name: 'Cloud and DevOps', technologies: ['GitHub Actions', 'AWS', 'Cloudflare', 'Render', 'Vercel'] },
 ]
 
-function TechStackTicker() {
+const textOnlyTechnologies = new Set(['Java', 'OpenAI', 'AWS', 'Playwright', 'BeautifulSoup'])
+
+function TechStackGroups() {
   return (
-    <div
-      className="stack-ticker"
-      role="region"
-      aria-label="Technology stack"
-      tabIndex={0}
-    >
-      <div className="stack-ticker-track">
-        {[0, 1].map((copy) => (
-          <div
-            className="stack-ticker-sequence"
-            key={copy}
-            aria-hidden={copy === 1 ? true : undefined}
-          >
-            {techStackGroups.map((group) => (
-              <div className="stack-ticker-group" key={group.technologies[0]}>
-                {group.technologies.map((technology) => (
-                  <span className="stack-chip" key={technology}>
-                    <TechMark label={technology} size={18} />
-                  </span>
-                ))}
-              </div>
+    <div className="stack-groups">
+      {techStackGroups.map((group) => (
+        <div className="stack-group" key={group.name}>
+          <p className="section-label stack-group-label">{group.name}</p>
+          <div className="stack-group-chips">
+            {group.technologies.map((technology) => (
+              <span className="stack-chip" key={technology}>
+                {textOnlyTechnologies.has(technology)
+                  ? <span className="tech-mark"><span>{technology}</span></span>
+                  : <TechMark label={technology} size={18} />}
+              </span>
             ))}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   )
 }
@@ -62,14 +51,10 @@ function HeroWordRotator() {
   const [slotWidth, setSlotWidth] = useState<number | null>(null)
   const measureRef = useRef<HTMLSpanElement>(null)
   const activeWordRef = useRef('break')
-  const wordWidthsRef = useRef<Record<string, number>>({})
 
   useLayoutEffect(() => {
     const measuredWidth = measureRef.current?.getBoundingClientRect().width
-    if (measuredWidth !== undefined) {
-      wordWidthsRef.current[activeWord] = measuredWidth
-      if (!outgoingWord) setSlotWidth(measuredWidth)
-    }
+    if (measuredWidth !== undefined) setSlotWidth(measuredWidth)
 
     if (!outgoingWord) return
 
@@ -95,7 +80,6 @@ function HeroWordRotator() {
         const currentWord = activeWordRef.current
         const nextWord = HERO_WORDS[(HERO_WORDS.indexOf(currentWord) + 1) % HERO_WORDS.length]
         setOutgoingWord(currentWord)
-        setSlotWidth(wordWidthsRef.current[currentWord] ?? 0)
         activeWordRef.current = nextWord
         setActiveWord(nextWord)
       }, 3000)
@@ -171,7 +155,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <LiveApiTerminal />
         </div>
 
         <div className="container hero-showcase-container">
@@ -199,7 +182,7 @@ export default function Home() {
               <p>requests a day behind the studio’s APIs</p>
             </article>
             <article className="proof-stat-card interactive-card">
-              <p className="proof-stat-value"><LiveListingCount countOnly /></p>
+              <p className="proof-stat-value">1,700+</p>
               <p>live listings on our own platform today</p>
             </article>
             <article className="proof-stat-card interactive-card">
@@ -242,29 +225,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected Work */}
-      <section className="section section-work" id="work" aria-labelledby="work-heading">
-        <div className="container">
-          <Reveal>
-            <SectionHeading
-              label="Selected Work"
-              title="Products we built"
-              note="ArixPro designed and built these products. Each is public, live and inspectable."
-            />
-            <div className="work-product-list">
-              {artifactProjects.map((project, index) => (
-                <ProjectArtifact
-                  key={project.slug}
-                  project={project}
-                  index={index}
-                  imageLoading="lazy"
-                />
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* How We Work */}
       <section className="section section-dots" id="process" aria-labelledby="process-heading">
         <div className="container">
@@ -276,47 +236,45 @@ export default function Home() {
             />
             <div className="process-grid">
               <div className="process-step interactive-card">
-                <div className="process-step-badge mono" aria-hidden="true">01</div>
-                <div className="process-step-label">Before development</div>
-                <h3><InlineIcon category="ui" name="file-text" size={20} /> Scope &amp; fixed quote</h3>
+                <div className="process-step-top"><div className="process-step-badge mono" aria-hidden="true">01</div><div className="process-step-label">Before development</div></div>
+                <h3>Scope &amp; fixed quote</h3>
                 <p>
                   We turn requirements into user flows, a data model and a scope.
                 </p>
               </div>
               <div className="process-step interactive-card">
-                <div className="process-step-badge mono" aria-hidden="true">02</div>
-                <div className="process-step-label">First week</div>
-                <h3><InlineIcon category="ui" name="eye" size={20} /> Staging link, live</h3>
+                <div className="process-step-top"><div className="process-step-badge mono" aria-hidden="true">02</div><div className="process-step-label">First week</div></div>
+                <h3>Staging link, live</h3>
                 <p>
                   We share a staging link to try the working interface and sign-in.
                 </p>
               </div>
               <div className="process-step interactive-card">
-                <div className="process-step-badge mono" aria-hidden="true">03</div>
-                <div className="process-step-label">At each milestone</div>
-                <h3><InlineIcon category="ui" name="hammer" size={20} /> Builds you can test</h3>
+                <div className="process-step-top"><div className="process-step-badge mono" aria-hidden="true">03</div><div className="process-step-label">At each milestone</div></div>
+                <h3>Builds you can test</h3>
                 <p>
                   We update staging and send a note on what changed.
                 </p>
               </div>
               <div className="process-step interactive-card">
-                <div className="process-step-badge mono" aria-hidden="true">04</div>
-                <div className="process-step-label">Launch</div>
-                <h3><InlineIcon category="ui" name="key-round" size={20} /> Handover, all yours</h3>
+                <div className="process-step-top"><div className="process-step-badge mono" aria-hidden="true">04</div><div className="process-step-label">Launch</div></div>
+                <h3>Handover, all yours</h3>
                 <p>
                   At launch, we transfer the repository, cloud accounts and documentation to you.
                 </p>
               </div>
             </div>
 
-            {/* Stack block */}
-            <div className="stack-block">
-              <div className="stack-block-heading">
-                <h3>Our Tech Stack</h3>
-              </div>
-              <TechStackTicker />
-            </div>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="section stack-section" aria-labelledby="stack-heading">
+        <div className="container">
+          <div className="stack-block">
+            <div className="stack-block-heading"><h2 id="stack-heading">Our Tech Stack</h2></div>
+            <TechStackGroups />
+          </div>
         </div>
       </section>
 
@@ -373,32 +331,6 @@ export default function Home() {
               Contact <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="products-band" aria-labelledby="products-band-heading">
-        <div className="container">
-          <h2 id="products-band-heading">Built and run by ArixPro</h2>
-          <ul className="products-band-list">
-            <li>
-              <Link className="interactive-card" to="/work/jobharvester">
-                <span className="products-band-name">JobHarvester</span>
-                <span>Job aggregation for the Pakistani tech market, live today.</span>
-              </Link>
-            </li>
-            <li>
-              <Link className="interactive-card" to="/work/bomwatcher">
-                <span className="products-band-name">BOMWatcher</span>
-                <span>An AI bill of materials for your GitHub repos.</span>
-              </Link>
-            </li>
-            <li>
-              <Link className="interactive-card" to="/work/sitescopia">
-                <span className="products-band-name">SiteScopia</span>
-                <span>Website health checks, every finding with proof and a fix.</span>
-              </Link>
-            </li>
-          </ul>
         </div>
       </section>
 
