@@ -22,6 +22,16 @@ const techStackGroups = [
 ]
 
 const textOnlyTechnologies = new Set(['Java', 'OpenAI', 'AWS', 'Playwright', 'BeautifulSoup'])
+const homeServiceStacks: Record<string, string[]> = {
+  'mobile-apps': ['Flutter', 'React Native', 'Dart', 'Android', 'iOS'],
+  frontends: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite'],
+  chatbots: ['OpenAI', 'LangChain', 'WhatsApp'],
+}
+const homeServiceMarks: Record<string, string[]> = {
+  'mobile-apps': ['Flutter', 'Android', 'iOS'],
+  frontends: ['React', 'TypeScript'],
+  chatbots: ['LangChain', 'WhatsApp'],
+}
 
 function TechStackGroups() {
   return (
@@ -160,14 +170,13 @@ export default function Home() {
         <div className="container hero-showcase-container">
           <div className="hero-showcase" role="group" aria-label="ArixPro products">
             {artifactProjects.map((project, index) => (
-              <Link
+              <article
                 className={`hero-showcase-card${index === 1 ? ' hero-showcase-card-middle' : index === 0 ? ' hero-showcase-card-left' : ' hero-showcase-card-right'}`}
-                to={`/work/${project.slug}`}
                 key={project.slug}
-                aria-label={`View ${project.name}`}
+                aria-label={project.name}
               >
                 <ProjectArtifactImage project={project} variant="detail" loading={index === 0 ? 'eager' : 'lazy'} />
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -207,19 +216,27 @@ export default function Home() {
               note="We build and connect the software businesses need, from data pipelines and APIs to full web products and mobile apps."
             />
             <div className="home-service-grid">
-              {services.map((service) => (
-                <article className="home-service-card interactive-card" key={service.slug}>
-                  {service.slug === 'chatbots' ? <InlineIcon category="tech" name="chatbot" size={24} />
-                    : service.slug === 'mobile-apps' ? <span className="service-card-mobile-icons"><InlineIcon category="tech" name="android" size={20} /><InlineIcon category="tech" name="ios" size={20} /></span>
-                    : <InlineIcon category="ui" name={{ Bot: 'bot', Workflow: 'workflow', Server: 'server', Layers: 'layers', Globe: 'globe', Zap: 'gauge' }[service.icon]} size={24} />}
-                  <h3>{service.name}</h3>
-                  <p>{service.displayDescription ?? service.outcome}</p>
-                  <div className="service-stack" aria-label={`${service.name} technology stack`}>
-                    {service.stack.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
-                  </div>
-                  <p className="capability-row-closing">Fixed quote after a 3-day scope.</p>
-                </article>
-              ))}
+              {services.map((service) => {
+                const marks = homeServiceMarks[service.slug]
+                const technologies = service.stack.length ? service.stack : homeServiceStacks[service.slug] ?? []
+                return (
+                  <article className="home-service-card interactive-card" key={service.slug}>
+                    {marks ? (
+                      <div className="home-service-marks" role="img" aria-label={`${service.name} technologies: ${marks.join(', ')}`}>
+                        {marks.map((technology) => <TechMark label={technology} size={26} key={technology} />)}
+                      </div>
+                    ) : (
+                      <InlineIcon category="ui" name={{ Bot: 'bot', Workflow: 'workflow', Server: 'server', Layers: 'layers', Globe: 'globe', Zap: 'gauge' }[service.icon]} size={26} className="home-service-icon" />
+                    )}
+                    <h3>{service.name}</h3>
+                    <p>{service.displayDescription ?? service.outcome}</p>
+                    <div className="service-stack" aria-label={`${service.name} technology stack`}>
+                      {technologies.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
+                    </div>
+                    <p className="capability-row-closing">Fixed quote after a 3-day scope.</p>
+                  </article>
+                )
+              })}
             </div>
           </Reveal>
         </div>
@@ -229,11 +246,11 @@ export default function Home() {
       <section className="section section-dots" id="process" aria-labelledby="process-heading">
         <div className="container">
           <Reveal>
-            <SectionHeading
-              label="How We Work"
-              title="Fixed quote. Weekly proof."
-              note="You review working software through a private staging link in the first week."
-            />
+            <div className="section-heading">
+              <p className="section-label"><span>How We Work</span></p>
+              <h2 id="process-heading">Fixed quote. <span className="process-heading-accent">Weekly proof.</span></h2>
+              <p className="section-note">You review working software through a private staging link in the first week.</p>
+            </div>
             <div className="process-grid">
               <div className="process-step interactive-card">
                 <div className="process-step-top"><div className="process-step-badge mono" aria-hidden="true">01</div><div className="process-step-label">Before development</div></div>
