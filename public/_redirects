@@ -10,6 +10,3 @@
 
 # Same-origin route for the JobHarvester count (the API does not allow site-origin CORS).
 /api/jobharvester/jobs     https://jobharvester-backend-3bto.onrender.com/api/v1/jobs/  200
-
-# SPA fallback
-/*                         /index.html  200

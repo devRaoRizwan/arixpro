@@ -18,8 +18,8 @@ const timelineOptions = ['As soon as possible', 'Within a month', '1–3 months'
 const budgetOptions = ['Not sure yet', 'Under $2,500', '$2,500 – $4,500', '$4,500 – $10,000', 'Over $10,000'];
 export default function Contact() {
   useSeo({
-    title: 'Start a Project — Email-First Custom Software | ArixPro',
-    description: 'Start a project with ArixPro, a custom software studio in Lahore working worldwide. Send a brief by email — an engineer replies within one business day with feasibility notes, then a fixed quote after a 3-day scope.',
+    title: 'Start a Project | Email First Custom Software | ArixPro',
+    description: 'Start a software project with ArixPro in Lahore. Send a brief by email for feasibility notes and a fixed quote after a 3-day scope.',
     canonical: 'https://arixpro.com/contact',
   });
 
@@ -215,7 +215,7 @@ export default function Contact() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            _subject: 'New project brief — arixpro.com',
+            _subject: 'New project brief | arixpro.com',
             intent,
             requirements: requirements.trim(),
             connects: connects.trim() || 'Not provided',
@@ -429,7 +429,7 @@ export default function Contact() {
                     type="text"
                     value={links}
                     onChange={(e) => setLinks(e.target.value)}
-                    placeholder="Current site, GitHub, docs — anything that helps"
+                    placeholder="Current site, GitHub, docs, anything that helps"
                   />
                 </div>
 
@@ -490,7 +490,7 @@ export default function Contact() {
               </li>
               <li>
                 <strong>No blind numbers</strong>
-                <span>We won't price an idea we haven't scoped. First you get feasibility notes and a proper scope — then one fixed quote, and that number doesn't move. No surprise invoices.</span>
+                <span>We won't price an idea we haven't scoped. First you get feasibility notes and a proper scope, then one fixed quote, and that number doesn't move. No surprise invoices.</span>
               </li>
               <li>
                 <strong>Your project stays private</strong>

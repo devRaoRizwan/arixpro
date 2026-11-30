@@ -9,53 +9,71 @@ import { useSeo } from '../hooks/useSeo'
 export default function ArixProProductDetail({ product }: { product: ArixProProduct }) {
   const demoUrl = getPublicDemoUrl(product.slug)
 
+  const heroImage = (
+    <div className="browser-frame work-detail-hero-frame">
+      <div className="browser-frame-chrome" aria-hidden="true">
+        <span className="browser-frame-dots"><span /><span /><span /></span>
+        <span className="browser-frame-url">{product.name}</span>
+        <span className="browser-frame-chrome-spacer" />
+      </div>
+      <picture className="work-detail-product-picture">
+        <source media="(max-width: 760px)" srcSet={`/work/${product.slug}-dark-800.webp`} type="image/webp" />
+        <img
+          src={`/work/${product.slug}-dark.webp`}
+          alt={`${product.name} banner: ${product.oneLiner}`}
+          width="1400"
+          height="612"
+          fetchPriority="high"
+        />
+      </picture>
+    </div>
+  )
+
+  const demoLink = demoUrl && (
+    <nav className="work-live-links" aria-label={`${product.name} links`}>
+      <a className="concept-demo-link" href={demoUrl} target="_blank" rel="noopener noreferrer">Live demo <ArrowRight size={16} aria-hidden="true" /></a>
+    </nav>
+  )
+
   useSeo({
     title: product.title,
-    description: product.oneLiner,
+    description: `Concept build: ${product.oneLiner} Explore its workflow, features, target stack and demo scope.`,
     canonical: `${site.url}/work/${product.slug}`,
     ogImage: `${site.url}/og-image.png`,
   })
 
   return (
-    <div className="work-product-detail">
+    <div className="work-product-detail work-product-detail-concept">
       <article className="section">
         <div className="container">
           <div style={{ marginBottom: '28px' }}>
             <Link to="/work" className="detail-back">← Back to Work</Link>
           </div>
 
-          <header className="work-product-detail-heading">
-            <h1 className="product-page-title">{product.name}</h1>
-            <p>{product.oneLiner}</p>
-          </header>
-
-          {demoUrl && (
-            <nav className="work-live-links" aria-label={`${product.name} links`}>
-              <a href={demoUrl} target="_blank" rel="noopener noreferrer">Live demo <ArrowRight size={16} aria-hidden="true" /></a>
-            </nav>
-          )}
-
-          <div className="browser-frame work-detail-hero-frame">
-            <div className="browser-frame-chrome" aria-hidden="true">
-              <span className="browser-frame-dots"><span /><span /><span /></span>
-              <span className="browser-frame-url">{product.name}</span>
-              <span className="browser-frame-chrome-spacer" />
+          <div className="concept-detail-hero">
+            <div className="concept-detail-copy">
+              <span className="concept-detail-label">Concept build</span>
+              <header className="work-product-detail-heading">
+                <h1 className="product-page-title">{product.name}</h1>
+                <p>{product.oneLiner}</p>
+              </header>
+              <p className="concept-detail-summary">{product.whatItIs}</p>
+              {demoLink}
             </div>
-            <picture className="work-detail-product-picture">
-              <source media="(max-width: 760px)" srcSet={`/work/${product.slug}-dark-800.webp`} type="image/webp" />
-              <img
-                src={`/work/${product.slug}-dark.webp`}
-                alt={`${product.name} banner — ${product.oneLiner}`}
-                width="1400"
-                height="612"
-                fetchPriority="high"
-              />
-            </picture>
+            {heroImage}
           </div>
-
-          <section className="work-detail-section" aria-labelledby="product-overview-heading">
-            <h2 id="product-overview-heading" className="section-label">What it is</h2>
-            <div className="work-detail-points-card"><p>{product.whatItIs}</p></div>
+          <section className="concept-detail-stack" aria-labelledby="concept-detail-stack-heading">
+            <div>
+              <span className="concept-detail-stack-label">STACK PLAN</span>
+              <h2 id="concept-detail-stack-heading">Target production stack</h2>
+            </div>
+            <div className="concept-detail-tech-list">
+              {product.technologies.map((technology) => (
+                <span className="concept-detail-tech-chip" key={technology}>
+                  <TechMark label={technology} size={18} />
+                </span>
+              ))}
+            </div>
           </section>
 
           <section className="work-detail-section" aria-labelledby="product-features-heading">
@@ -91,13 +109,6 @@ export default function ArixProProductDetail({ product }: { product: ArixProProd
                   <p className="work-detail-decision-detail">{decision}</p>
                 </article>
               ))}
-            </div>
-          </section>
-
-          <section className="work-detail-section" aria-labelledby="product-stack-heading">
-            <h2 id="product-stack-heading" className="section-label">Target production stack</h2>
-            <div className="work-card-minimal-stack" style={{ marginTop: '16px' }}>
-              {product.technologies.map((technology) => <TechMark key={technology} label={technology} size={20} />)}
             </div>
           </section>
 

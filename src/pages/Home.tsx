@@ -166,7 +166,7 @@ function HeroCapabilities() {
 export default function Home() {
   useSeo({
     title: 'ArixPro | Custom Software Built in Lahore',
-    description: 'ArixPro builds custom software in Lahore for clients worldwide: web platforms, mobile apps, backends, pipelines, chatbots and SEO. Fixed quote after a 3-day scope, full code ownership.',
+    description: 'ArixPro is a Lahore software studio building web platforms, mobile apps, APIs and data systems for businesses worldwide. Scope first, then one fixed quote.',
     canonical: 'https://arixpro.com/',
   })
 

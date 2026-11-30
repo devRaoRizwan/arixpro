@@ -264,7 +264,6 @@ export const projects: Project[] = [
     logo: '/images/projects/jobharvester-logo.webp',
     links: [
       { label: 'Visit the live demo', url: 'https://job-harvester-demo.vercel.app' },
-      { label: 'See the live API', url: 'https://jobharvester-backend-3bto.onrender.com/api/v1/jobs/' },
     ],
     problem:
       'Tech jobs in Lahore and across Pakistan are spread across dozens of company career pages, each with its own layout, and many never reach the big job boards. Finding them means checking site after site by hand.',

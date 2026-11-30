@@ -10,8 +10,8 @@ import { getPublicDemoUrl } from '../data/demoUrls';
 
 export default function Work() {
   useSeo({
-    title: 'Our Work — Live Products | ArixPro',
-    description: "Live products built by ArixPro: JobHarvester, automated job aggregation for Pakistan's tech market; BOMWatcher, supplier price and stock monitoring; SiteScopia, website health checks.",
+    title: 'Our Work | Live Products | ArixPro',
+    description: 'Explore ArixPro products and anonymized client work, from job aggregation and website audits to fleet tracking, online ordering, property search, learning and invoicing.',
     canonical: `${site.url}/work`,
   });
 
@@ -85,7 +85,7 @@ export default function Work() {
                       <source media="(max-width: 760px)" srcSet={`/work/${product.slug}-dark-800.webp`} type="image/webp" />
                       <img
                         src={`/work/${product.slug}-dark.webp`}
-                        alt={`${product.name} banner — ${product.oneLiner}`}
+                        alt={`${product.name} banner: ${product.oneLiner}`}
                         width="1400"
                         height="612"
                         loading="lazy"

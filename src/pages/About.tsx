@@ -26,8 +26,8 @@ const capabilities = [
 
 export default function About() {
   useSeo({
-    title: 'About ArixPro — Custom Software in Lahore',
-    description: 'ArixPro is a small custom software studio in Lahore, Pakistan. We build web platforms, mobile apps, backends, data pipelines, frontends, chatbots and SEO, and hold every claim to a standard we can defend in a technical interview.',
+    title: 'About ArixPro | Custom Software in Lahore',
+    description: 'ArixPro is a custom software studio in Lahore, Pakistan. We build web and mobile products, APIs and data systems shaped around business workflows.',
     canonical: 'https://arixpro.com/about',
   });
 
@@ -43,7 +43,7 @@ export default function About() {
                 ArixPro is a small custom software studio in Lahore, Pakistan. We build web and mobile products, along with the APIs and data systems behind them.
               </p>
               <p className="about-intro-detail">
-                We bring the product interface, business rules and underlying data into one considered build—so the software fits the work it is meant to support.
+                We bring the product interface, business rules and underlying data into one considered build, so the software fits the work it is meant to support.
               </p>
               <div className="about-actions">
                 <Link to="/contact" className="btn btn-primary">
@@ -79,7 +79,7 @@ export default function About() {
           <p className="about-vision-label mono">OUR VISION</p>
           <div>
             <h2 id="about-vision-heading">Make custom software a practical path for more businesses.</h2>
-            <p>When off-the-shelf tools do not fit, the answer should not have to be a patchwork of workarounds. We want to make it easier to shape a system around the real process—and leave the business able to understand and own what it uses.</p>
+            <p>When off-the-shelf tools do not fit, the answer should not have to be a patchwork of workarounds. We want to make it easier to shape a system around the real process, and leave the business able to understand and own what it uses.</p>
           </div>
         </div>
       </section>

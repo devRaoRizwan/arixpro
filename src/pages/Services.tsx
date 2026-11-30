@@ -16,8 +16,8 @@ const serviceIcons: Record<(typeof services)[number]['icon'], string> = {
 
 export default function Services() {
   useSeo({
-    title: 'Software Services — Web, Mobile, Backend and SEO | ArixPro',
-    description: 'Custom software services from ArixPro: full-stack web platforms, mobile apps, backends and APIs, data pipelines, frontends, chatbots and SEO. Fixed quote after a 3-day scope.',
+    title: 'Software Services | Web, Mobile, Backend and SEO | ArixPro',
+    description: 'Custom software services from ArixPro in Lahore: web platforms, mobile apps, backends, APIs, data pipelines, frontends and chatbots, scoped before a fixed quote.',
     canonical: 'https://arixpro.com/services',
   })
 

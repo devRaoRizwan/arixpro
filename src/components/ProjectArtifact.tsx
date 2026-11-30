@@ -10,9 +10,9 @@ const productHeroAlt: Record<string, string> = {
 
 const screenshotAlt: Record<string, readonly [string, string, string]> = {
   jobharvester: [
-    'JobHarvester job page — Senior SQA Automation Engineer at Code Ninja',
+    'JobHarvester job page: Senior SQA Automation Engineer at Code Ninja',
     'JobHarvester company directory showing technology employers tracked across Pakistan',
-    'JobHarvester homepage — fresh opportunities with live job counts',
+    'JobHarvester homepage: fresh opportunities with live job counts',
   ],
   bomwatcher: [
     'BOMWatcher sample bill of materials report showing software component inventory',

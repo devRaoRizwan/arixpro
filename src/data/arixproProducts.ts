@@ -23,7 +23,7 @@ export const arixProProducts: ArixProProduct[] = [
     slug: 'mediqueue',
     name: 'MediQueue',
     oneLiner: 'Appointment and queue system for clinics.',
-    title: 'MediQueue — Clinic Appointment System | ArixPro',
+    title: 'MediQueue | Clinic Appointment System | ArixPro',
     service: 'web-platforms-full-stack',
     whatItIs: 'One system for a clinic’s doctors, schedules and patient bookings. Patients book online, reminder records are created with each booking, and the front desk runs the day from a single queue screen.',
     features: [
@@ -52,7 +52,7 @@ export const arixProProducts: ArixProProduct[] = [
     slug: 'fleetpulse',
     name: 'FleetPulse',
     oneLiner: 'Fleet tracking and delivery management platform.',
-    title: 'FleetPulse — Fleet Tracking Platform | ArixPro',
+    title: 'FleetPulse | Fleet Tracking Platform | ArixPro',
     service: 'mobile-apps',
     whatItIs: 'A dispatcher view for vehicles and deliveries, with route replay and a public tracking page for each delivery. The demo simulates driver movement along recorded Lahore routes.',
     features: [
@@ -80,7 +80,7 @@ export const arixProProducts: ArixProProduct[] = [
     slug: 'tablestack',
     name: 'TableStack',
     oneLiner: 'QR ordering and kitchen display system for restaurants.',
-    title: 'TableStack — QR Ordering for Restaurants | ArixPro',
+    title: 'TableStack | QR Ordering for Restaurants | ArixPro',
     service: 'web-platforms-full-stack',
     whatItIs: 'Guests open a table link to browse a menu and place an order. Orders for the same sitting share one bill, while the kitchen display shows item states and elapsed time.',
     features: [
@@ -109,7 +109,7 @@ export const arixProProducts: ArixProProduct[] = [
     slug: 'estategrid',
     name: 'EstateGrid',
     oneLiner: 'Property listing aggregation and search portal.',
-    title: 'EstateGrid — Property Listing Aggregation | ArixPro',
+    title: 'EstateGrid | Property Listing Aggregation | ArixPro',
     service: 'web-scraping-crawling',
     whatItIs: 'A property search demo that collects listings from two local fixture portals, normalizes their formats and merges likely duplicates into one searchable index.',
     features: [
@@ -138,7 +138,7 @@ export const arixProProducts: ArixProProduct[] = [
     slug: 'learnloop',
     name: 'LearnLoop',
     oneLiner: 'Online course platform with progress tracking.',
-    title: 'LearnLoop — Online Course Platform | ArixPro',
+    title: 'LearnLoop | Online Course Platform | ArixPro',
     service: 'web-platforms-full-stack',
     whatItIs: 'A course platform demo that records lesson and quiz activity, computes progress from those events and issues a verifiable PDF certificate after completion.',
     features: [
@@ -166,7 +166,7 @@ export const arixProProducts: ArixProProduct[] = [
     slug: 'invoicenest',
     name: 'InvoiceNest',
     oneLiner: 'Invoicing and payment tracking for small businesses.',
-    title: 'InvoiceNest — Invoicing for Small Businesses | ArixPro',
+    title: 'InvoiceNest | Invoicing for Small Businesses | ArixPro',
     service: 'custom-backend-apis',
     whatItIs: 'An invoicing demo for recurring bills, recorded payments and a clear receivables view. Invoice states are calculated from payment records and due dates.',
     features: [

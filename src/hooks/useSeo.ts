@@ -5,6 +5,7 @@ export interface SeoProps {
   description: string;
   canonical?: string;
   ogImage?: string;
+  robots?: string;
 }
 
 let capturedSeo: SeoProps | null = null;
@@ -17,10 +18,10 @@ export function resetCapturedSeo(): void {
   capturedSeo = null;
 }
 
-export function useSeo({ title, description, canonical, ogImage }: SeoProps) {
+export function useSeo({ title, description, canonical, ogImage, robots }: SeoProps) {
   // Capture synchronously during render so prerenderer can read it
   // oxlint-disable-next-line react/globals
-  capturedSeo = { title, description, canonical, ogImage };
+  capturedSeo = { title, description, canonical, ogImage, robots };
 
   useEffect(() => {
     document.title = title;
@@ -38,6 +39,7 @@ export function useSeo({ title, description, canonical, ogImage }: SeoProps) {
     const image = ogImage || 'https://arixpro.com/og-image.png';
 
     setMeta('description', description);
+    setMeta('robots', robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     setMeta('og:title', title, 'property');
     setMeta('og:description', description, 'property');
     setMeta('og:type', 'website', 'property');
@@ -60,5 +62,5 @@ export function useSeo({ title, description, canonical, ogImage }: SeoProps) {
       }
       link.setAttribute('href', canonical);
     }
-  }, [title, description, canonical, ogImage]);
+  }, [title, description, canonical, ogImage, robots]);
 }

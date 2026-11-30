@@ -4,7 +4,7 @@ import { projects, Project } from '../data/projects';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
 import NotFound from './NotFound';
-import { ProductScreenshot, ProductTile, ProjectArtifactImage } from '../components/ProjectArtifact';
+import { ProductScreenshot, ProjectArtifactImage } from '../components/ProjectArtifact';
 import InlineIcon, { TechMark } from '../components/InlineIcon';
 import ArixProProductDetail from './ArixProProductDetail';
 import { arixProProducts } from '../data/arixproProducts';
@@ -36,16 +36,16 @@ interface WorkDetailViewProps {
 function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
   const projectSeo = {
     jobharvester: {
-      title: "JobHarvester — Automated Job Aggregation for Pakistan's Tech Market | ArixPro",
-      description: 'JobHarvester pulls tech jobs from across Pakistan\'s market into one live, searchable feed — automatically, every day. Try the live demo.',
+      title: "JobHarvester | Automated Job Aggregation for Pakistan's Tech Market | ArixPro",
+      description: "JobHarvester pulls tech jobs from across Pakistan's market into one live, searchable feed automatically, every day. Try the live demo.",
     },
     bomwatcher: {
-      title: 'BOMWatcher — Supplier Price & Stock Change Monitoring | ArixPro',
-      description: 'BOMWatcher watches supplier pages and flags price and stock changes, so you never quote a customer from stale prices. A live product by ArixPro.',
+      title: 'BOMWatcher | AI Software Bill of Materials for GitHub | ArixPro',
+      description: 'BOMWatcher inventories AI models, SDKs and dependencies in a CycloneDX SBOM through GitHub Actions, without sending source code off GitHub.',
     },
     sitescopia: {
-      title: 'SiteScopia — Website Health Checks with Proof & Fixes | ArixPro',
-      description: 'SiteScopia checks any public website across search, accessibility, security, speed and domain — every finding with proof and a fix, in priority order. By ArixPro.',
+      title: 'SiteScopia | Website Health Checks with Proof & Fixes | ArixPro',
+      description: 'SiteScopia checks any public website across search, accessibility, security, speed and domain. Every finding includes proof and a fix, in priority order. By ArixPro.',
     },
   }[project.slug] ?? {
     title: `${project.name} | ArixPro`,
@@ -63,57 +63,69 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
   const nextProject = projects[nextIndex];
 
   return (
-    <div>
+    <div className="verified-product-detail">
       <article className="section">
         <div className="container">
-          {/* Back link */}
           <div style={{ marginBottom: '28px' }}>
             <Link to="/work" className="detail-back">
               ← Back to Work
             </Link>
           </div>
 
-          {/* Title and tagline */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
-            <ProductTile name={project.name} />
-            <div>
-              <h1 className="product-page-title">
-                {project.name}
-              </h1>
-              <p style={{ color: 'var(--muted)', fontSize: '1.0625rem', marginTop: '4px' }}>
-                {project.tagline}
-              </p>
+          <div className="verified-detail-hero">
+            <div className="verified-detail-copy">
+              <span className="verified-detail-kicker">ArixPro product</span>
+              <div className="verified-detail-title-row">
+                <div>
+                  <h1 className="product-page-title">{project.name}</h1>
+                  <p>{project.tagline}</p>
+                </div>
+              </div>
+              <p className="verified-detail-brief">{project.brief}</p>
+              {project.links.length > 0 && (
+                <nav className="verified-detail-links" aria-label={`${project.name} live links`}>
+                  {project.links.map((link) => (
+                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.label} <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                  ))}
+                </nav>
+              )}
             </div>
+            <ProjectArtifactImage
+              project={project}
+              variant="detail"
+              className="verified-detail-image"
+              loading="eager"
+            />
           </div>
 
-          {project.links.length > 0 && (
-            <nav className="work-live-links" aria-label={`${project.name} live links`}>
-              {project.links.map((link) => (
-                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          )}
-
-          <ProjectArtifactImage
-            project={project}
-            variant="detail"
-            className="work-detail-hero-frame"
-            loading="lazy"
-          />
-
-          {/* Key Specifications Bar */}
-            <div className="work-detail-specs">
+          <div className="verified-detail-specs">
             {project.specs.map((spec) => (
-              <div key={spec.label} className="work-detail-spec-card interactive-card">
-                <span className="mono work-detail-spec-label">{spec.label}</span>
-                <span className="work-detail-spec-value">
-                  <ProjectCopy text={spec.value} projectSlug={project.slug} />
-                </span>
+              <div key={spec.label} className="verified-detail-spec">
+                <span className="mono">{spec.label}</span>
+                <span><ProjectCopy text={spec.value} projectSlug={project.slug} /></span>
               </div>
             ))}
           </div>
+
+          <section className="verified-tech-panel" aria-labelledby="tech-heading">
+            <div>
+              <span className="verified-detail-kicker">Built with</span>
+              <h2 id="tech-heading">Technology stack</h2>
+            </div>
+            <div className="verified-tech-list">
+              {project.stack.map((item) => (
+                <span className="verified-tech-chip" key={item}>
+                  <TechMark
+                    label={item}
+                    size={18}
+                    iconName={project.slug === 'bomwatcher' && item === 'GitHub Actions' ? 'github' : undefined}
+                  />
+                </span>
+              ))}
+            </div>
+          </section>
 
           <section className="work-detail-gallery" aria-labelledby="gallery-heading">
             <h2 id="gallery-heading">Product screenshots</h2>
@@ -173,23 +185,6 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
               ))}
             </div>
           </section>
-          {/* Tech Stack */}
-          <section className="work-detail-section" aria-labelledby="tech-heading">
-            <h2 id="tech-heading" className="section-label">
-              Technologies Used
-            </h2>
-            <div className="work-card-minimal-stack" style={{ marginTop: '16px' }}>
-              {project.stack.map((item) => (
-                <TechMark
-                  key={item}
-                  label={item}
-                  size={20}
-                  iconName={project.slug === 'bomwatcher' && item === 'GitHub Actions' ? 'github' : undefined}
-                />
-              ))}
-            </div>
-          </section>
-
           {/* Next product link */}
           <div
             className="detail-nav"

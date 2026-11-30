@@ -7,6 +7,7 @@ export default function NotFound() {
     title: 'Page Not Found | ArixPro',
     description: 'The page you are looking for does not exist.',
     canonical: 'https://arixpro.com/404',
+    robots: 'noindex, nofollow',
   });
 
   return (
