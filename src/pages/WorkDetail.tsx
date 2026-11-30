@@ -6,6 +6,8 @@ import { useSeo } from '../hooks/useSeo';
 import NotFound from './NotFound';
 import { ProductScreenshot, ProductTile, ProjectArtifactImage } from '../components/ProjectArtifact';
 import InlineIcon, { TechMark } from '../components/InlineIcon';
+import ArixProProductDetail from './ArixProProductDetail';
+import { arixProProducts } from '../data/arixproProducts';
 
 function ProjectCopy({ text, projectSlug }: { text: string; projectSlug: string }) {
   const phrase = 'GitHub Actions';
@@ -218,6 +220,11 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
 
 export default function WorkDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const arixProProduct = arixProProducts.find((product) => product.slug === slug);
+  if (arixProProduct) {
+    return <ArixProProductDetail product={arixProProduct} />;
+  }
+
   const projectIndex = projects.findIndex((p) => p.slug === slug);
   const project = projectIndex !== -1 ? projects[projectIndex] : null;
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { faqs } from '../data/faq';
 import InlineIcon from '../components/InlineIcon';
@@ -75,7 +76,7 @@ export default function Process() {
           acceptedAnswer: { '@type': 'Answer', text: faq.answer },
         })),
       }} />
-      <section className="section section-dots" aria-labelledby="process-heading">
+      <section className="section section-dots process-page" aria-labelledby="process-heading">
         <div className="container">
           <div className="section-heading">
             <p className="section-label">Process</p>
@@ -90,10 +91,10 @@ export default function Process() {
 
           <div className="phase-list" role="list">
             {PHASES.map((phase, idx) => (
-              <article className="phase interactive-card" key={phase.step} role="listitem">
+              <article className={`phase phase-${idx + 1} interactive-card`} key={phase.step} role="listitem">
                 <div className="phase-step-header">
-                  <span className="process-step-badge mono" aria-hidden="true">
-                    0{idx + 1}
+                  <span className="process-step-badge phase-direction" aria-hidden="true">
+                    {idx === 0 ? <ArrowRight size={18} /> : idx === 1 ? <ArrowDown size={18} /> : idx === 2 ? <ArrowLeft size={18} /> : <ArrowUp size={18} />}
                   </span>
                   <span className="phase-meta">
                     {phase.timeframe}
@@ -114,51 +115,28 @@ export default function Process() {
                 </div>
                 <div className="phase-receives">
                   <div className="phase-receives-label mono">Included Deliverables</div>
-                  <p className="mono">{phase.receives}</p>
+                  <ul className="phase-deliverables">
+                    {phase.receives.split(' · ').map((item) => <li key={item}>{item}</li>)}
+                  </ul>
                 </div>
               </article>
             ))}
           </div>
 
           <div
-              className="workflow-note interactive-card"
-            style={{
-              marginTop: '36px',
-              border: '1px solid var(--line)',
-              borderRadius: 'var(--radius)',
-              padding: '32px',
-              background: 'var(--paper-card)',
-            }}
+            className="workflow-note process-standards"
           >
-            <div
-              className="mono"
-              style={{
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                color: 'var(--violet)',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                marginBottom: '12px',
-              }}
-            >
+            <div className="process-standards-label mono">
               ENGINEERING STANDARDS
             </div>
-            <p
-              style={{
-                color: 'var(--body-text)',
-                fontSize: '1.0625rem',
-                lineHeight: 1.65,
-                maxWidth: '68ch',
-                margin: 0,
-              }}
-            >
+            <p>
               Every build follows automated test suites, type validation, and continuous staging deployments. You work directly with the engineers writing and shipping your software.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="faq-heading">
+      <section className="section process-faq" aria-labelledby="faq-heading">
         <div className="container">
           <div className="section-heading">
             <p className="section-label">Frequently Asked Questions</p>

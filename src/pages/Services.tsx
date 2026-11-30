@@ -3,6 +3,7 @@ import { useSeo } from '../hooks/useSeo'
 import { services } from '../data/services'
 import InlineIcon, { TechMark } from '../components/InlineIcon'
 import StructuredData from '../components/StructuredData'
+import { ArrowRight, FileCheck2, Mail, Workflow } from 'lucide-react'
 
 const serviceIcons: Record<(typeof services)[number]['icon'], string> = {
   Bot: 'bot',
@@ -104,8 +105,9 @@ export default function Services() {
       </section>
 
       <section className="service-scope-note" aria-label="Scoping">
-        <div className="container">
-          <p>Every engagement starts with a scope and one fixed quote. <Link to="/process">See how the process works</Link></p>
+        <div className="container service-scope-note-inner">
+          <p>Every engagement starts with a scope and <strong>one fixed quote.</strong></p>
+          <Link to="/process">See how the process works <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
@@ -117,13 +119,13 @@ export default function Services() {
           </div>
           <div className="offer-card-grid">
             {[
-              { name: 'Describe the work', timeline: 'Start with an email brief', deliverables: ['Workflow, users and the problem to solve'] },
-              { name: 'Map the system', timeline: 'A 3-day scope', deliverables: ['User flows', 'Data model', 'Required integrations'] },
-              { name: 'Review the quote', timeline: 'Before development begins', deliverables: ['Written scope', 'Delivery date', 'One fixed quote'] },
-            ].map((offer, index) => (
+              { name: 'Describe the work', timeline: 'Start with an email brief', deliverables: ['Workflow, users and the problem to solve'], icon: Mail },
+              { name: 'Map the system', timeline: 'A 3-day scope', deliverables: ['User flows', 'Data model', 'Required integrations'], icon: Workflow },
+              { name: 'Review the quote', timeline: 'Before development begins', deliverables: ['Written scope', 'Delivery date', 'One fixed quote'], icon: FileCheck2 },
+            ].map((offer) => (
               <article className="offer-card" key={offer.name}>
                 <div className="offer-card-step">
-                  <span className="offer-number">0{index + 1}</span>
+                  <span className="offer-icon" aria-hidden="true"><offer.icon size={20} strokeWidth={1.8} /></span>
                   <span className="offer-timeline">{offer.timeline}</span>
                 </div>
                 <h3>{offer.name}</h3>

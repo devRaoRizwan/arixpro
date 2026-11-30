@@ -1,8 +1,12 @@
-import ProjectArtifact from '../components/ProjectArtifact';
 import { artifactProjects } from '../data/projects';
 import { site } from '../data/site';
 import { useSeo } from '../hooks/useSeo';
-import { ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ProjectArtifactImage } from '../components/ProjectArtifact';
+import { TechMark } from '../components/InlineIcon';
+import { arixProProducts } from '../data/arixproProducts';
+import { getPublicDemoUrl } from '../data/demoUrls';
 
 export default function Work() {
   useSeo({
@@ -17,9 +21,9 @@ export default function Work() {
         <div className="container">
           <div className="section-heading" style={{ marginBottom: '56px' }}>
             <p className="section-label">Selected Work</p>
-            <h1 id="work-heading">ArixPro products &amp; client work</h1>
+            <h1 id="work-heading">Products and client work</h1>
             <p className="section-note">
-              Explore products built by ArixPro. Some client engagements are covered by confidentiality agreements, so identifying details stay private.
+              A selection of products built by ArixPro, alongside client work we keep anonymous under confidentiality agreements.
             </p>
           </div>
 
@@ -28,29 +32,90 @@ export default function Work() {
               <p className="section-label">Built by ArixPro</p>
               <h2>ArixPro products</h2>
             </div>
-            <p>Product details and implementation notes</p>
           </div>
 
-          <div className="work-product-list">
+          <div className="work-project-grid">
             {artifactProjects.map((project, index) => (
-              <ProjectArtifact
-                key={project.slug}
-                project={project}
-                index={index}
-                imageLoading="lazy"
-              />
+              <article className="work-project-card" key={project.slug}>
+                <Link to={`/work/${project.slug}`} className="work-project-image" aria-label={`View ${project.name} project`}>
+                  <ProjectArtifactImage project={project} variant="index" loading={index === 0 ? 'eager' : 'lazy'} />
+                </Link>
+                <div className="work-project-body">
+                  <div className="work-project-title-row">
+                    <img src={project.logo} alt="" width="40" height="40" loading="lazy" />
+                    <div>
+                      <p className="work-project-type">ArixPro product</p>
+                      <h3><Link to={`/work/${project.slug}`}>{project.name}</Link></h3>
+                    </div>
+                  </div>
+                  <p className="work-project-tagline">{project.tagline}</p>
+                  <div className="work-project-stack" aria-label={`${project.name} technologies`}>
+                    {project.stack.slice(0, 3).map((technology) => (
+                      <span className="stack-chip" key={technology}><TechMark label={technology} size={16} /></span>
+                    ))}
+                  </div>
+                  <Link to={`/work/${project.slug}`} className="work-project-link">
+                    Explore project <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
 
-          <section className="confidential-work" aria-labelledby="confidential-work-heading">
-            <div className="confidential-work-mark" aria-hidden="true"><ShieldCheck size={24} /></div>
-            <div className="confidential-work-copy">
-              <p className="section-label">Client engagements</p>
-              <h2 id="confidential-work-heading">Some work stays private.</h2>
-              <p>Where confidentiality agreements apply, we leave out client names, logos, and identifying project details. We can discuss relevant experience privately when appropriate.</p>
+          <div className="work-group-heading">
+            <div>
+              <p className="section-label">Client work</p>
+              <h2>Client projects</h2>
             </div>
-            <span className="confidential-work-badge">NDA protected</span>
-          </section>
+          </div>
+
+          <div className="work-project-grid">
+            {arixProProducts.map((product) => {
+              const demoUrl = getPublicDemoUrl(product.slug)
+              return (
+              <article className="work-project-card" key={product.slug}>
+                <div className="work-project-image">
+                  <div className="browser-frame">
+                    <div className="browser-frame-chrome" aria-hidden="true">
+                      <span className="browser-frame-dots"><span /><span /><span /></span>
+                      <span className="browser-frame-url">{product.name}</span>
+                      <span className="browser-frame-chrome-spacer" />
+                    </div>
+                    <picture className="work-product-banner-picture">
+                      <source media="(max-width: 760px)" srcSet={`/work/${product.slug}-dark-800.webp`} type="image/webp" />
+                      <img
+                        src={`/work/${product.slug}-dark.webp`}
+                        alt={`${product.name} banner — ${product.oneLiner}`}
+                        width="1400"
+                        height="612"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+                </div>
+                <div className="work-project-body">
+                  <div className="work-product-title-row">
+                    <p className="work-project-type">Client work</p>
+                    <h3>{product.name}</h3>
+                  </div>
+                  <p className="work-project-tagline">{product.oneLiner}</p>
+                  <div className="work-project-stack" role="list" aria-label={`${product.name} target production technologies`}>
+                    {product.cardTechnologies.map((technology) => (
+                      <span className="stack-chip" role="listitem" key={technology}><TechMark label={technology} size={16} /></span>
+                    ))}
+                  </div>
+                  <Link to={`/work/${product.slug}`} className="work-project-link">View product <ArrowRight size={16} aria-hidden="true" /></Link>
+                  {demoUrl && (
+                    <a className="work-product-demo-link" href={demoUrl} target="_blank" rel="noopener noreferrer">
+                      Live demo <ArrowRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+              )
+            })}
+          </div>
         </div>
       </section>
     </div>
