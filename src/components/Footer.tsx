@@ -1,8 +1,16 @@
-import { Facebook, Instagram, Linkedin, MapPin } from 'lucide-react'
+import { BriefcaseBusiness, Facebook, FileCode2, Instagram, Linkedin, ListChecks, Mail, MapPin, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { site } from '../data/site'
 import InlineIcon from './InlineIcon'
+
+const footerNavIcons = {
+  '/services': FileCode2,
+  '/work': BriefcaseBusiness,
+  '/process': ListChecks,
+  '/about': UserRound,
+  '/contact': Mail,
+} as const
 
 export default function Footer() {
   return (
@@ -12,7 +20,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Logo isFooter />
             <p className="footer-copy">
-              Custom software studio
+              Custom software development studio
             </p>
             <div className="footer-copy footer-location">
               <MapPin size={18} aria-hidden="true" />
@@ -47,11 +55,18 @@ export default function Footer() {
           <nav className="footer-nav" aria-label="Footer navigation">
             <p className="footer-group-title">Explore</p>
             <ul className="footer-nav-list" role="list">
-              {site.nav.map((item) => (
-                <li key={item.path}>
-                  <Link to={item.path}>{item.label}</Link>
-                </li>
-              ))}
+              {site.nav.map((item) => {
+                const Icon = footerNavIcons[item.path]
+
+                return (
+                  <li key={item.path}>
+                    <Link to={item.path}>
+                      <Icon size={16} aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
 
