@@ -2209,21 +2209,21 @@ section {
 /* --- Bottom Nav & Footer --- */
 .footer {
   border-top: 1px solid var(--line);
-  padding: 56px 0 36px;
+  padding: 36px 0 18px;
   background: var(--paper);
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 18px;
 }
 
 .footer-top {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr);
   align-items: start;
-  gap: clamp(28px, 4vw, 56px);
+  gap: clamp(20px, 3vw, 36px);
 }
 
 .footer-brand {
@@ -2231,10 +2231,11 @@ section {
 }
 
 .footer-copy {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
-  margin-top: 8px;
-  line-height: 1.5;
+  margin-top: 5px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
 }
 
 .footer-copy a:not(.btn) {
@@ -2277,7 +2278,7 @@ section {
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: 3px;
 }
 
 .footer-copy .footer-map-link {
@@ -2298,10 +2299,11 @@ section {
 }
 
 .footer-group-title {
-  margin: 0 0 14px;
-  color: var(--muted);
+  margin: 0 0 8px;
+  color: var(--violet);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 1rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -2314,17 +2316,27 @@ section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 4px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .footer-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
   font-size: 0.9375rem;
   color: var(--body-text);
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.35;
   transition: color 180ms ease-out;
+}
+
+.footer-nav-list svg {
+  flex: 0 0 auto;
+  color: var(--muted);
 }
 
 .footer-nav-list a:hover {
@@ -2332,11 +2344,15 @@ section {
   text-decoration: none;
 }
 
+.footer-nav-list a:hover svg {
+  color: var(--violet);
+}
+
 .footer-social-list {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 4px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -2346,9 +2362,11 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  padding: 3px 0;
   color: var(--body-text);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.35;
   transition: color 180ms ease-out;
 }
 
@@ -2368,8 +2386,14 @@ section {
 .footer-bottom {
   font-size: 0.8125rem;
   color: var(--muted);
-  padding-top: 20px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.footer-bottom .mono {
+  max-width: none;
 }
 
 /* --- 404 Page --- */
@@ -2487,16 +2511,16 @@ section {
   }
 
   .footer {
-    padding: 36px 0 24px;
+    padding: 24px 0 14px;
   }
 
   .footer-inner {
-    gap: 24px;
+    gap: 14px;
   }
 
   .footer-top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 14px;
   }
 
   .footer-brand {
@@ -2516,7 +2540,7 @@ section {
   .footer-nav {
     width: 100%;
     margin: 0;
-    padding-top: 16px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
   }
 
@@ -2525,7 +2549,7 @@ section {
   }
 
   .footer-social-list {
-    gap: 10px;
+    gap: 4px;
   }
 
   .footer-nav-list a,
@@ -2535,16 +2559,16 @@ section {
 
   .footer-social {
     width: 100%;
-    padding-top: 16px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
   }
 
   .footer-nav-list {
-    gap: 10px;
+    gap: 4px;
   }
 
   .footer-bottom {
-    padding-top: 16px;
+    padding-top: 10px;
     font-size: 0.75rem;
   }
 }
@@ -4269,7 +4293,8 @@ section {
 }
 
 .service-card-tech-label {
-  margin-top: 18px;
+  margin-top: auto;
+  color: var(--violet);
 }
 
 .service-card > .service-card-mobile-icons {
@@ -5047,7 +5072,7 @@ h3 {
 }
 
 .section-label {
-  font-size: 12px;
+  font-size: 0.875rem;
 }
 
 .section-note {
@@ -5439,13 +5464,14 @@ h3 {
 }
 
 .service-card-grid {
-  align-items: start;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
   gap: 24px;
 }
 
 .service-card {
-  align-self: start;
-  height: auto;
+  align-self: stretch;
+  height: 100%;
 }
 
 .service-card-icon,
@@ -5476,6 +5502,14 @@ h3 {
 }
 
 @media (max-width: 760px) {
+  .service-card-grid {
+    grid-auto-rows: auto;
+  }
+
+  .service-card {
+    height: auto;
+  }
+
   #process .process-grid::before {
     display: none;
     content: none;
@@ -6778,4 +6812,73 @@ h3 {
     min-height: 0;
     padding: 18px;
   }
+}
+
+/* Keep the first visible section of every page close to the navigation. */
+main > .hero,
+main > .services-hero,
+main > .page-404 {
+  padding-top: 48px;
+}
+
+main > .section:first-of-type,
+main > div > .section:first-of-type {
+  padding-top: 56px;
+}
+
+@media (max-width: 768px) {
+  main > .hero,
+  main > .services-hero,
+  main > .page-404,
+  main > .section:first-of-type,
+  main > div > .section:first-of-type {
+    padding-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  main > .hero,
+  main > .services-hero,
+  main > .page-404,
+  main > .section:first-of-type,
+  main > div > .section:first-of-type {
+    padding-top: 32px;
+  }
+}
+
+/* Page section labels use a consistent purple status-chip treatment. */
+p.section-label {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 36px;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid rgb(91 46 229 / 20%);
+  border-radius: 999px;
+  background: rgb(91 46 229 / 7%);
+  color: var(--violet);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+p.section-label::after {
+  display: none;
+}
+
+/* Use the same subtle ArixPro treatment for every content-card surface. */
+:is(
+  .interactive-card,
+  .work-project-card,
+  .work-private-card,
+  .work-sample-card,
+  .offer-card,
+  .studio-promise-card,
+  .home-cta-card,
+  .work-detail-spec-card,
+  .work-detail-points-card,
+  .work-detail-decision-card,
+  .work-detail-pipeline-card
+) {
+  border: 1px solid rgb(91 46 229 / 32%);
+  box-shadow: 0 0 0 2px rgb(91 46 229 / 4%), 0 8px 18px rgb(91 46 229 / 6%);
 }
