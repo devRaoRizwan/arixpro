@@ -20,7 +20,7 @@ export default function Work() {
       <section className="section section-work" aria-labelledby="work-heading">
         <div className="container">
           <div className="section-heading" style={{ marginBottom: '56px' }}>
-            <p className="section-label">Selected Work</p>
+            <p className="editorial-eyebrow">Selected work</p>
             <h1 id="work-heading">Products and client work</h1>
             <p className="section-note">
               A selection of products built by ArixPro, alongside client work we keep anonymous under confidentiality agreements.
@@ -29,7 +29,7 @@ export default function Work() {
 
           <div className="work-group-heading">
             <div>
-              <p className="section-label">Built by ArixPro</p>
+              <p className="editorial-eyebrow">Built by ArixPro</p>
               <h2>ArixPro products</h2>
             </div>
           </div>
@@ -37,6 +37,11 @@ export default function Work() {
           <div className="work-project-grid">
             {artifactProjects.map((project, index) => (
               <article className="work-project-card" key={project.slug}>
+                <Link
+                  to={`/work/${project.slug}`}
+                  className="work-project-card-overlay-link"
+                  aria-label={`View ${project.name} project details`}
+                />
                 <Link to={`/work/${project.slug}`} className="work-project-image" aria-label={`View ${project.name} project`}>
                   <ProjectArtifactImage project={project} variant="index" loading={index === 0 ? 'eager' : 'lazy'} />
                 </Link>
@@ -64,7 +69,7 @@ export default function Work() {
 
           <div className="work-group-heading">
             <div>
-              <p className="section-label">Client work</p>
+              <p className="editorial-eyebrow">Client work</p>
               <h2>Client projects</h2>
             </div>
           </div>
@@ -74,6 +79,11 @@ export default function Work() {
               const demoUrl = getPublicDemoUrl(product.slug)
               return (
               <article className="work-project-card" key={product.slug}>
+                <Link
+                  to={`/work/${product.slug}`}
+                  className="work-project-card-overlay-link"
+                  aria-label={`View ${product.name} project details`}
+                />
                 <div className="work-project-image">
                   <div className="browser-frame">
                     <div className="browser-frame-chrome" aria-hidden="true">

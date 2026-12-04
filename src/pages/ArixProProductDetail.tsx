@@ -37,7 +37,7 @@ export default function ArixProProductDetail({ product }: { product: ArixProProd
 
   useSeo({
     title: product.title,
-    description: `Concept build: ${product.oneLiner} Explore its workflow, features, target stack and demo scope.`,
+    description: `ArixPro product demo: ${product.oneLiner} Explore its workflow, features, target stack and demo scope.`,
     canonical: `${site.url}/work/${product.slug}`,
     ogImage: `${site.url}/og-image.png`,
   })
@@ -52,7 +52,7 @@ export default function ArixProProductDetail({ product }: { product: ArixProProd
 
           <div className="concept-detail-hero">
             <div className="concept-detail-copy">
-              <span className="concept-detail-label">Concept build</span>
+              <span className="editorial-eyebrow">ArixPro demo</span>
               <header className="work-product-detail-heading">
                 <h1 className="product-page-title">{product.name}</h1>
                 <p>{product.oneLiner}</p>
@@ -64,7 +64,7 @@ export default function ArixProProductDetail({ product }: { product: ArixProProd
           </div>
           <section className="concept-detail-stack" aria-labelledby="concept-detail-stack-heading">
             <div>
-              <span className="concept-detail-stack-label">STACK PLAN</span>
+              <span className="editorial-eyebrow concept-detail-stack-label">Stack plan</span>
               <h2 id="concept-detail-stack-heading">Target production stack</h2>
             </div>
             <div className="concept-detail-tech-list">
@@ -123,7 +123,7 @@ export default function ArixProProductDetail({ product }: { product: ArixProProd
         <div className="container">
           <div className="home-cta-card">
             <div>
-              <p className="section-label">Start a project</p>
+              <p className="editorial-eyebrow">Start a project</p>
               <h2 id="product-cta-heading">Fixed quote after a 3-day scope.</h2>
               <p>Share what you need and we’ll map the scope before development begins.</p>
             </div>

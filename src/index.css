@@ -117,7 +117,7 @@ p {
 }
 
 a {
-  color: var(--violet);
+  color: var(--body-text);
   text-decoration: none;
   transition: color 180ms ease-out;
 }
@@ -624,7 +624,6 @@ section {
   vertical-align: baseline;
   color: var(--violet);
   white-space: nowrap;
-  transition: width 200ms ease;
 }
 
 .hero-word-measure {
@@ -746,9 +745,9 @@ section {
 
 .hero-capability-chip.is-highlighted {
   border-color: var(--violet);
-  background: var(--paper-card);
-  color: var(--violet);
-  box-shadow: 0 0 0 2px rgb(91 46 229 / 10%);
+  background: var(--paper-warm);
+  color: var(--ink);
+  box-shadow: none;
 }
 
 .hero-capabilities-wrap .hero-sub {
@@ -1481,8 +1480,8 @@ section {
 }
 
 .stack-chip:hover {
-  border-color: var(--violet);
-  background: var(--paper);
+  border-color: var(--line);
+  background: var(--paper-card);
 }
 
 .stack-chip .tech-mark {
@@ -1820,7 +1819,7 @@ section {
   align-items: end;
 }
 
-.contact-section .section-label {
+.contact-section .editorial-eyebrow {
   grid-column: 1 / -1;
 }
 
@@ -2209,14 +2208,14 @@ section {
 /* --- Bottom Nav & Footer --- */
 .footer {
   border-top: 1px solid var(--line);
-  padding: 36px 0 18px;
+  padding: 24px 0 12px;
   background: var(--paper);
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 .footer-top {
@@ -2251,10 +2250,10 @@ section {
   color: var(--violet);
 }
 
-.footer-copy .inline-icon {
+.footer-copy a > svg {
   flex: 0 0 auto;
   margin-top: 1px;
-  color: var(--violet);
+  color: var(--muted);
 }
 
 .footer-location {
@@ -2270,7 +2269,7 @@ section {
 
 .footer-location > svg {
   margin-top: 1px;
-  color: var(--violet);
+  color: var(--muted);
 }
 
 .footer-location-details {
@@ -2285,26 +2284,23 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--violet);
+  color: var(--body-text);
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
-.google-maps-mark {
-  display: block;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
+.footer-copy .footer-map-link > svg {
+  color: var(--muted);
 }
 
 .footer-group-title {
-  margin: 0 0 8px;
-  color: var(--violet);
+  margin: 0 0 5px;
+  color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -2314,9 +2310,9 @@ section {
 
 .footer-nav-list {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -2325,18 +2321,12 @@ section {
 .footer-nav-list a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 3px 0;
-  font-size: 0.9375rem;
+  padding: 2px 0;
+  font-size: 0.875rem;
   color: var(--body-text);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   transition: color 180ms ease-out;
-}
-
-.footer-nav-list svg {
-  flex: 0 0 auto;
-  color: var(--muted);
 }
 
 .footer-nav-list a:hover {
@@ -2344,15 +2334,11 @@ section {
   text-decoration: none;
 }
 
-.footer-nav-list a:hover svg {
-  color: var(--violet);
-}
-
 .footer-social-list {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -2362,10 +2348,10 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 3px 0;
+  padding: 2px 0;
   color: var(--body-text);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.35;
   transition: color 180ms ease-out;
 }
@@ -2384,12 +2370,12 @@ section {
 }
 
 .footer-bottom {
-  font-size: 0.8125rem;
+  font-size: 0.6875rem;
   color: var(--muted);
-  padding-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
-  letter-spacing: 0.02em;
-  text-align: center;
+  letter-spacing: 0;
+  text-align: right;
 }
 
 .footer-bottom .mono {
@@ -2511,16 +2497,16 @@ section {
   }
 
   .footer {
-    padding: 24px 0 14px;
+    padding: 18px 0 10px;
   }
 
   .footer-inner {
-    gap: 14px;
+    gap: 10px;
   }
 
   .footer-top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 10px;
   }
 
   .footer-brand {
@@ -2540,16 +2526,7 @@ section {
   .footer-nav {
     width: 100%;
     margin: 0;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-  }
-
-  .footer-group-title {
-    margin: 0 0 10px;
-  }
-
-  .footer-social-list {
-    gap: 4px;
+    padding: 0;
   }
 
   .footer-nav-list a,
@@ -2559,17 +2536,16 @@ section {
 
   .footer-social {
     width: 100%;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
+    padding: 0;
   }
 
   .footer-nav-list {
-    gap: 4px;
+    gap: 4px 14px;
   }
 
   .footer-bottom {
-    padding-top: 10px;
-    font-size: 0.75rem;
+    padding-top: 6px;
+    font-size: 0.6875rem;
   }
 }
 
@@ -3293,7 +3269,7 @@ section {
   margin-top: 56px;
 }
 
-.work-group-heading .section-label {
+.work-group-heading .editorial-eyebrow {
   margin-bottom: 8px;
 }
 
@@ -3317,6 +3293,7 @@ section {
 }
 
 .work-project-card {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -3325,6 +3302,23 @@ section {
   border-radius: 18px;
   background: var(--paper-card);
   transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.work-project-card-overlay-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.work-project-card-overlay-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.work-project-body a {
+  position: relative;
+  z-index: 2;
 }
 
 .work-project-card:hover {
@@ -4173,6 +4167,51 @@ section {
 }
 
 /* --- Service and offer cards --- */
+.service-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--body-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.editorial-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 0 16px;
+  color: var(--body-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.editorial-eyebrow::before {
+  width: 22px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--body-text);
+  content: '';
+}
+
+.service-eyebrow::before {
+  width: 22px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--body-text);
+  content: '';
+}
+
 .service-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4212,12 +4251,11 @@ section {
 
 .service-card-section-label {
   margin: 20px 0 0;
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--body-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: normal;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .service-card-deliverables {
@@ -4239,7 +4277,7 @@ section {
 }
 
 .service-card-deliverables .deliverable-check {
-  color: var(--violet);
+  color: var(--body-text);
 }
 
 .service-card-footer {
@@ -4257,18 +4295,24 @@ section {
   align-items: center;
   min-height: 44px;
   width: fit-content;
-  padding-top: 0;
+  padding: 0 16px;
   margin-top: 0;
   gap: 8px;
-  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
   font-weight: 600;
   text-decoration: none;
-  transition: color 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .service-card-link:hover,
 .service-card-link:focus-visible {
-  color: var(--violet);
+  border-color: #303036;
+  background: #303036;
+  color: var(--paper);
+  text-decoration: none;
 }
 
 .service-card-link span {
@@ -4290,11 +4334,6 @@ section {
 
 .service-stack:empty {
   display: none;
-}
-
-.service-card-tech-label {
-  margin-top: auto;
-  color: var(--violet);
 }
 
 .service-card > .service-card-mobile-icons {
@@ -4635,7 +4674,7 @@ section {
   background: var(--paper-card);
 }
 
-.home-cta-card .section-label {
+.home-cta-card .editorial-eyebrow {
   margin-bottom: 10px;
 }
 
@@ -4706,9 +4745,9 @@ section {
 
 @media (hover: hover) and (pointer: fine) {
   .interactive-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--violet);
-    box-shadow: 0 16px 40px rgba(16, 16, 20, 0.10);
+    transform: none;
+    border-color: var(--line);
+    box-shadow: none;
   }
 
   .hero-showcase-card-left:hover {
@@ -4740,16 +4779,16 @@ section {
   }
 
   .home-service-card.interactive-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(91, 46, 229, 0.42);
-    box-shadow: 0 20px 44px rgba(91, 46, 229, 0.12);
+    transform: none;
+    border-color: var(--line);
+    box-shadow: none;
   }
 
   .process-step.interactive-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(91, 46, 229, 0.42);
-    background: var(--paper);
-    box-shadow: 0 20px 44px rgba(91, 46, 229, 0.13);
+    transform: none;
+    border-color: var(--line);
+    background: var(--paper-card);
+    box-shadow: none;
   }
 }
 
@@ -5363,7 +5402,7 @@ h3 {
 
 .process-heading-accent {
   position: relative;
-  color: var(--violet);
+  color: inherit;
 }
 
 .process-heading-accent::after {
@@ -5373,7 +5412,7 @@ h3 {
   left: 0;
   height: 3px;
   border-radius: 999px;
-  background: rgba(91, 46, 229, 0.3);
+  background: var(--line);
   content: '';
 }
 
@@ -5419,7 +5458,7 @@ h3 {
   left: 24px;
   height: 2px;
   border-radius: 0 0 2px 2px;
-  background: rgba(91, 46, 229, 0.45);
+  background: var(--line);
   content: '';
 }
 
@@ -5436,11 +5475,11 @@ h3 {
   width: 36px;
   height: 36px;
   margin: 0;
-  border: 1px solid rgba(91, 46, 229, 0.34);
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--paper);
-  color: var(--violet);
-  box-shadow: 0 0 0 4px rgba(91, 46, 229, 0.055);
+  color: var(--ink);
+  box-shadow: none;
 }
 
 .process-step-label {
@@ -5449,7 +5488,7 @@ h3 {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: var(--violet);
+  color: var(--body-text);
 }
 
 .process-step h3 {
@@ -5485,10 +5524,6 @@ h3 {
 
 .service-card-scope {
   margin: 0;
-}
-
-.service-card .service-stack {
-  margin-top: 12px;
 }
 
 .service-card-deliverables {
@@ -5808,7 +5843,7 @@ h3 {
   max-width: 760px;
 }
 
-.about-intro-copy .section-label {
+.about-intro-copy .editorial-eyebrow {
   margin-bottom: 20px;
 }
 
@@ -6229,23 +6264,6 @@ h3 {
   min-width: 0;
 }
 
-.concept-detail-label,
-.concept-detail-stack-label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 4px 10px;
-  border: 1px solid rgb(91 46 229 / 20%);
-  border-radius: 999px;
-  background: rgb(91 46 229 / 7%);
-  color: var(--violet);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-
 .concept-detail-copy .work-product-detail-heading {
   gap: 8px;
   margin: 18px 0 14px;
@@ -6338,9 +6356,7 @@ h3 {
 
 .concept-detail-stack-label {
   min-height: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  margin-bottom: 0;
   font-size: 0.625rem;
 }
 
@@ -6520,19 +6536,7 @@ h3 {
 }
 
 .verified-detail-kicker {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 4px 10px;
-  border: 1px solid rgb(91 46 229 / 20%);
-  border-radius: 999px;
-  background: rgb(91 46 229 / 7%);
-  color: var(--violet);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
+  margin-bottom: 0;
 }
 
 .verified-detail-title-row {
@@ -6865,7 +6869,7 @@ p.section-label::after {
   display: none;
 }
 
-/* Use the same subtle ArixPro treatment for every content-card surface. */
+/* Keep shared card surfaces neutral and avoid decorative purple glow. */
 :is(
   .interactive-card,
   .work-project-card,
@@ -6879,6 +6883,6 @@ p.section-label::after {
   .work-detail-decision-card,
   .work-detail-pipeline-card
 ) {
-  border: 1px solid rgb(91 46 229 / 32%);
-  box-shadow: 0 0 0 2px rgb(91 46 229 / 4%), 0 8px 18px rgb(91 46 229 / 6%);
+  border-color: var(--line);
+  box-shadow: none;
 }

@@ -37,7 +37,7 @@ export default function About() {
         <div className="container">
           <div className="about-intro-grid">
             <div className="about-intro-copy">
-              <p className="section-label">About ArixPro</p>
+              <p className="editorial-eyebrow">About ArixPro</p>
               <h1 id="about-heading">Software shaped around the way you work.</h1>
               <p className="about-lede">
                 ArixPro is a small custom software studio in Lahore, Pakistan. We build web and mobile products, along with the APIs and data systems behind them.
@@ -87,7 +87,7 @@ export default function About() {
       <section className="section about-principles" aria-labelledby="about-principles-heading">
         <div className="container">
           <div className="about-section-heading">
-            <p className="section-label">How we think</p>
+            <p className="editorial-eyebrow">How we think</p>
             <h2 id="about-principles-heading">The decisions that shape a better build.</h2>
             <p>Our approach keeps the real use case in view through planning, implementation and handover.</p>
           </div>
@@ -108,7 +108,7 @@ export default function About() {
       <section className="section about-capabilities" aria-labelledby="about-capabilities-heading">
         <div className="container">
           <div className="about-section-heading">
-            <p className="section-label">What we build</p>
+            <p className="editorial-eyebrow">What we build</p>
             <h2 id="about-capabilities-heading">From product interface to the systems behind it.</h2>
             <p>We work across the layers needed to turn a business process into usable software.</p>
           </div>
@@ -127,7 +127,7 @@ export default function About() {
       <section className="section about-approach" aria-labelledby="about-approach-heading">
         <div className="container about-approach-grid">
           <div className="about-section-heading">
-            <p className="section-label">Working together</p>
+            <p className="editorial-eyebrow">Working together</p>
             <h2 id="about-approach-heading">A small studio, built around clear collaboration.</h2>
           </div>
           <div className="about-approach-copy">

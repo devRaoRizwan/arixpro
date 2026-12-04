@@ -11,7 +11,7 @@ import { ProjectArtifactImage } from '../components/ProjectArtifact'
 import StructuredData from '../components/StructuredData'
 import { services } from '../data/services'
 
-const HERO_WORDS = ['break', 'crash', 'drop', 'fail']
+const HERO_WORDS = ['break', 'crash', 'stall', 'bloat']
 const HERO_CAPABILITIES = ['Web platforms', 'Mobile apps', 'Backends', 'Data pipelines', 'Frontends', 'Chatbots', 'SEO']
 
 const techStackGroups = [
@@ -39,7 +39,7 @@ function TechStackGroups() {
     <div className="stack-groups">
       {techStackGroups.map((group) => (
         <div className="stack-group" key={group.name}>
-          <p className="section-label stack-group-label">{group.name}</p>
+          <p className="editorial-eyebrow stack-group-label">{group.name}</p>
           <div className="stack-group-chips">
             {group.technologies.map((technology) => (
               <span className="stack-chip" key={technology}>
@@ -59,14 +59,9 @@ function HeroWordRotator() {
   const [activeWord, setActiveWord] = useState('break')
   const [outgoingWord, setOutgoingWord] = useState<string | null>(null)
   const [incomingVisible, setIncomingVisible] = useState(false)
-  const [slotWidth, setSlotWidth] = useState<number | null>(null)
-  const measureRef = useRef<HTMLSpanElement>(null)
   const activeWordRef = useRef('break')
 
   useLayoutEffect(() => {
-    const measuredWidth = measureRef.current?.getBoundingClientRect().width
-    if (measuredWidth !== undefined) setSlotWidth(measuredWidth)
-
     if (!outgoingWord) return
 
     setIncomingVisible(false)
@@ -104,12 +99,10 @@ function HeroWordRotator() {
   }, [])
 
   return (
-    <span
-      className="hero-word-slot"
-      aria-hidden="true"
-      style={slotWidth === null ? undefined : { width: `${slotWidth}px` }}
-    >
-      <span className="hero-word-measure" ref={measureRef}>{activeWord}</span>
+    <span className="hero-word-slot" aria-hidden="true">
+      {HERO_WORDS.map((word) => (
+        <span className="hero-word-measure" key={word}>{word}</span>
+      ))}
       {outgoingWord && (
         <span className={`hero-word-outgoing${incomingVisible ? ' hero-word-exiting' : ''}`}>
           {outgoingWord}
@@ -252,6 +245,7 @@ export default function Home() {
           <Reveal>
             <SectionHeading
               label="Capabilities"
+              labelClassName="editorial-eyebrow"
               title="What we build"
               note="We build and connect the software businesses need, from data pipelines and APIs to full web products and mobile apps."
             />
@@ -287,7 +281,7 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <div className="section-heading">
-              <p className="section-label"><span>How We Work</span></p>
+              <p className="editorial-eyebrow">How We Work</p>
               <h2 id="process-heading">Fixed quote. <span className="process-heading-accent">Weekly proof.</span></h2>
               <p className="section-note">You review working software through a private staging link in the first week.</p>
             </div>
@@ -341,8 +335,9 @@ export default function Home() {
           <Reveal>
             <SectionHeading
               label="FAQ"
-              title="Questions clients usually ask"
-            />
+                labelClassName="editorial-eyebrow"
+                title="Questions clients usually ask"
+              />
             <div className="faq-list">
               {homeFaqs.map((faq, idx) => (
                 <div className="faq-item interactive-card" key={idx}>
@@ -380,7 +375,7 @@ export default function Home() {
         <div className="container">
           <div className="home-cta-card interactive-card">
             <div>
-              <p className="section-label">Start a project</p>
+              <p className="editorial-eyebrow">Start a project</p>
               <h2 id="home-cta-heading">Ready to scope your software?</h2>
               <p>Share a brief and get feasibility notes, a scope and one fixed quote before any code is written.</p>
             </div>

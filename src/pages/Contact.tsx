@@ -263,7 +263,7 @@ export default function Contact() {
     <section className="section contact-section" aria-labelledby="contact-heading">
       <div className="container">
         <div className="section-heading">
-          <p className="section-label">Start a Project</p>
+          <p className="editorial-eyebrow">Start a project</p>
           <h1 id="contact-heading">Tell us what you want to build</h1>
           <p className="section-note">
             Share what you are building. An engineer will review your brief and reply by email with clear next steps.

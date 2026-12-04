@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useSeo } from '../hooks/useSeo'
 import { services } from '../data/services'
-import InlineIcon, { TechMark } from '../components/InlineIcon'
+import InlineIcon from '../components/InlineIcon'
 import StructuredData from '../components/StructuredData'
 import { ArrowRight, FileCheck2, Mail, Workflow } from 'lucide-react'
 
@@ -53,7 +53,7 @@ export default function Services() {
       <section className="services-hero" aria-labelledby="services-page-title">
         <div className="container">
           <div className="section-heading">
-            <p className="section-label">Engineering Capabilities</p>
+            <p className="service-eyebrow">Services</p>
             <h1 id="services-page-title">What we engineer &amp; deliver</h1>
             <p className="section-note">
               From backends and data pipelines to full-stack platforms, mobile apps, frontends and chatbots, each service lists its scope and deliverables.
@@ -87,12 +87,8 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <p className="service-card-section-label service-card-tech-label">Technology</p>
-                  <div className="service-stack" role="list" aria-label={`${service.name} technology stack`}>
-                    {service.stack.map((technology) => <span className="stack-chip" role="listitem" key={technology}><TechMark label={technology} size={18} /></span>)}
-                  </div>
                   <div className="service-card-footer">
-                    <Link to={`/contact?service=${service.slug}`} className="service-card-link">
+                    <Link to={`/contact?service=${service.slug}`} className="service-card-link btn">
                       Discuss this service
                       <span aria-hidden="true">→</span>
                     </Link>
@@ -114,7 +110,7 @@ export default function Services() {
       <section className="section services-offers" aria-labelledby="services-offers-heading">
         <div className="container">
           <div className="section-heading">
-            <p className="section-label">Offers</p>
+            <p className="service-eyebrow">Getting started</p>
             <h2 id="services-offers-heading">Scoping options</h2>
           </div>
           <div className="offer-card-grid">

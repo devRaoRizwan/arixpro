@@ -3,12 +3,13 @@ interface SectionHeadingProps {
   title?: string
   note?: string
   number?: string
+  labelClassName?: string
 }
 
-export default function SectionHeading({ label, title, note }: SectionHeadingProps) {
+export default function SectionHeading({ label, title, note, labelClassName = 'section-label' }: SectionHeadingProps) {
   return (
     <div className="section-heading">
-      <p className="section-label">
+      <p className={labelClassName}>
         <span>{label}</span>
       </p>
       {title && <h2>{title}</h2>}

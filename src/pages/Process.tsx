@@ -79,7 +79,7 @@ export default function Process() {
       <section className="section section-dots process-page" aria-labelledby="process-heading">
         <div className="container">
           <div className="section-heading">
-            <p className="section-label">Process</p>
+            <p className="editorial-eyebrow">Process</p>
             <h1 id="process-heading">Fixed quote. Weekly proof.</h1>
             <p
               className="section-note"
@@ -139,7 +139,7 @@ export default function Process() {
       <section className="section process-faq" aria-labelledby="faq-heading">
         <div className="container">
           <div className="section-heading">
-            <p className="section-label">Frequently Asked Questions</p>
+            <p className="editorial-eyebrow">Frequently asked questions</p>
             <h2 id="faq-heading">Common questions before starting</h2>
           </div>
 

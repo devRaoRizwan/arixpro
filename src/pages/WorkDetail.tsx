@@ -74,7 +74,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
 
           <div className="verified-detail-hero">
             <div className="verified-detail-copy">
-              <span className="verified-detail-kicker">ArixPro product</span>
+              <span className="editorial-eyebrow verified-detail-kicker">ArixPro product</span>
               <div className="verified-detail-title-row">
                 <div>
                   <h1 className="product-page-title">{project.name}</h1>
@@ -111,7 +111,7 @@ function WorkDetailView({ project, projectIndex }: WorkDetailViewProps) {
 
           <section className="verified-tech-panel" aria-labelledby="tech-heading">
             <div>
-              <span className="verified-detail-kicker">Built with</span>
+              <span className="editorial-eyebrow verified-detail-kicker">Built with</span>
               <h2 id="tech-heading">Technology stack</h2>
             </div>
             <div className="verified-tech-list">
