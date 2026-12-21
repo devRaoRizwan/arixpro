@@ -52,7 +52,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'bell', label: 'Reminders scheduled', value: 'Day before and 2 hours before' },
     ],
     title: 'MediQueue | Clinic Appointment System | ArixPro',
-    service: 'web-platforms-full-stack',
+    service: 'service-platforms',
     whatItIs: 'One system for a clinic’s doctors, schedules and patient bookings. Patients book online, reminder records are created with each booking, and the front desk runs the day from a single queue screen.',
     problemParagraphs: [
       'Appointment slots need to stay consistent with each doctor’s schedule and must not be booked twice.',
@@ -93,7 +93,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'shield', label: 'Proof', value: 'Photo and signature saved' },
     ],
     title: 'FleetPulse | Fleet Tracking Platform | ArixPro',
-    service: 'mobile-apps',
+    service: 'service-mobile',
     whatItIs: 'A dispatcher view for vehicles and deliveries, with route replay and a public tracking page for each delivery. The demo simulates driver movement along recorded Lahore routes.',
     problemParagraphs: [
       'Dispatchers need a current view of vehicle positions, delivery assignments and status changes.',
@@ -133,7 +133,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'receipt', label: 'One running bill', value: 'Orders join the same session' },
     ],
     title: 'TableStack | QR Ordering for Restaurants | ArixPro',
-    service: 'web-platforms-full-stack',
+    service: 'service-platforms',
     whatItIs: 'Guests open a table link to browse a menu and place an order. Orders for the same sitting share one bill, while the kitchen display shows item states and elapsed time.',
     problemParagraphs: [
       'Guests need to browse the menu and place an order from their table without installing an app.',
@@ -174,7 +174,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'tag', label: 'Clean prices', value: 'Lakh, crore, Marla normalised' },
     ],
     title: 'EstateGrid | Property Listing Aggregation | ArixPro',
-    service: 'web-scraping-crawling',
+    service: 'service-automation',
     whatItIs: 'A property search demo that collects listings from two local fixture portals, normalizes their formats and merges likely duplicates into one searchable index.',
     problemParagraphs: [
       'Listings from different sources use inconsistent formats for prices, areas and property details.',
@@ -215,7 +215,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'badge', label: 'Verifiable proof', value: 'Certificate code anyone can check' },
     ],
     title: 'LearnLoop | Online Course Platform | ArixPro',
-    service: 'web-platforms-full-stack',
+    service: 'service-platforms',
     whatItIs: 'A course platform demo that records lesson and quiz activity, computes progress from those events and issues a verifiable PDF certificate after completion.',
     problemParagraphs: [
       'Course progress needs to reflect recorded lesson activity and quiz attempts.',
@@ -255,7 +255,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'repeat', label: 'Recurring invoices', value: 'Next invoice generated for you' },
     ],
     title: 'InvoiceNest | Invoicing for Small Businesses | ArixPro',
-    service: 'custom-backend-apis',
+    service: 'service-backend',
     whatItIs: 'An invoicing demo for recurring bills, recorded payments and a clear receivables view. Invoice states are calculated from payment records and due dates.',
     problemParagraphs: [
       'Invoice balances need to reflect part payments, remaining amounts and due dates.',
@@ -296,7 +296,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'file', label: 'Onboarding guide', value: 'Reading path in order' },
     ],
     title: 'RepoRadar | GitHub Repository Analysis | ArixPro',
-    service: 'custom-backend-apis',
+    service: 'service-backend',
     whatItIs: 'RepoRadar takes a public GitHub repository URL and returns an architecture map, code quality findings and an onboarding guide.',
     problemParagraphs: [
       'Joining an unfamiliar codebase means days of reading files before the first useful change. The structure, the risky modules and the right starting point are all hidden in the code.',
@@ -356,7 +356,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'map-pin', label: 'Live tracking', value: 'Track by order ID and phone' },
     ],
     title: 'TandoorLane | Food Ordering and Delivery | ArixPro',
-    service: 'web-platforms-full-stack',
+    service: 'service-platforms',
     whatItIs: 'TandoorLane is a complete ordering system with a menu, customisation, guest checkout and live order tracking.',
     problemParagraphs: [
       'Small fast-food restaurants take orders on phone calls and WhatsApp chats. Orders get missed, addresses get garbled, and nobody knows where a delivery actually is.',
@@ -416,7 +416,7 @@ export const arixProProducts: ArixProProduct[] = [
       { icon: 'package', label: 'Bulk orders', value: 'Instant quote, proof approved' },
     ],
     title: 'AwardNest | Custom Shields and Awards | ArixPro',
-    service: 'web-platforms-full-stack',
+    service: 'service-platforms',
     whatItIs: 'AwardNest is a catalog and configurator for shields, plaques, medals and desk plates.',
     problemParagraphs: [
       'Ordering custom shields usually means WhatsApp messages, no prices upfront, and hoping the engraving looks right when the box finally arrives.',

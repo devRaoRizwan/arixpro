@@ -1,7 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import InlineIcon, { TechMark } from '../components/InlineIcon'
+import {
+  ArrowRight,
+  Bot,
+  Globe,
+  LayoutDashboard,
+  MessageCircle,
+  Server,
+  Smartphone,
+  Workflow,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react'
+import { TechMark } from '../components/InlineIcon'
 import { useSeo } from '../hooks/useSeo'
 import { artifactProjects } from '../data/projects'
 import { homeFaqs } from '../data/faq'
@@ -12,26 +23,31 @@ import StructuredData from '../components/StructuredData'
 import { services } from '../data/services'
 
 const HERO_WORDS = ['break', 'crash', 'stall', 'bloat']
-const HERO_CAPABILITIES = ['Web platforms', 'Mobile apps', 'Backends', 'Data pipelines', 'Frontends', 'Chatbots', 'SEO']
+const HERO_CAPABILITIES = ['Websites', 'Web platforms', 'Mobile apps', 'Backends & APIs', 'Automation', 'Data pipelines', 'System rescue', 'AI assistants']
+
+const homeServiceIcons: Record<(typeof services)[number]['icon'], LucideIcon> = {
+  Globe,
+  LayoutDashboard,
+  Smartphone,
+  Server,
+  Bot,
+  Workflow,
+  Wrench,
+  MessageCircle,
+}
 
 const techStackGroups = [
   { name: 'Backend and APIs', technologies: ['Python', 'Django', 'FastAPI', 'Flask', 'PostgreSQL', 'MongoDB', 'Redis', 'Celery', 'RabbitMQ', 'Docker', 'Stripe', 'JWT', 'Selenium', 'Playwright', 'BeautifulSoup'] },
   { name: 'Mobile Apps', technologies: ['Flutter', 'Dart', 'React Native', 'Swift', 'Kotlin', 'Java', 'Android', 'iOS', 'XML'] },
-  { name: 'Frontend', technologies: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite', 'WordPress'] },
+  { name: 'Web platform interfaces', technologies: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite', 'WordPress'] },
   { name: 'Chatbots and AI', technologies: ['OpenAI', 'LangChain', 'WhatsApp'] },
   { name: 'Cloud and DevOps', technologies: ['GitHub Actions', 'AWS', 'Cloudflare', 'Render', 'Vercel'] },
 ]
 
 const textOnlyTechnologies = new Set(['Java', 'OpenAI', 'AWS', 'Playwright', 'BeautifulSoup'])
-const homeServiceStacks: Record<string, string[]> = {
-  'mobile-apps': ['Flutter', 'React Native', 'Dart', 'Android', 'iOS'],
-  frontends: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite'],
-  chatbots: ['OpenAI', 'LangChain', 'WhatsApp'],
-}
 const homeServiceMarks: Record<string, string[]> = {
-  'mobile-apps': ['Flutter', 'Android', 'iOS'],
-  frontends: ['React', 'TypeScript'],
-  chatbots: ['LangChain', 'WhatsApp'],
+  'service-mobile': ['React', 'TypeScript', 'FastAPI'],
+  'service-chatbots': ['Python', 'FastAPI', 'WhatsApp'],
 }
 
 function TechStackGroups() {
@@ -151,7 +167,7 @@ function HeroCapabilities() {
         ))}
       </div>
       <p className="hero-sub">Scoped over email, one fixed quote, code fully yours.</p>
-      <p className="visually-hidden">Web platforms, mobile apps, backends, data pipelines, frontends, chatbots and SEO.</p>
+      <p className="visually-hidden">Websites, web platforms, mobile apps, backend APIs, automation, data pipelines, system rescue, and AI assistants.</p>
     </div>
   )
 }
@@ -247,12 +263,12 @@ export default function Home() {
               label="Capabilities"
               labelClassName="editorial-eyebrow"
               title="What we build"
-              note="We build and connect the software businesses need, from data pipelines and APIs to full web products and mobile apps."
+              note="We build websites, web platforms, mobile apps, backends, automation, data pipelines, and AI assistants."
             />
             <div className="home-service-grid">
               {services.map((service) => {
                 const marks = homeServiceMarks[service.slug]
-                const technologies = service.stack.length ? service.stack : homeServiceStacks[service.slug] ?? []
+                const ServiceIcon = homeServiceIcons[service.icon]
                 return (
                   <article className="home-service-card interactive-card" key={service.slug}>
                     {marks ? (
@@ -260,12 +276,12 @@ export default function Home() {
                         {marks.map((technology) => <TechMark label={technology} size={26} key={technology} />)}
                       </div>
                     ) : (
-                      <InlineIcon category="ui" name={{ Bot: 'bot', Workflow: 'workflow', Server: 'server', Layers: 'layers', Globe: 'globe', Zap: 'gauge' }[service.icon]} size={26} className="home-service-icon" />
+                      <ServiceIcon size={26} strokeWidth={1.8} className="home-service-icon" aria-hidden="true" />
                     )}
                     <h3>{service.name}</h3>
-                    <p>{service.displayDescription ?? service.outcome}</p>
+                    <p>{service.outcome}</p>
                     <div className="service-stack" aria-label={`${service.name} technology stack`}>
-                      {technologies.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
+                      {service.stack.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
                     </div>
                     <p className="capability-row-closing">Fixed quote after a 3-day scope.</p>
                   </article>

@@ -16,6 +16,13 @@ interface FormErrors {
 const intentOptions = ['Discuss an idea', ...services.map((service) => service.name), 'Build something new', 'Fix or scale an existing system', 'Backend audit', 'Something else'];
 const timelineOptions = ['As soon as possible', 'Within a month', '1–3 months', 'No fixed deadline'];
 const budgetOptions = ['Not sure yet', 'Under $2,500', '$2,500 – $4,500', '$4,500 – $10,000', 'Over $10,000'];
+const serviceSlugAliases: Record<string, string> = {
+  'full-stack-apps': 'service-platforms',
+  'web-platforms-full-stack': 'service-platforms',
+};
+
+const resolveServiceSlug = (slug: string | null) => slug ? serviceSlugAliases[slug] ?? slug : null;
+
 export default function Contact() {
   useSeo({
     title: 'Start a Project | Email First Custom Software | ArixPro',
@@ -26,13 +33,11 @@ export default function Contact() {
   const [searchParams] = useSearchParams();
 
   const [intent, setIntent] = useState(() => {
-    const serviceSlug = searchParams.get('service');
-    const resolvedSlug = serviceSlug === 'full-stack-apps' ? 'web-platforms-full-stack' : serviceSlug;
+    const resolvedSlug = resolveServiceSlug(searchParams.get('service'));
     return services.find((service) => service.slug === resolvedSlug)?.name ?? '';
   });
   const [requirements, setRequirements] = useState(() => {
-    const serviceSlug = searchParams.get('service');
-    const resolvedSlug = serviceSlug === 'full-stack-apps' ? 'web-platforms-full-stack' : serviceSlug;
+    const resolvedSlug = resolveServiceSlug(searchParams.get('service'));
     const matched = services.find((service) => service.slug === resolvedSlug);
     return matched ? `I want to scope a project: ${matched.name}.` : '';
   });
