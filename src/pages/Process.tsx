@@ -93,7 +93,7 @@ export default function Process() {
 
   useSeo({
     title: 'How Projects Work | ArixPro',
-    description: 'A clear process from project brief and scope to staging and handover.',
+    description: 'See how ArixPro scopes a software project, agrees a fixed quote, shares staging updates and hands over code and documentation.',
     canonical: 'https://arixpro.com/process',
   })
 

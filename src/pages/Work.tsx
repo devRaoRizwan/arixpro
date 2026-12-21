@@ -6,8 +6,8 @@ import { PortfolioProjectCard } from '../components/ProjectArtifact';
 
 export default function Work() {
   useSeo({
-    title: 'Our Work | Live Products | ArixPro',
-    description: 'Explore ArixPro products and anonymized client work, from job aggregation and website audits to fleet tracking, online ordering, property search, learning and invoicing.',
+    title: 'Custom Software Portfolio | ArixPro',
+    description: 'Explore software products and systems built by ArixPro, from web platforms and automation to mobile apps and business tools.',
     canonical: `${site.url}/work`,
   });
 

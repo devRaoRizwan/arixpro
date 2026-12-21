@@ -124,8 +124,8 @@ const includedServices = [
 
 export default function Services() {
   useSeo({
-    title: 'Custom Software Services | Web, SaaS, Mobile & Automation | ArixPro',
-    description: 'ArixPro designs and builds custom websites, web platforms, mobile apps, APIs, automations, data pipelines, and chatbots.',
+    title: 'Custom Software Services | Web, Mobile & SaaS | ArixPro',
+    description: 'Plan and build custom websites, web platforms, mobile apps, APIs, data pipelines, automation and AI assistants with ArixPro.',
     canonical: 'https://arixpro.com/services',
   })
 
