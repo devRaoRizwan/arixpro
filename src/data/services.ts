@@ -176,3 +176,133 @@ export const services: Service[] = [
     relatedLabel: 'Contact us',
   },
 ];
+
+export interface HomeServiceTech {
+  icon: string;
+  label: string;
+}
+
+export interface HomeService {
+  slug: string;
+  anchor: string;
+  name: string;
+  icon: Service['icon'];
+  description: string;
+  imageAlt: string;
+  tech: [HomeServiceTech, HomeServiceTech, HomeServiceTech, HomeServiceTech];
+}
+
+export const homeServices: HomeService[] = [
+  {
+    slug: 'service-websites',
+    anchor: 'websites',
+    name: 'Websites and Online Presence',
+    icon: 'Globe',
+    description: 'Fast credible website that turns visitors into enquiries.',
+    imageAlt: 'Website interface design displayed across desktop and mobile screens',
+    tech: [
+      { icon: 'wordpress', label: 'WordPress' },
+      { icon: 'react', label: 'React' },
+      { icon: 'tailwind-css', label: 'Tailwind CSS' },
+      { icon: 'cloudflare', label: 'Cloudflare' },
+    ],
+  },
+  {
+    slug: 'service-platforms',
+    anchor: 'platforms',
+    name: 'Full-Stack Web Platforms',
+    icon: 'LayoutDashboard',
+    description: 'Complete web product for users, orders and daily operations.',
+    imageAlt: 'Web application dashboard shown on a desktop screen',
+    tech: [
+      { icon: 'react', label: 'React' },
+      { icon: 'typescript', label: 'TypeScript' },
+      { icon: 'fastapi', label: 'FastAPI' },
+      { icon: 'postgresql', label: 'PostgreSQL' },
+    ],
+  },
+  {
+    slug: 'service-mobile',
+    anchor: 'mobile',
+    name: 'Mobile Apps',
+    icon: 'Smartphone',
+    description: 'App customers or staff keep on home screen.',
+    imageAlt: 'Mobile application screens presented on a smartphone',
+    tech: [
+      { icon: 'flutter', label: 'Flutter' },
+      { icon: 'dart', label: 'Dart' },
+      { icon: 'android', label: 'Android' },
+      { icon: 'ios', label: 'iOS' },
+    ],
+  },
+  {
+    slug: 'service-backend',
+    anchor: 'backend',
+    name: 'Backend Architecture and REST APIs',
+    icon: 'Server',
+    description: 'Reliable backend, documented and secure.',
+    imageAlt: 'Backend architecture diagram connecting an application to its data',
+    tech: [
+      { icon: 'python', label: 'Python' },
+      { icon: 'fastapi', label: 'FastAPI' },
+      { icon: 'django', label: 'Django' },
+      { icon: 'postgresql', label: 'PostgreSQL' },
+    ],
+  },
+  {
+    slug: 'service-automation',
+    anchor: 'automation',
+    name: 'Automation and Web Scraping',
+    icon: 'Bot',
+    description: 'Less manual copying, clean data on schedule.',
+    imageAlt: 'Automated web data collection and processing workflow',
+    tech: [
+      { icon: 'python', label: 'Python' },
+      { icon: 'selenium', label: 'Selenium' },
+      { icon: 'celery', label: 'Celery' },
+      { icon: 'redis', label: 'Redis' },
+    ],
+  },
+  {
+    slug: 'service-pipelines',
+    anchor: 'pipelines',
+    name: 'Data and Event Pipelines',
+    icon: 'Workflow',
+    description: 'Data moving cleanly between tools.',
+    imageAlt: 'Data pipeline showing information moving through connected stages',
+    tech: [
+      { icon: 'celery', label: 'Celery' },
+      { icon: 'rabbitmq', label: 'RabbitMQ' },
+      { icon: 'redis', label: 'Redis' },
+      { icon: 'docker', label: 'Docker' },
+    ],
+  },
+  {
+    slug: 'service-rescue',
+    anchor: 'rescue',
+    name: 'System Optimization and Code Rescue',
+    icon: 'Wrench',
+    description: 'Faster, stable system you can build on again.',
+    imageAlt: 'Software maintenance and diagnostics workspace',
+    tech: [
+      { icon: 'docker', label: 'Docker' },
+      { icon: 'githubactions', label: 'GitHub Actions' },
+      { icon: 'postgresql', label: 'PostgreSQL' },
+      { icon: 'redis', label: 'Redis' },
+    ],
+  },
+  {
+    slug: 'service-chatbots',
+    anchor: 'chatbots',
+    name: 'AI Chatbots and Assistants',
+    icon: 'MessageCircle',
+    description: 'Answers from your content, human handoff when needed.',
+    imageAlt: 'Conversational interface illustrating a chatbot exchange',
+    tech: [
+      { icon: 'python', label: 'Python' },
+      { icon: 'langchain', label: 'LangChain' },
+      { icon: 'fastapi', label: 'FastAPI' },
+      { icon: 'whatsapp', label: 'WhatsApp' },
+    ],
+  },
+];

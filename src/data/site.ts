@@ -6,7 +6,7 @@ export const site = {
   url: 'https://arixpro.com',
   nav: [
     { label: 'Services', path: '/services' },
-    { label: 'Work', path: '/work' },
+    { label: 'Portfolio', path: '/work' },
     { label: 'Process', path: '/process' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },

@@ -63,7 +63,7 @@ export default function Navbar() {
             </ul>
           </nav>
           <Link to="/contact" className="btn btn-primary navbar-cta">
-            Start a project <ArrowRight size={16} className="btn-arrow" />
+            Let's talk <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
           </Link>
           <button
             type="button"

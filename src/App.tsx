@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import FloatingPortfolioButton from './components/FloatingPortfolioButton'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Work from './pages/Work'
@@ -16,11 +17,18 @@ interface AppProps {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname])
+  }, [pathname, hash])
 
   return null
 }
@@ -46,6 +54,7 @@ export default function App({ url }: AppProps) {
         </Routes>
       </main>
       <Footer />
+      <FloatingPortfolioButton />
     </RouterComponent>
   )
 }

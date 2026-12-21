@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 
 interface LogoProps {
   animated?: boolean
@@ -6,8 +6,8 @@ interface LogoProps {
 }
 
 export default function Logo({ isFooter = false }: LogoProps) {
-  return (
-    <Link to="/" className="logo" aria-label="ArixPro home">
+  const content = (
+    <>
       <img
         src="/brand/arixpro-sign.png"
         alt={isFooter ? '' : 'ArixPro'}
@@ -17,6 +17,25 @@ export default function Logo({ isFooter = false }: LogoProps) {
       <span className="logo-wordmark">
         Arix<span className="pro">Pro</span>
       </span>
-    </Link>
+    </>
+  )
+
+  if (isFooter) {
+    return (
+      <Link to="/" className="logo" aria-label="ArixPro home">
+        {content}
+      </Link>
+    )
+  }
+
+  return (
+    <NavLink
+      to="/"
+      end
+      className={({ isActive }) => (isActive ? 'logo is-active' : 'logo')}
+      aria-label="ArixPro home"
+    >
+      {content}
+    </NavLink>
   )
 }

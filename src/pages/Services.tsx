@@ -229,10 +229,11 @@ export default function Services() {
           <div className="services-rows">
             {services.map((service, index) => {
               const Icon = serviceIcons[service.icon]
+              const anchorId = service.slug.replace(/^service-/, '')
               return (
                 <Reveal delay={Math.min(index * 45, 315)} key={service.slug}>
                   <article
-                    id={service.slug}
+                    id={anchorId}
                     className={`service-row${index % 2 === 1 ? ' service-row-image-left' : ''}`}
                     style={{ '--service-accent': service.accent } as CSSProperties}
                   >

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
+  ArrowUpRight,
   Bot,
   Globe,
   LayoutDashboard,
@@ -12,7 +13,7 @@ import {
   Wrench,
   type LucideIcon,
 } from 'lucide-react'
-import { TechMark } from '../components/InlineIcon'
+import InlineIcon from '../components/InlineIcon'
 import { useSeo } from '../hooks/useSeo'
 import { artifactProjects } from '../data/projects'
 import { homeFaqs } from '../data/faq'
@@ -20,12 +21,21 @@ import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import { ProjectArtifactImage } from '../components/ProjectArtifact'
 import StructuredData from '../components/StructuredData'
-import { services } from '../data/services'
+import { homeServices, type HomeService } from '../data/services'
 
 const HERO_WORDS = ['break', 'crash', 'stall', 'bloat']
-const HERO_CAPABILITIES = ['Websites', 'Web platforms', 'Mobile apps', 'Backends & APIs', 'Automation', 'Data pipelines', 'System rescue', 'AI assistants']
+const HERO_CAPABILITIES: { label: string; anchor: string; icon: LucideIcon }[] = [
+  { label: 'Websites', anchor: 'websites', icon: Globe },
+  { label: 'Web platforms', anchor: 'platforms', icon: LayoutDashboard },
+  { label: 'Mobile apps', anchor: 'mobile', icon: Smartphone },
+  { label: 'Backends & APIs', anchor: 'backend', icon: Server },
+  { label: 'Automation', anchor: 'automation', icon: Bot },
+  { label: 'Data pipelines', anchor: 'pipelines', icon: Workflow },
+  { label: 'System rescue', anchor: 'rescue', icon: Wrench },
+  { label: 'AI assistants', anchor: 'chatbots', icon: MessageCircle },
+]
 
-const homeServiceIcons: Record<(typeof services)[number]['icon'], LucideIcon> = {
+const homeServiceIcons: Record<HomeService['icon'], LucideIcon> = {
   Globe,
   LayoutDashboard,
   Smartphone,
@@ -36,60 +46,67 @@ const homeServiceIcons: Record<(typeof services)[number]['icon'], LucideIcon> = 
   MessageCircle,
 }
 
-const techStackGroups = [
-  { name: 'Backend and APIs', technologies: ['Python', 'Django', 'FastAPI', 'Flask', 'PostgreSQL', 'MongoDB', 'Redis', 'Celery', 'RabbitMQ', 'Docker', 'Stripe', 'JWT', 'Selenium', 'Playwright', 'BeautifulSoup'] },
-  { name: 'Mobile Apps', technologies: ['Flutter', 'Dart', 'React Native', 'Swift', 'Kotlin', 'Java', 'Android', 'iOS', 'XML'] },
-  { name: 'Web platform interfaces', technologies: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite', 'WordPress'] },
-  { name: 'Chatbots and AI', technologies: ['OpenAI', 'LangChain', 'WhatsApp'] },
-  { name: 'Cloud and DevOps', technologies: ['GitHub Actions', 'AWS', 'Cloudflare', 'Render', 'Vercel'] },
-]
-
-const textOnlyTechnologies = new Set(['Java', 'OpenAI', 'AWS', 'Playwright', 'BeautifulSoup'])
-const homeServiceMarks: Record<string, string[]> = {
-  'service-mobile': ['React', 'TypeScript', 'FastAPI'],
-  'service-chatbots': ['Python', 'FastAPI', 'WhatsApp'],
-}
-
-function TechStackGroups() {
-  return (
-    <div className="stack-groups">
-      {techStackGroups.map((group) => (
-        <div className="stack-group" key={group.name}>
-          <p className="editorial-eyebrow stack-group-label">{group.name}</p>
-          <div className="stack-group-chips">
-            {group.technologies.map((technology) => (
-              <span className="stack-chip" key={technology}>
-                {textOnlyTechnologies.has(technology)
-                  ? <span className="tech-mark"><span>{technology}</span></span>
-                  : <TechMark label={technology} size={18} />}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
+const BUILT_WITH_TECHS = [
+  { name: 'python', label: 'Python' },
+  { name: 'django', label: 'Django' },
+  { name: 'fastapi', label: 'FastAPI' },
+  { name: 'postgresql', label: 'PostgreSQL' },
+  { name: 'redis', label: 'Redis' },
+  { name: 'docker', label: 'Docker' },
+  { name: 'react', label: 'React' },
+  { name: 'typescript', label: 'TypeScript' },
+  { name: 'tailwind-css', label: 'Tailwind CSS' },
+  { name: 'stripe', label: 'Stripe' },
+  { name: 'whatsapp', label: 'WhatsApp' },
+  { name: 'wordpress', label: 'WordPress' },
+  { name: 'cloudflare', label: 'Cloudflare' },
+  { name: 'github', label: 'GitHub' },
+] as const
 
 function HeroWordRotator() {
   const [activeWord, setActiveWord] = useState('break')
   const [outgoingWord, setOutgoingWord] = useState<string | null>(null)
-  const [incomingVisible, setIncomingVisible] = useState(false)
+  const [incomingVisible, setIncomingVisible] = useState(true)
+  const [slotWidth, setSlotWidth] = useState<number | null>(null)
+  const measureRef = useRef<HTMLSpanElement>(null)
   const activeWordRef = useRef('break')
 
   useLayoutEffect(() => {
+    const updateWidth = () => {
+      const measuredWidth = measureRef.current?.getBoundingClientRect().width
+      if (measuredWidth !== undefined && measuredWidth > 0) {
+        setSlotWidth(measuredWidth)
+      }
+    }
+
+    updateWidth()
+    window.addEventListener('resize', updateWidth)
+    let cancelled = false
+    document.fonts?.ready.then(() => {
+      if (!cancelled) updateWidth()
+    })
+
+    return () => {
+      cancelled = true
+      window.removeEventListener('resize', updateWidth)
+    }
+  }, [activeWord])
+
+  useEffect(() => {
     if (!outgoingWord) return
 
-    setIncomingVisible(false)
-    const animationFrame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => setIncomingVisible(true))
+    let frameTwo = 0
+    const frameOne = window.requestAnimationFrame(() => {
+      frameTwo = window.requestAnimationFrame(() => setIncomingVisible(true))
     })
-    const transitionTimeout = window.setTimeout(() => setOutgoingWord(null), 200)
+    const transitionTimeout = window.setTimeout(() => setOutgoingWord(null), 220)
+
     return () => {
-      window.cancelAnimationFrame(animationFrame)
+      window.cancelAnimationFrame(frameOne)
+      if (frameTwo) window.cancelAnimationFrame(frameTwo)
       window.clearTimeout(transitionTimeout)
     }
-  }, [activeWord, outgoingWord])
+  }, [outgoingWord])
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -101,6 +118,7 @@ function HeroWordRotator() {
       interval = window.setInterval(() => {
         const currentWord = activeWordRef.current
         const nextWord = HERO_WORDS[(HERO_WORDS.indexOf(currentWord) + 1) % HERO_WORDS.length]
+        setIncomingVisible(false)
         setOutgoingWord(currentWord)
         activeWordRef.current = nextWord
         setActiveWord(nextWord)
@@ -115,10 +133,12 @@ function HeroWordRotator() {
   }, [])
 
   return (
-    <span className="hero-word-slot" aria-hidden="true">
-      {HERO_WORDS.map((word) => (
-        <span className="hero-word-measure" key={word}>{word}</span>
-      ))}
+    <span
+      className="hero-word-slot"
+      aria-hidden="true"
+      style={slotWidth === null ? undefined : { width: `${slotWidth}px` }}
+    >
+      <span className="hero-word-measure" ref={measureRef}>{activeWord}</span>
       {outgoingWord && (
         <span className={`hero-word-outgoing${incomingVisible ? ' hero-word-exiting' : ''}`}>
           {outgoingWord}
@@ -132,42 +152,21 @@ function HeroWordRotator() {
 }
 
 function HeroCapabilities() {
-  const [activeCapability, setActiveCapability] = useState(0)
-
-  useEffect(() => {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let interval: number | undefined
-    const syncMotionPreference = () => {
-      if (interval !== undefined) window.clearInterval(interval)
-      interval = undefined
-      if (motionPreference.matches) return
-      interval = window.setInterval(() => {
-        setActiveCapability((current) => (current + 1) % HERO_CAPABILITIES.length)
-      }, 1400)
-    }
-    syncMotionPreference()
-    motionPreference.addEventListener('change', syncMotionPreference)
-    return () => {
-      if (interval !== undefined) window.clearInterval(interval)
-      motionPreference.removeEventListener('change', syncMotionPreference)
-    }
-  }, [])
-
   return (
     <div className="hero-capabilities-wrap">
       <div className="hero-capabilities" role="list" aria-label="Software services">
-        {HERO_CAPABILITIES.map((capability, index) => (
-          <span
-            className={`hero-capability-chip${index === activeCapability ? ' is-highlighted' : ''}`}
+        {HERO_CAPABILITIES.map(({ label, anchor, icon: Icon }) => (
+          <Link
+            to={`/services#${anchor}`}
+            className="hero-capability-chip"
             role="listitem"
-            key={capability}
+            key={anchor}
           >
-            {capability}
-          </span>
+            <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+            <span>{label}</span>
+          </Link>
         ))}
       </div>
-      <p className="hero-sub">Scoped over email, one fixed quote, code fully yours.</p>
-      <p className="visually-hidden">Websites, web platforms, mobile apps, backend APIs, automation, data pipelines, system rescue, and AI assistants.</p>
     </div>
   )
 }
@@ -207,25 +206,23 @@ export default function Home() {
               <span className="visually-hidden">Custom software that does not break when you grow.</span>
             </h1>
             <HeroCapabilities />
-            <div className="hero-actions">
-              <Link to="/work" className="btn btn-primary">
-                See our work
-                <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
-              </Link>
-            </div>
           </div>
         </div>
 
         <div className="container hero-showcase-container">
           <div className="hero-showcase" role="group" aria-label="ArixPro products">
             {artifactProjects.map((project, index) => (
-              <article
+              <Link
+                to={`/work/${project.slug}`}
                 className={`hero-showcase-card${index === 1 ? ' hero-showcase-card-middle' : index === 0 ? ' hero-showcase-card-left' : ' hero-showcase-card-right'}`}
                 key={project.slug}
                 aria-label={project.name}
               >
                 <ProjectArtifactImage project={project} variant="detail" loading={index === 0 ? 'eager' : 'lazy'} />
-              </article>
+                <span className="hero-showcase-arrow" aria-hidden="true">
+                  <ArrowUpRight size={16} strokeWidth={2.1} />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
@@ -259,32 +256,54 @@ export default function Home() {
       <section className="section section-capabilities" id="services" aria-labelledby="services-heading">
         <div className="container">
           <Reveal>
-            <SectionHeading
-              label="Capabilities"
-              labelClassName="editorial-eyebrow"
-              title="What we build"
-              note="We build websites, web platforms, mobile apps, backends, automation, data pipelines, and AI assistants."
-            />
+            <header className="home-services-header">
+              <div>
+                <p className="home-services-eyebrow">CAPABILITIES</p>
+                <h2 id="services-heading" className="home-services-title">What we build</h2>
+              </div>
+              <Link to="/services" className="home-services-all-link">
+                <span>All services</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </header>
             <div className="home-service-grid">
-              {services.map((service) => {
-                const marks = homeServiceMarks[service.slug]
+              {homeServices.map((service, index) => {
                 const ServiceIcon = homeServiceIcons[service.icon]
                 return (
-                  <article className="home-service-card interactive-card" key={service.slug}>
-                    {marks ? (
-                      <div className="home-service-marks" role="img" aria-label={`${service.name} technologies: ${marks.join(', ')}`}>
-                        {marks.map((technology) => <TechMark label={technology} size={26} key={technology} />)}
-                      </div>
-                    ) : (
-                      <ServiceIcon size={26} strokeWidth={1.8} className="home-service-icon" aria-hidden="true" />
-                    )}
-                    <h3>{service.name}</h3>
-                    <p>{service.outcome}</p>
-                    <div className="service-stack" aria-label={`${service.name} technology stack`}>
-                      {service.stack.map((technology) => <span className="stack-chip" key={technology}><TechMark label={technology} size={18} /></span>)}
+                  <Link
+                    to={`/services#${service.anchor}`}
+                    className="home-service-card"
+                    key={service.slug}
+                  >
+                    <div className="home-service-media">
+                      <img
+                        src={`/services/images/${service.slug}.jpeg`}
+                        alt={service.imageAlt}
+                        className="home-service-image"
+                        width={1280}
+                        height={800}
+                        loading={index < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
                     </div>
-                    <p className="capability-row-closing">Fixed quote after a 3-day scope.</p>
-                  </article>
+                    <div className="home-service-body">
+                      <div className="home-service-title-row">
+                        <span className="home-service-icon-badge" aria-hidden="true">
+                          <ServiceIcon size={24} strokeWidth={1.8} />
+                        </span>
+                        <h3 className="home-service-title">{service.name}</h3>
+                      </div>
+                      <p className="home-service-desc">{service.description}</p>
+                      <div className="home-service-tech-pills" aria-label={`${service.name} technologies`}>
+                        {service.tech.map((item) => (
+                          <span className="home-service-tech-pill" key={item.icon}>
+                            <InlineIcon category="tech" name={item.icon} size={18} />
+                            <span>{item.label}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Link>
                 )
               })}
             </div>
@@ -336,11 +355,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section stack-section" aria-labelledby="stack-heading">
+      <section className="built-with-section" aria-labelledby="built-with-label">
         <div className="container">
-          <div className="stack-block">
-            <div className="stack-block-heading"><h2 id="stack-heading">Our Tech Stack</h2></div>
-            <TechStackGroups />
+          <div className="built-with-strip">
+            <p id="built-with-label" className="built-with-label">BUILT WITH</p>
+            <div className="built-with-logos" role="list" aria-label="Core technologies">
+              {BUILT_WITH_TECHS.map(({ name, label }) => (
+                <div className="built-with-item" role="listitem" key={name}>
+                  <InlineIcon category="tech" name={name} size={28} />
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -391,12 +417,11 @@ export default function Home() {
         <div className="container">
           <div className="home-cta-card interactive-card">
             <div>
-              <p className="editorial-eyebrow">Start a project</p>
               <h2 id="home-cta-heading">Ready to scope your software?</h2>
               <p>Share a brief and get feasibility notes, a scope and one fixed quote before any code is written.</p>
             </div>
             <Link to="/contact" className="btn btn-primary">
-              Contact <ArrowRight size={16} aria-hidden="true" />
+              Let's talk <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
