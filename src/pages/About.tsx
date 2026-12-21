@@ -1,12 +1,13 @@
 import {
   ArrowRight,
+  ChevronLeft,
   ChevronRight,
   Database,
   Search,
   Workflow,
 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
-import type { KeyboardEvent, FocusEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo';
 
@@ -50,7 +51,7 @@ export default function About() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const selectedMember = teamMembers[selectedIndex];
 
   useSeo({
@@ -77,12 +78,12 @@ export default function About() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || paused || focused) return;
+    if (reducedMotion || paused) return;
     const interval = window.setInterval(() => {
       selectMember((selectedIndex + 1) % teamMembers.length);
     }, 3500);
     return () => window.clearInterval(interval);
-  }, [focused, paused, reducedMotion, selectedIndex, selectMember]);
+  }, [paused, reducedMotion, selectedIndex, selectMember]);
 
   const handleDialKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowLeft') {
@@ -94,21 +95,18 @@ export default function About() {
     }
   };
 
-  const handleFocus = () => setFocused(true);
-  const handleBlur = (event: FocusEvent<HTMLElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
-  };
-
   return (
     <div className="about-page">
       <section className="about-intro" aria-labelledby="about-heading">
         <div className="container">
-          <div className="about-hero-copy">
-            <p className="about-label">About ArixPro</p>
-            <h1 id="about-heading">Software shaped around the way you work.</h1>
-            <p className="about-lede">
-              ArixPro is a small custom software studio in Lahore, Pakistan. We build web and mobile products, along with the APIs and data systems behind them.
-            </p>
+          <div className="about-hero-grid">
+            <div className="about-hero-copy">
+              <p className="about-label">About ArixPro</p>
+              <h1 id="about-heading">Software shaped around the way you work.</h1>
+              <p className="about-lede">
+                ArixPro is a small custom software studio in Lahore, Pakistan. We build web and mobile products, along with the APIs and data systems behind them.
+              </p>
+            </div>
             <p className="about-intro-detail">
               We bring the product interface, business rules and underlying data into one considered build, so the software fits the work it is meant to support.
             </p>
@@ -120,91 +118,89 @@ export default function About() {
         className="about-team"
         aria-labelledby="about-team-heading"
         tabIndex={0}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
         onKeyDown={handleDialKeyDown}
       >
-        <div className="about-team-heading">
-          <h2 id="about-team-heading">Meet the team</h2>
-          <p className="about-team-tagline">Small studio, direct to code.</p>
-        </div>
-
-        <div className="about-team-grid">
-          <nav
-            className="team-member-list"
-            aria-label="Team members"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            {teamMembers.map((member, index) => member.name && (
-              <button
-                type="button"
-                key={member.image}
-                className={index === selectedIndex ? 'team-list-item is-active' : 'team-list-item'}
-                aria-label={`Show ${member.name}`}
-                aria-pressed={index === selectedIndex}
-                onClick={() => selectMember(index)}
-              >
-                <span className="team-list-initials">{member.initials}</span>
-                <span className="team-list-name">{member.name}</span>
-                <ChevronRight className="team-list-arrow" size={18} aria-hidden="true" />
-              </button>
-            ))}
-          </nav>
-          <div
-            className="team-hologram-stage"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            <div className="team-concrete-base-wrap">
-              <img
-                className="team-concrete-base-image"
-                src="/team/team-concrete-base.png"
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-              />
-            </div>
-            <div className="team-person-float" key={selectedIndex}>
-              <img
-                className="team-figure"
-                key={selectedIndex}
-                src={selectedMember.image}
-                alt={selectedMember.name}
-                draggable={false}
-              />
-            </div>
-            <div className="team-hologram-particles" aria-hidden="true">
-              {Array.from({ length: 12 }, (_, index) => (
-                <span
-                  key={index}
-                  style={{
-                    left: `${38 + (index % 6) * 4.8}%`,
-                    top: `${18 + (index % 4) * 13}%`,
-                    animationDelay: `${(index % 6) * 0.35}s`,
-                  }}
-                />
-              ))}
+        <div className="container">
+          <div className="about-team-heading">
+            <h2 id="about-team-heading">Meet the team</h2>
+            <div className="about-team-tags" aria-label="Studio approach">
+              <span>Small studio</span>
+              <span>Direct to code</span>
             </div>
           </div>
 
-          {selectedMember.name && (
-            <div className="team-member-details">
-              <h3 key={selectedMember.name}>{selectedMember.name}</h3>
-              {selectedMember.role && <p className="team-member-role">{selectedMember.role}</p>}
-              <p className="team-member-spicy-line">{selectedMember.spicyLine}</p>
-              <div className="team-member-controls">
-                <button
-                  type="button"
-                  className="team-member-next"
-                  aria-label="Show next team member"
-                  onClick={() => selectMember((selectedIndex + 1) % teamMembers.length)}
-                >
-                  <ChevronRight size={20} aria-hidden="true" />
-                </button>
+          <div className="about-team-grid">
+            <div
+              className="team-hologram-stage"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onTouchStart={(event) => {
+                touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(event) => {
+                const startX = touchStartX.current;
+                const endX = event.changedTouches[0]?.clientX;
+                touchStartX.current = null;
+                if (startX === null || endX === undefined || Math.abs(endX - startX) < 40) return;
+                selectMember((selectedIndex + (endX < startX ? 1 : teamMembers.length - 1)) % teamMembers.length);
+              }}
+            >
+              <div className="team-concrete-base-wrap">
+                <img
+                  className="team-concrete-base-image"
+                  src="/team/team-concrete-base.png"
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                />
+              </div>
+              <div className="team-person-float" key={selectedIndex}>
+                <img
+                  className="team-figure"
+                  key={selectedIndex}
+                  src={selectedMember.image}
+                  alt={selectedMember.name}
+                  draggable={false}
+                />
+              </div>
+              <button
+                type="button"
+                className="team-stage-arrow team-stage-previous"
+                aria-label="Previous team member"
+                onClick={() => selectMember((selectedIndex + teamMembers.length - 1) % teamMembers.length)}
+              >
+                <ChevronLeft size={22} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="team-stage-arrow team-stage-next"
+                aria-label="Next team member"
+                onClick={() => selectMember((selectedIndex + 1) % teamMembers.length)}
+              >
+                <ChevronRight size={22} aria-hidden="true" />
+              </button>
+              <div className="team-hologram-particles" aria-hidden="true">
+                {Array.from({ length: 12 }, (_, index) => (
+                  <span
+                    key={index}
+                    style={{
+                      left: `${38 + (index % 6) * 4.8}%`,
+                      top: `${18 + (index % 4) * 13}%`,
+                      animationDelay: `${(index % 6) * 0.35}s`,
+                    }}
+                  />
+                ))}
               </div>
             </div>
-          )}
+
+            {selectedMember.name && (
+              <div className="team-member-details">
+                <h3 key={selectedMember.name}>{selectedMember.name}</h3>
+                {selectedMember.role && <p className="team-member-role">{selectedMember.role}</p>}
+                <p className="team-member-spicy-line">{selectedMember.spicyLine}</p>
+              </div>
+            )}
+          </div>
         </div>
         <span className="team-live-region" aria-live="polite" aria-atomic="true">
           {selectedMember.name ? `${selectedMember.name} selected` : 'Team member selected'}
@@ -228,7 +224,10 @@ export default function About() {
 
       <section className="about-approach" aria-labelledby="about-approach-heading">
         <div className="container about-approach-grid">
-          <h2 id="about-approach-heading">Working together</h2>
+          <div className="about-approach-intro">
+            <h2 id="about-approach-heading">Working together</h2>
+            <p>Email brief first. No forced calls.</p>
+          </div>
           <div className="about-approach-copy">
             <p>We begin with your brief and questions about fit. If the work makes sense, we define the scope, deliverables and price before development starts.</p>
             <p>During the build, you can review progress through staging. At handover, the goal is a working product and a codebase your business can continue to use.</p>
