@@ -1,3 +1,5 @@
+import { arixProProducts } from './arixproProducts';
+
 export interface ProjectLink {
   label: string;
   url: string;
@@ -19,10 +21,21 @@ export interface ProjectPipelineStage {
   detail: string;
 }
 
+export interface ProjectMetaHighlight {
+  icon: string;
+  label: string;
+  value: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
   tagline: string;
+  category: string;
+  accent: string;
+  banner: string;
+  slides: [string, string, string];
+  highlights: [ProjectMetaHighlight, ProjectMetaHighlight];
   brief: string;
   description: string;
   specs: ProjectSpec[];
@@ -44,6 +57,14 @@ export const projects: Project[] = [
     slug: 'bomwatcher',
     name: 'BOMWatcher',
     tagline: 'An AI bill of materials for your GitHub repos',
+    category: 'Data pipeline · Developer tool',
+    accent: '#0F766E',
+    banner: '/work/images/bw_banner.jpeg',
+    slides: ['/work/images/bw1.jpeg', '/work/images/bw2.jpeg', '/work/images/bw3.jpeg'],
+    highlights: [
+      { icon: 'shield', label: 'Source stays put', value: 'Scans run in GitHub Actions' },
+      { icon: 'file', label: 'Report format', value: 'CycloneDX 1.6 BOM' },
+    ],
     brief:
       'Scans run directly on GitHub Actions to inventory AI models, SDKs, and dependencies into a CycloneDX 1.6 report without source code leaving GitHub.',
     description:
@@ -123,6 +144,14 @@ export const projects: Project[] = [
     slug: 'sitescopia',
     name: 'SiteScopia',
     tagline: 'Evidence-led website analysis',
+    category: 'Web platform · Website analysis',
+    accent: '#0284C7',
+    banner: '/work/images/ss_banner.jpeg',
+    slides: ['/work/images/ss1.jpeg', '/work/images/ss2.jpeg', '/work/images/ss3.jpeg'],
+    highlights: [
+      { icon: 'search', label: 'Evidence first', value: 'Every finding with proof' },
+      { icon: 'wrench', label: 'Fixes included', value: 'Prioritised, copy-ready' },
+    ],
     brief:
       'Single-pass website audit engine executing 38 isolated checks across SEO, accessibility, security, and domain signals with evidence for every finding.',
     description:
@@ -202,6 +231,14 @@ export const projects: Project[] = [
     slug: 'jobharvester',
     name: 'JobHarvester',
     tagline: 'Job aggregation for the Pakistani tech market',
+    category: 'Automation · Web platform',
+    accent: '#E11D48',
+    banner: '/work/images/jh_banner.jpeg',
+    slides: ['/work/images/jh1.jpeg', '/work/images/jh2.jpeg', '/work/images/jh3.jpeg'],
+    highlights: [
+      { icon: 'clock', label: 'Collected automatically', value: 'Company pages, de-duplicated' },
+      { icon: 'bell', label: 'Job alerts', value: 'Saved roles and new matches' },
+    ],
     brief:
       'Scheduled crawler pipeline collecting tech jobs across company career pages into a de-duplicated PostgreSQL database and searchable feed.',
     description:
@@ -284,3 +321,89 @@ export const projects: Project[] = [
 export const artifactProjects = ['jobharvester', 'bomwatcher', 'sitescopia']
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is Project => project !== undefined);
+
+export type PortfolioCapability =
+  | 'Web platform'
+  | 'Automation'
+  | 'Mobile app'
+  | 'Data pipeline'
+  | 'Developer tool'
+  | 'Website analysis'
+  | 'AI platform'
+  | 'E-commerce';
+
+export interface PortfolioProject {
+  slug: string;
+  name: string;
+  description: string;
+  capabilities: PortfolioCapability[];
+  banner: string;
+  slides: [string, string, string];
+}
+
+const portfolioProjectSpecs: Record<string, {
+  capabilities: PortfolioProject['capabilities'];
+}> = {
+  jobharvester: { capabilities: ['Automation', 'Web platform'] },
+  bomwatcher: { capabilities: ['Data pipeline', 'Developer tool'] },
+  sitescopia: { capabilities: ['Web platform', 'Website analysis'] },
+  mediqueue: { capabilities: ['Web platform'] },
+  fleetpulse: { capabilities: ['Mobile app', 'Web platform'] },
+  tablestack: { capabilities: ['Web platform'] },
+  estategrid: { capabilities: ['Automation', 'Web platform'] },
+  learnloop: { capabilities: ['Web platform'] },
+  invoicenest: { capabilities: ['Web platform'] },
+  reporadar: { capabilities: ['Developer tool', 'AI platform'] },
+  tandoorlane: { capabilities: ['Web platform', 'E-commerce'] },
+  awardnest: { capabilities: ['E-commerce', 'Web platform'] },
+};
+
+const portfolioProjectBySlug = new Map<
+  string,
+  Omit<PortfolioProject, 'capabilities'>
+>();
+
+projects.forEach((project) => {
+  portfolioProjectBySlug.set(project.slug, {
+    slug: project.slug,
+    name: project.name,
+    description: project.tagline,
+    banner: project.banner,
+    slides: project.slides,
+  });
+});
+
+arixProProducts.forEach((product) => {
+  portfolioProjectBySlug.set(product.slug, {
+    slug: product.slug,
+    name: product.name,
+    description: product.oneLiner,
+    banner: product.banner,
+    slides: product.slides,
+  });
+});
+
+export const portfolioProjects: PortfolioProject[] = [
+  'jobharvester',
+  'bomwatcher',
+  'sitescopia',
+  'mediqueue',
+  'fleetpulse',
+  'tablestack',
+  'estategrid',
+  'learnloop',
+  'invoicenest',
+  'reporadar',
+  'tandoorlane',
+  'awardnest',
+].map((slug) => {
+  const project = portfolioProjectBySlug.get(slug);
+  if (!project) {
+    throw new Error(`Missing portfolio project: ${slug}`);
+  }
+
+  return {
+    ...project,
+    ...portfolioProjectSpecs[slug],
+  };
+});
