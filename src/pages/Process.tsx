@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
-  ArrowRight,
   CircleCheck,
   KeyRound,
   Mail,
@@ -206,22 +204,6 @@ export default function Process() {
         </div>
       </section>
 
-      <section className="process-cta">
-        <div className="container process-container">
-          <div className="process-cta-copy">
-            <h2>Have something to build? Send a brief.</h2>
-            <p>Reply with feasibility notes within one business day.</p>
-          </div>
-          <div className="process-cta-actions">
-            <Link to="/contact" className="process-button process-button-light">
-              Start a project <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <a href="mailto:contact@arixpro.com">
-              <Mail size={17} aria-hidden="true" />contact@arixpro.com
-            </a>
-          </div>
-        </div>
-      </section>
     </>
   )
 }

@@ -6,17 +6,14 @@ import {
   CircleCheck,
   ClipboardCheck,
   Globe,
-  KeyRound,
   LayoutDashboard,
   Mail,
-  Map,
   MessageCircle,
   PenTool,
   ReceiptText,
   Rocket,
   SearchCheck,
   Server,
-  ShieldCheck,
   Smartphone,
   Workflow,
   Wrench,
@@ -91,31 +88,6 @@ const serviceTechStacks: Record<string, { iconName: string; label: string }[]> =
   ],
 }
 
-const proofPoints = [
-  { icon: Mail, title: 'Email-first', detail: 'Reply within one business day.' },
-  { icon: Rocket, title: 'Week-1 staging', detail: 'See progress early.' },
-  { icon: KeyRound, title: '100% code ownership', detail: 'Your repo, your IP.' },
-  { icon: ShieldCheck, title: '30-day warranty', detail: 'Support after launch.' },
-]
-
-const startingSteps = [
-  {
-    icon: Mail,
-    title: 'Email brief',
-    detail: 'Tell us your goals, users, and deadline. No forced calls.',
-  },
-  {
-    icon: Map,
-    title: '3-day scope',
-    detail: 'Map the features, risks, and timeline before development.',
-  },
-  {
-    icon: ReceiptText,
-    title: 'One fixed quote',
-    detail: 'Approve the scope and price before the build begins.',
-  },
-]
-
 const includedServices = [
   { icon: PenTool, label: 'UI/UX design' },
   { icon: ClipboardCheck, label: 'QA testing' },
@@ -155,10 +127,10 @@ export default function Services() {
             <div className="services-hero-copy">
               <h1 id="services-page-title">Software services, scoped properly.</h1>
               <p className="services-hero-intro">
-                Websites, platforms, mobile apps, backends, and automation.
+                We design and develop high-performing websites, digital platforms, mobile apps, backend systems, AI-powered solutions, and intelligent business automation tailored to your needs.
               </p>
               <p className="services-hero-support">
-                Email brief first, fixed quote after a 3-day scope.
+                <strong>Start with an email brief. Get a clearly defined scope and fixed-price quote after a focused 3-day discovery process.</strong>
               </p>
               <div className="services-hero-actions">
                 <Link to="/contact" className="services-button services-button-primary">
@@ -207,23 +179,10 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="services-proof" aria-label="Project commitments">
-        <div className="container services-container">
-          <div className="services-proof-strip">
-            {proofPoints.map(({ icon: Icon, title, detail }) => (
-              <div className="services-proof-item" key={title}>
-                <span className="services-proof-icon"><Icon size={20} aria-hidden="true" /></span>
-                <span><strong>{title}</strong><small>{detail}</small></span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="services-build" aria-labelledby="services-build-heading">
         <div className="container services-container">
           <header className="services-section-heading">
-            <h2 id="services-build-heading">What we build</h2>
+            <h2 id="services-build-heading">What we <span>build</span></h2>
           </header>
 
           <div className="services-rows">
@@ -294,37 +253,6 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="services-starting" aria-labelledby="services-starting-heading">
-        <div className="container services-container">
-          <header className="services-section-heading">
-            <h2 id="services-starting-heading">How every project starts</h2>
-          </header>
-          <div className="services-starting-grid">
-            {startingSteps.map(({ icon: Icon, title, detail }) => (
-              <article className="services-starting-card" key={title}>
-                <span className="services-starting-icon"><Icon size={21} strokeWidth={1.8} aria-hidden="true" /></span>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="services-closing" aria-labelledby="services-closing-heading">
-        <div className="container services-container services-closing-inner">
-          <div>
-            <h2 id="services-closing-heading">Have something to build? Send a brief.</h2>
-            <p>We will reply with feasibility notes within one business day.</p>
-          </div>
-          <div className="services-closing-actions">
-            <Link to="/contact" className="services-button services-button-light">
-              Start a project <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <a href={`mailto:${site.email}`}><Mail size={17} aria-hidden="true" />{site.email}</a>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

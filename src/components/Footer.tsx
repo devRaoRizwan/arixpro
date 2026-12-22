@@ -11,6 +11,12 @@ const footerServices = [
   { label: 'AI assistants', path: '/services#chatbots' },
 ] as const
 
+const footerSocials = [
+  { label: 'LinkedIn', href: site.socials.linkedin, icon: Linkedin },
+  { label: 'Instagram', href: site.socials.instagram, icon: Instagram },
+  { label: 'Facebook', href: site.socials.facebook, icon: Facebook },
+] as const
+
 export default function Footer() {
   const mapsQueryUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapAddress)}`
   const mapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapAddress)}&t=&z=15&ie=UTF8&iwloc=&output=embed`
@@ -21,11 +27,23 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Logo isFooter />
-            <p className="footer-copy">Custom software studio.</p>
+            <p className="footer-copy">
+              Custom software studio.
+              <span className="footer-copy-desktop-line">Build, automate and grow with AI.</span>
+            </p>
             <a href={`mailto:${site.email}`} className="footer-email-link">
               <Mail size={18} aria-hidden="true" />
               <span>{site.email}</span>
             </a>
+            <ul className="footer-brand-social-list" role="list" aria-label="Social media">
+              {footerSocials.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                    <Icon size={23} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
@@ -51,7 +69,10 @@ export default function Footer() {
           </nav>
 
           <div className="footer-location-col">
-            <p className="footer-group-title">LOCATION</p>
+            <p className="footer-group-title">
+              <MapPin className="footer-group-icon" size={23} aria-hidden="true" />
+              <span>LOCATION</span>
+            </p>
             <div className="footer-map-card">
               <iframe
                 title="ArixPro location map"
@@ -61,17 +82,13 @@ export default function Footer() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <div className="footer-map-body">
-                <div className="footer-location">
-                  <MapPin size={18} aria-hidden="true" />
-                  <span>{site.mapAddress}</span>
-                </div>
                 <a
                   className="footer-map-link"
                   href={mapsQueryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>Open in Maps</span>
+                  <span>Maps</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </div>
@@ -80,38 +97,18 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copyright">© 2026 ArixPro</p>
+          <p className="footer-copyright">
+            <span className="footer-copyright-mobile">&copy; 2026 ArixPro</span>
+            <span className="footer-copyright-desktop">&copy; 2026 ArixPro. All rights reserved.</span>
+          </p>
           <ul className="footer-social-list" role="list" aria-label="Social media">
-            <li>
-              <a
-                href={site.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <Instagram size={20} aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-              >
-                <Facebook size={20} aria-hidden="true" />
-              </a>
-            </li>
+            {footerSocials.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Icon size={20} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

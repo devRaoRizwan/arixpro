@@ -38,23 +38,26 @@ export default function App({ url }: AppProps) {
   const routerProps = url ? { initialEntries: [url] } : {}
 
   return (
-    <RouterComponent {...routerProps}>
-      <ScrollToTop />
-      <Navbar />
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/work/:slug" element={<WorkDetail />} />
-          <Route path="/process" element={<Process />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-      <FloatingPortfolioButton />
-    </RouterComponent>
+    <>
+      <div className="site-brand-watermark" aria-hidden="true" />
+      <RouterComponent {...routerProps}>
+        <ScrollToTop />
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/work" element={<Work />} />
+            <Route path="/work/:slug" element={<WorkDetail />} />
+            <Route path="/process" element={<Process />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+        <FloatingPortfolioButton />
+      </RouterComponent>
+    </>
   )
 }
