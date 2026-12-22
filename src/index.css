@@ -2779,7 +2779,7 @@ section {
     max-width: 360px;
     margin-top: 14px;
     color: var(--body-text);
-    font-size: clamp(1rem, 1.15vw, 1.375rem);
+    font-size: clamp(0.8125rem, 0.86vw, 0.9375rem);
     line-height: 1.55;
   }
 
@@ -2791,7 +2791,7 @@ section {
     gap: 14px;
     margin-top: 14px;
     color: var(--ink);
-    font-size: clamp(1rem, 1.18vw, 1.375rem);
+    font-size: clamp(0.8125rem, 0.86vw, 0.9375rem);
     font-weight: 600;
   }
 
@@ -2811,13 +2811,18 @@ section {
 
   .footer-brand-social-list a {
     display: inline-flex;
-    width: 62px;
-    height: 62px;
+    width: 48px;
+    height: 48px;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     background: rgb(91 46 229 / 9%);
     color: var(--ink);
+  }
+
+  .footer-brand-social-list a svg {
+    width: 16px;
+    height: 16px;
   }
 
   .footer-brand-social-list a:hover {
@@ -2833,7 +2838,7 @@ section {
     padding-bottom: 8px;
     color: #292850;
     font-family: var(--font-body);
-    font-size: clamp(1rem, 1.1vw, 1.25rem);
+    font-size: clamp(0.8125rem, 0.86vw, 0.9375rem);
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.3;
@@ -2865,7 +2870,7 @@ section {
 
   .footer-nav-list a {
     color: #292850;
-    font-size: clamp(1rem, 1.1vw, 1.25rem);
+    font-size: clamp(0.8125rem, 0.86vw, 0.9375rem);
     font-weight: 500;
     line-height: 1.35;
   }
@@ -2892,7 +2897,7 @@ section {
   .footer-location {
     gap: 10px;
     color: #292850;
-    font-size: clamp(0.9375rem, 1.02vw, 1.1875rem);
+    font-size: clamp(0.8125rem, 0.84vw, 0.9375rem);
     font-weight: 500;
     line-height: 1.42;
   }
@@ -2918,7 +2923,7 @@ section {
 
   .footer-copyright {
     color: #35355a;
-    font-size: clamp(1rem, 1.14vw, 1.25rem);
+    font-size: clamp(0.8125rem, 0.86vw, 0.9375rem);
     font-weight: 500;
     text-align: center;
   }
@@ -16402,7 +16407,7 @@ p.section-label::after {
     max-width: 100%;
     margin-top: 28px;
     color: var(--body-text);
-    font-size: clamp(1.05rem, 5.25vw, 1.55rem);
+    font-size: clamp(0.875rem, 3.7vw, 1rem);
     font-weight: 500;
     line-height: 1.38;
   }
@@ -16415,7 +16420,7 @@ p.section-label::after {
     gap: 12px;
     margin-top: 26px;
     color: var(--ink);
-    font-size: clamp(0.95rem, 4.8vw, 1.4rem);
+    font-size: clamp(0.8125rem, 3.5vw, 0.9375rem);
     font-weight: 600;
     line-height: 1.25;
   }
@@ -16470,7 +16475,7 @@ p.section-label::after {
     padding-bottom: 11px;
     color: var(--violet);
     font-family: var(--font-body);
-    font-size: clamp(1.1rem, 5.5vw, 1.55rem);
+    font-size: clamp(0.9375rem, 4vw, 1.0625rem);
     font-weight: 750;
     letter-spacing: -0.025em;
     line-height: 1.2;
@@ -16508,7 +16513,7 @@ p.section-label::after {
 
   .footer-nav-list a {
     color: var(--ink);
-    font-size: clamp(1rem, 5.2vw, 1.45rem);
+    font-size: clamp(0.8125rem, 3.5vw, 0.9375rem);
     font-weight: 500;
     line-height: 1.28;
   }
@@ -16597,7 +16602,7 @@ p.section-label::after {
 
   .footer-copyright {
     color: var(--muted);
-    font-size: clamp(0.95rem, 4.7vw, 1.3rem);
+    font-size: clamp(0.75rem, 3.3vw, 0.875rem);
     font-weight: 500;
     line-height: 1.35;
     text-align: center;
